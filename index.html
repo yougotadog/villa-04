@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VILLA 2004 // Y2K Reality Dating Sim</title>
+  <title>VILLA 2004 // Y2K Dress-Up & Dating Sim</title>
   <style>
     :root {
-      --pink: #ff2a85;
-      --hotpink: #ff6ec7;
-      --cyan: #00f0ff;
-      --lime: #a6ff00;
-      --purple: #6a0dad;
-      --bg-grad: linear-gradient(135deg, #ff9a9e 0%, #fecfef 45%, #a1c4fd 100%);
+      --pink: #ff1e8a;
+      --hotpink: #ff7ac6;
+      --cyan: #00e5ff;
+      --lime: #b8ff00;
+      --purple: #5e17eb;
     }
 
     * { box-sizing: border-box; font-family: "Trebuchet MS", Tahoma, sans-serif; }
@@ -19,30 +18,29 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--bg-grad);
+      background: radial-gradient(circle at top left, #ffd6ec, #e0c3fc 50%, #8ec5fc 100%);
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
       color: #222;
     }
 
-    /* Classic Y2K Window Frame */
     .y2k-window {
       width: 100%;
-      max-width: 960px;
-      background: #fff0f8;
+      max-width: 1040px;
+      background: #fff5fa;
       border: 3px solid #fff;
       outline: 2px solid var(--pink);
-      border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(106, 13, 173, 0.25);
+      border-radius: 16px;
+      box-shadow: 0 14px 35px rgba(94, 23, 235, 0.25);
       overflow: hidden;
     }
 
     .title-bar {
       background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
       color: #fff;
-      padding: 8px 14px;
+      padding: 9px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -53,12 +51,12 @@
 
     .title-buttons span {
       display: inline-block;
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       background: #ffe6f2;
       color: var(--pink);
       text-align: center;
-      line-height: 16px;
+      line-height: 17px;
       border-radius: 4px;
       font-size: 12px;
       margin-left: 4px;
@@ -66,20 +64,20 @@
     }
 
     .marquee-bar {
-      background: #1a002b;
+      background: #180029;
       color: var(--lime);
       font-size: 12px;
       padding: 4px 0;
       border-bottom: 2px solid var(--pink);
     }
 
-    /* Navigation Tabs */
     .nav-tabs {
       display: flex;
-      background: #ffd6eb;
-      padding: 8px 12px 0;
+      background: #ffd1e8;
+      padding: 8px 14px 0;
       gap: 6px;
       border-bottom: 2px solid var(--pink);
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -98,47 +96,87 @@
       color: #fff;
     }
 
-    .screen { display: none; padding: 18px; }
+    .screen { display: none; padding: 16px; }
     .screen.active { display: block; }
 
-    /* Dress-Up & Cast Layout */
+    /* Studio Layout */
     .studio-grid {
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 18px;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 780px) {
       .studio-grid { grid-template-columns: 1fr; }
     }
 
     .stage-card {
-      background: radial-gradient(circle at top, #ffffff, #ffd1ea);
+      background: radial-gradient(circle at top, #ffffff 10%, #ffe0f2 75%, #ffc2e5 100%);
       border: 2px dashed var(--pink);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 14px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .char-badge {
-      display: inline-block;
       background: var(--purple);
       color: #fff;
       font-size: 11px;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 20px;
-      margin-bottom: 6px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
     }
 
-    .controls-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .randomize-btn {
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 4px 10px rgba(255, 30, 138, 0.3);
     }
+
+    .randomize-btn:hover { transform: scale(1.04); }
+
+    /* Sub-tabs inside Closet */
+    .closet-subtabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .subtab-btn {
+      background: #ffe6f3;
+      border: 2px solid var(--purple);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--purple);
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .closet-pane { display: none; flex-direction: column; gap: 10px; }
+    .closet-pane.active { display: flex; }
 
     .control-box {
       background: #fff;
-      border: 2px solid #ffb3d9;
+      border: 2px solid #ffb8de;
       border-radius: 10px;
       padding: 10px 12px;
     }
@@ -146,8 +184,9 @@
     .control-box h4 {
       margin: 0 0 8px;
       color: var(--pink);
-      font-size: 13px;
+      font-size: 12px;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .btn-row {
@@ -157,28 +196,41 @@
     }
 
     .y2k-btn {
-      background: linear-gradient(180deg, #ffffff, #ffe0f0);
+      background: linear-gradient(180deg, #ffffff, #ffe6f3);
       border: 2px solid var(--pink);
       border-radius: 8px;
       padding: 6px 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: bold;
-      color: #4a004e;
+      color: #3d0040;
       cursor: pointer;
-      transition: transform 0.1s;
     }
 
-    .y2k-btn:hover { transform: scale(1.04); background: #fff5fa; }
+    .y2k-btn:hover { background: #fff5fa; transform: translateY(-1px); }
     .y2k-btn.selected {
       background: var(--pink);
       color: #fff;
       box-shadow: 0 0 8px var(--hotpink);
     }
 
-    /* Cast Cards */
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #333;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .swatch-btn.selected {
+      outline: 3px solid var(--pink);
+      transform: scale(1.15);
+    }
+
+    /* Cast Grid */
     .cast-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
     }
 
@@ -190,14 +242,14 @@
       text-align: center;
     }
 
-    .cast-card h3 { margin: 6px 0 2px; color: var(--purple); font-size: 16px; }
+    .cast-card h3 { margin: 4px 0 2px; color: var(--purple); font-size: 16px; }
     .cast-card .vibe { font-size: 11px; color: var(--pink); font-weight: bold; }
     .cast-card p { font-size: 12px; color: #555; margin: 6px 0 0; }
 
-    /* Villa Episode & Flip Phone */
+    /* Villa Gameplay */
     .villa-layout {
       display: grid;
-      grid-template-columns: 1fr 260px;
+      grid-template-columns: 1fr 250px;
       gap: 16px;
     }
 
@@ -209,22 +261,21 @@
       border: 3px solid var(--purple);
       border-radius: 12px;
       padding: 16px;
-      min-height: 360px;
+      min-height: 380px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: background 0.4s;
     }
 
     .loc-pool { background: linear-gradient(180deg, #7be8ff 0%, #d8f8ff 65%, #ffe6f7 100%); }
-    .loc-firepit { background: linear-gradient(180deg, #2c0735 0%, #721158 65%, #ff5e62 100%); color: #fff; }
+    .loc-firepit { background: linear-gradient(180deg, #240038 0%, #6b0f56 65%, #ff5e62 100%); color: #fff; }
     .loc-mall { background: linear-gradient(180deg, #fbc2eb 0%, #a6c1ee 100%); }
 
     .scene-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.92);
       color: #222;
       padding: 6px 12px;
       border-radius: 8px;
@@ -235,18 +286,18 @@
     .dialogue-stage {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin: 14px 0;
+      gap: 12px;
+      margin: 12px 0;
     }
 
     .speech-bubble {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       color: #222;
       border: 2px solid var(--pink);
       border-radius: 12px;
       padding: 12px;
       flex: 1;
-      box-shadow: 4px 4px 0 rgba(255, 42, 133, 0.3);
+      box-shadow: 4px 4px 0 rgba(255, 30, 138, 0.3);
     }
 
     .speech-bubble strong { color: var(--pink); display: block; margin-bottom: 4px; }
@@ -264,7 +315,7 @@
     }
     .choice-btn:hover { background: var(--lime); }
 
-    /* Motorola Razr Style Flip Phone */
+    /* Flip Phone */
     .flip-phone {
       background: linear-gradient(145deg, #ff5ca8, #d9006c);
       border: 3px solid #fff;
@@ -283,7 +334,7 @@
       padding: 10px;
       font-family: "Courier New", monospace;
       font-size: 12px;
-      min-height: 130px;
+      min-height: 145px;
       text-align: left;
       margin-bottom: 10px;
     }
@@ -321,69 +372,146 @@
 
 <div class="y2k-window">
   <div class="title-bar">
-    <span>★ VILLA 2004.EXE // TRL PARADISE ★</span>
+    <span>★ VILLA 2004.EXE // Y2K DRESS-UP &amp; DATING SIM ★</span>
     <div class="title-buttons"><span>_</span><span>□</span><span>×</span></div>
   </div>
   <div class="marquee-bar">
     <marquee scrollamount="5">
-      ✦ WELCOME TO VILLA 2004 ✦ NEW BOMBSHELLS ENTERING TONIGHT ✦ KEEP YOUR FLIP PHONE CHARGED &amp; YOUR LIP GLOSS POPPIN' ✦
+      ✦ MIX &amp; MATCH 2004 LOOKS ✦ LOW-RISE FLARES, VELOUR TRACKSUITS, WEDGE SNEAKERS &amp; IPODS ✦ RECOUPLING TONIGHT AT THE FIREPIT ✦
     </marquee>
   </div>
 
   <div class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('closet')">1. Closet &amp; Avatar</button>
-    <button class="tab-btn" onclick="switchTab('cast')">2. Meet the Cast (Girls &amp; Boys)</button>
-    <button class="tab-btn" onclick="switchTab('villa')">3. Play Episode 1</button>
+    <button class="tab-btn active" onclick="switchTab('closet', this)">1. Y2K Closet Studio</button>
+    <button class="tab-btn" onclick="switchTab('cast', this)">2. Meet the Cast (Girls &amp; Boys)</button>
+    <button class="tab-btn" onclick="switchTab('villa', this)">3. Play Villa Episode</button>
   </div>
 
-  <!-- TAB 1: DRESS UP STUDIO -->
+  <!-- TAB 1: FULL MIX & MATCH CLOSET -->
   <div id="closet" class="screen active">
     <div class="studio-grid">
       <div class="stage-card">
-        <div class="char-badge" id="style-tag">VIBE: PREPPY MALL RAT</div>
+        <div class="char-badge" id="style-tag">VIBE: 2004 MALL QUEEN</div>
         <div id="player-avatar-box"></div>
-        <h3 style="margin:6px 0 2px;color:var(--purple);">YOUR ISLANDER</h3>
-        <div style="font-size:12px;color:#555;">Style Points: <strong id="style-score">100</strong></div>
+        <button class="randomize-btn" onclick="randomizeFit()">🎲 Randomize Y2K Fit</button>
       </div>
 
-      <div class="controls-panel">
-        <div class="control-box">
-          <h4>Body Type</h4>
-          <div class="btn-row">
-            <button class="y2k-btn selected" onclick="setPlayer('gender','girl',this)">Girl Islander</button>
-            <button class="y2k-btn" onclick="setPlayer('gender','boy',this)">Boy Islander</button>
+      <div>
+        <div class="closet-subtabs">
+          <button class="subtab-btn active" onclick="switchSubTab('pane-face', this)">Face &amp; Hair</button>
+          <button class="subtab-btn" onclick="switchSubTab('pane-tops', this)">Tops</button>
+          <button class="subtab-btn" onclick="switchSubTab('pane-bottoms', this)">Bottoms &amp; Shoes</button>
+          <button class="subtab-btn" onclick="switchSubTab('pane-acc', this)">Bags &amp; Y2K Props</button>
+        </div>
+
+        <!-- PANE 1: FACE & HAIR -->
+        <div id="pane-face" class="closet-pane active">
+          <div class="control-box">
+            <h4>Body &amp; Lashes</h4>
+            <div class="btn-row">
+              <button class="y2k-btn selected" data-key="gender" data-val="girl" onclick="setPlayer('gender','girl',this)">Girl Islander</button>
+              <button class="y2k-btn" data-key="gender" data-val="boy" onclick="setPlayer('gender','boy',this)">Boy Islander</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <h4>Skin Tone</h4>
+            <div class="btn-row" id="skin-swatches"></div>
+          </div>
+
+          <div class="control-box">
+            <h4>Eye Color</h4>
+            <div class="btn-row" id="eye-swatches"></div>
+          </div>
+
+          <div class="control-box">
+            <h4>Hairstyle</h4>
+            <div class="btn-row">
+              <button class="y2k-btn selected" data-key="hair" data-val="sleekPart" onclick="setPlayer('hair','sleekPart',this)">Sleek Middle-Part</button>
+              <button class="y2k-btn" data-key="hair" data-val="sidePony" onclick="setPlayer('hair','sidePony',this)">High Side-Pony</button>
+              <button class="y2k-btn" data-key="hair" data-val="pigtails" onclick="setPlayer('hair','pigtails',this)">Wavy Pigtails</button>
+              <button class="y2k-btn" data-key="hair" data-val="curly" onclick="setPlayer('hair','curly',this)">Voluminous Curls</button>
+              <button class="y2k-btn" data-key="hair" data-val="headband" onclick="setPlayer('hair','headband',this)">60s Mod Headband</button>
+              <button class="y2k-btn" data-key="hair" data-val="skater" onclick="setPlayer('hair','skater',this)">Boy Skater Swoop</button>
+              <button class="y2k-btn" data-key="hair" data-val="spiky" onclick="setPlayer('hair','spiky',this)">Frosted Spikes</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <h4>Hair Color</h4>
+            <div class="btn-row" id="hair-swatches"></div>
           </div>
         </div>
 
-        <div class="control-box">
-          <h4>2004 Hairstyles</h4>
-          <div class="btn-row">
-            <button class="y2k-btn selected" onclick="setPlayer('hair','highlights',this)">Chunky Highlights</button>
-            <button class="y2k-btn" onclick="setPlayer('hair','ponytail',this)">High Side-Pony</button>
-            <button class="y2k-btn" onclick="setPlayer('hair','curly',this)">Curly Fro</button>
-            <button class="y2k-btn" onclick="setPlayer('hair','spiky',this)">Frosted Spikes</button>
-            <button class="y2k-btn" onclick="setPlayer('hair','skater',this)">Skater Swoop</button>
+        <!-- PANE 2: TOPS -->
+        <div id="pane-tops" class="closet-pane">
+          <div class="control-box">
+            <h4>2004 Tops (From Your Moodboards)</h4>
+            <div class="btn-row">
+              <button class="y2k-btn selected" data-key="top" data-val="pinkBrownPolo" onclick="setPlayer('top','pinkBrownPolo',this)">Pink &amp; Brown Striped Polo</button>
+              <button class="y2k-btn" data-key="top" data-val="redWhiteStripe" onclick="setPlayer('top','redWhiteStripe',this)">Red &amp; White Striped Scoop</button>
+              <button class="y2k-btn" data-key="top" data-val="yellowPolkaCami" onclick="setPlayer('top','yellowPolkaCami',this)">Yellow &amp; Pink Polka Cami</button>
+              <button class="y2k-btn" data-key="top" data-val="tealWingTee" onclick="setPlayer('top','tealWingTee',this)">Teal Angel-Wing Tee</button>
+              <button class="y2k-btn" data-key="top" data-val="pinkCorsetCami" onclick="setPlayer('top','pinkCorsetCami',this)">Two-Tone Pink Lace Cami</button>
+              <button class="y2k-btn" data-key="top" data-val="neonBrat" onclick="setPlayer('top','neonBrat',this)">Neon Lime Criss-Cross Top</button>
+              <button class="y2k-btn" data-key="top" data-val="redPolo" onclick="setPlayer('top','redPolo',this)">Preppy Red Polo</button>
+              <button class="y2k-btn" data-key="top" data-val="blackStarJacket" onclick="setPlayer('top','blackStarJacket',this)">Cropped Jacket &amp; Star Top</button>
+              <button class="y2k-btn" data-key="top" data-val="boyLayered" onclick="setPlayer('top','boyLayered',this)">Boy Layered Skater Tee</button>
+              <button class="y2k-btn" data-key="top" data-val="boyTrack" onclick="setPlayer('top','boyTrack',this)">Boy Retro Track Jacket</button>
+            </div>
           </div>
         </div>
 
-        <div class="control-box">
-          <h4>Y2K Outfits (Inspired by Your Moodboard)</h4>
-          <div class="btn-row">
-            <button class="y2k-btn selected" onclick="setPlayer('outfit','pinkPolo',this)">Pink Striped Polo &amp; Flares</button>
-            <button class="y2k-btn" onclick="setPlayer('outfit','velour',this)">Hot Pink Velour &amp; Polka Cami</button>
-            <button class="y2k-btn" onclick="setPlayer('outfit','redStripe',this)">Red Stripe Top &amp; Denim Mini</button>
-            <button class="y2k-btn" onclick="setPlayer('outfit','skaterTee',this)">Layered Graphic Tee &amp; Cargos</button>
-            <button class="y2k-btn" onclick="setPlayer('outfit','popTrack',this)">Track Jacket &amp; Baggy Jeans</button>
+        <!-- PANE 3: BOTTOMS & SHOES -->
+        <div id="pane-bottoms" class="closet-pane">
+          <div class="control-box">
+            <h4>Low-Rise Bottoms</h4>
+            <div class="btn-row">
+              <button class="y2k-btn selected" data-key="bottom" data-val="embroideredFlares" onclick="setPlayer('bottom','embroideredFlares',this)">Embroidered Low-Rise Flares</button>
+              <button class="y2k-btn" data-key="bottom" data-val="pinkVelour" onclick="setPlayer('bottom','pinkVelour',this)">Hot Pink Velour Sweats</button>
+              <button class="y2k-btn" data-key="bottom" data-val="denimShorts" onclick="setPlayer('bottom','denimShorts',this)">Micro Denim Shorts &amp; Stud Belt</button>
+              <button class="y2k-btn" data-key="bottom" data-val="whiteShorts" onclick="setPlayer('bottom','whiteShorts',this)">White Studded Mini Shorts</button>
+              <button class="y2k-btn" data-key="bottom" data-val="pinkBeltSkirt" onclick="setPlayer('bottom','pinkBeltSkirt',this)">Denim Mini &amp; Pink Belt</button>
+              <button class="y2k-btn" data-key="bottom" data-val="blackCargos" onclick="setPlayer('bottom','blackCargos',this)">Baggy Black Rave Shorts</button>
+              <button class="y2k-btn" data-key="bottom" data-val="boyBaggyJeans" onclick="setPlayer('bottom','boyBaggyJeans',this)">Boy Baggy Skater Jeans</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <h4>2000s Footwear</h4>
+            <div class="btn-row">
+              <button class="y2k-btn selected" data-key="shoes" data-val="tanWedges" onclick="setPlayer('shoes','tanWedges',this)">Tan Wedge Sneakers</button>
+              <button class="y2k-btn" data-key="shoes" data-val="slouchBoots" onclick="setPlayer('shoes','slouchBoots',this)">Slouchy Suede Boots</button>
+              <button class="y2k-btn" data-key="shoes" data-val="redWedges" onclick="setPlayer('shoes','redWedges',this)">Red High-Top Wedges</button>
+              <button class="y2k-btn" data-key="shoes" data-val="whitePlatforms" onclick="setPlayer('shoes','whitePlatforms',this)">White Star Platform Boots</button>
+              <button class="y2k-btn" data-key="shoes" data-val="tealSneakers" onclick="setPlayer('shoes','tealSneakers',this)">Teal Retro Sneakers</button>
+              <button class="y2k-btn" data-key="shoes" data-val="pinkHeels" onclick="setPlayer('shoes','pinkHeels',this)">Hot Pink Heels</button>
+            </div>
           </div>
         </div>
 
-        <div class="control-box">
-          <h4>Accessories</h4>
-          <div class="btn-row">
-            <button class="y2k-btn selected" onclick="setPlayer('acc','shades',this)">Tinted Visor Shades</button>
-            <button class="y2k-btn" onclick="setPlayer('acc','ipod',this)">Pink iPod Mini</button>
-            <button class="y2k-btn" onclick="setPlayer('acc','beanie',this)">Trucker Cap</button>
-            <button class="y2k-btn" onclick="setPlayer('acc','none',this)">No Extra Prop</button>
+        <!-- PANE 4: BAGS & ACCESSORIES -->
+        <div id="pane-acc" class="closet-pane">
+          <div class="control-box">
+            <h4>Designer Bags &amp; 2004 Tech</h4>
+            <div class="btn-row">
+              <button class="y2k-btn selected" data-key="bag" data-val="tealCityBag" onclick="setPlayer('bag','tealCityBag',this)">Turquoise Moto Bag</button>
+              <button class="y2k-btn" data-key="bag" data-val="redGlossBag" onclick="setPlayer('bag','redGlossBag',this)">Red Patent Shoulder Bag</button>
+              <button class="y2k-btn" data-key="bag" data-val="leopardBag" onclick="setPlayer('bag','leopardBag',this)">Leopard Purse</button>
+              <button class="y2k-btn" data-key="bag" data-val="pinkIpod" onclick="setPlayer('bag','pinkIpod',this)">Pink iPod Mini</button>
+              <button class="y2k-btn" data-key="bag" data-val="none" onclick="setPlayer('bag','none',this)">No Bag</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <h4>Headwear &amp; Sunglasses</h4>
+            <div class="btn-row">
+              <button class="y2k-btn selected" data-key="headAcc" data-val="pinkShades" onclick="setPlayer('headAcc','pinkShades',this)">Pink Oval Shades (On Head)</button>
+              <button class="y2k-btn" data-key="headAcc" data-val="visorShades" onclick="setPlayer('headAcc','visorShades',this)">Y2K Shield Sunglasses</button>
+              <button class="y2k-btn" data-key="headAcc" data-val="truckerCap" onclick="setPlayer('headAcc','truckerCap',this)">Turquoise Zebra Trucker Cap</button>
+              <button class="y2k-btn" data-key="headAcc" data-val="headphones" onclick="setPlayer('headAcc','headphones',this)">Silver Over-Ear Headphones</button>
+              <button class="y2k-btn" data-key="headAcc" data-val="none" onclick="setPlayer('headAcc','none',this)">None</button>
+            </div>
           </div>
         </div>
       </div>
@@ -392,7 +520,7 @@
 
   <!-- TAB 2: THE CAST -->
   <div id="cast" class="screen">
-    <h2 style="margin-top:0;color:var(--purple);">Villa 2004 Islanders</h2>
+    <h2 style="margin-top:0;color:var(--purple);">Villa 2004 Islanders (Girls &amp; Boys)</h2>
     <div class="cast-grid" id="cast-container"></div>
   </div>
 
@@ -406,10 +534,10 @@
         </div>
 
         <div class="dialogue-stage">
-          <div id="scene-npc-avatar" style="width:120px;flex-shrink:0;"></div>
+          <div id="scene-npc-avatar" style="width:130px;flex-shrink:0;"></div>
           <div class="speech-bubble">
-            <strong id="speaker-name">CHLOE (The Y2K Princess)</strong>
-            <span id="dialogue-text">Omg, I love your outfit! Did you literally just get off the plane from 2004? Quick—before the boys walk out, who are you eyeing for the first coupling?</span>
+            <strong id="speaker-name">AMBER (The Y2K Princess)</strong>
+            <span id="dialogue-text">Omg, your outfit is literally straight out of a 2004 fashion magazine! Before the first recoupling tonight, who are you pulling for a chat by the pool?</span>
           </div>
         </div>
 
@@ -431,209 +559,468 @@
     </div>
   </div>
 </div>
-
 <script>
-  // Player State
+  const skinTones = ['#f7dcc8', '#efd0b6', '#dfb694', '#c5926b', '#8d6247', '#5c3d2b'];
+  const eyeColors = ['#2e8b3c', '#3d2314', '#2a85e4', '#8e44ad', '#5c6b73'];
+  const hairColors = ['#7a1313', '#2e1a12', '#111111', '#f3d27a', '#c96a1b', '#5c3c24'];
+
   const playerState = {
     gender: 'girl',
-    skin: '#f2cbb0',
-    hair: 'highlights',
-    hairColor: '#5c3824',
-    outfit: 'pinkPolo',
-    acc: 'shades'
+    skin: '#efd0b6',
+    eyeColor: '#2e8b3c',
+    hair: 'sleekPart',
+    hairColor: '#7a1313',
+    top: 'pinkBrownPolo',
+    bottom: 'embroideredFlares',
+    shoes: 'tanWedges',
+    bag: 'tealCityBag',
+    headAcc: 'pinkShades'
   };
 
-  // Full Cast (Girls + New Boy Characters)
   const castMembers = [
     {
-      name: "Chloe",
-      role: "The Y2K Princess",
-      bio: "Obsessed with pink velour, lip gloss, and getting first pick at every firepit.",
-      cfg: { gender: 'girl', skin: '#f5d0b5', hair: 'ponytail', hairColor: '#d97b29', outfit: 'velour', acc: 'ipod' }
+      name: "Scarlett",
+      role: "The Rebel Rocker",
+      bio: "Auburn hair, green eyes, and zero filter. Always stirring the pot at the firepit.",
+      cfg: { gender: 'girl', skin: '#efd0b6', eyeColor: '#2e8b3c', hair: 'sleekPart', hairColor: '#7a1313', top: 'blackStarJacket', bottom: 'embroideredFlares', shoes: 'pinkHeels', bag: 'none', headAcc: 'none' }
     },
     {
-      name: "Raven",
-      role: "The Rebel Rocker",
-      bio: "Brutally honest, wears low-rise flares, and isn't afraid to steal someone's man.",
-      cfg: { gender: 'girl', skin: '#f2cbb0', hair: 'highlights', hairColor: '#8c1d1d', outfit: 'redStripe', acc: 'shades' }
+      name: "Mia",
+      role: "The Unbothered It-Girl",
+      bio: "Side ponytail, pink sunglasses on her head, and effortless 2004 street style.",
+      cfg: { gender: 'girl', skin: '#efd0b6', eyeColor: '#3d2314', hair: 'sidePony', hairColor: '#2e1a12', top: 'redWhiteStripe', bottom: 'denimShorts', shoes: 'slouchBoots', bag: 'redGlossBag', headAcc: 'pinkShades' }
     },
     {
       name: "Zoe",
       role: "The Cyber Baddie",
-      bio: "Life of the pool party. Brings chaotic energy and iconic graphic tees.",
-      cfg: { gender: 'girl', skin: '#7c533c', hair: 'curly', hairColor: '#1a1a1a', outfit: 'pinkPolo', acc: 'ipod' }
+      bio: "Voluminous curls, neon criss-cross top, and the loudest laugh at every pool party.",
+      cfg: { gender: 'girl', skin: '#8d6247', eyeColor: '#3d2314', hair: 'curly', hairColor: '#111111', top: 'neonBrat', bottom: 'blackCargos', shoes: 'whitePlatforms', bag: 'tealCityBag', headAcc: 'none' }
+    },
+    {
+      name: "Madison",
+      role: "The Beach Sweetheart",
+      bio: "Blonde pigtails and sweet smiles—secretly playing the smartest game in the villa.",
+      cfg: { gender: 'girl', skin: '#dfb694', eyeColor: '#3d2314', hair: 'pigtails', hairColor: '#f3d27a', top: 'tealWingTee', bottom: 'whiteShorts', shoes: 'tealSneakers', bag: 'pinkIpod', headAcc: 'none' }
+    },
+    {
+      name: "Amber",
+      role: "The Y2K Princess",
+      bio: "Ginger hair, two-tone pink cami, and expects full VIP treatment on every date.",
+      cfg: { gender: 'girl', skin: '#dfb694', eyeColor: '#2a85e4', hair: 'sleekPart', hairColor: '#c96a1b', top: 'pinkCorsetCami', bottom: 'pinkBeltSkirt', shoes: 'pinkHeels', bag: 'leopardBag', headAcc: 'none' }
     },
     {
       name: "Tyler",
       role: "The Skater Heartthrob",
-      bio: "Sweet, laid-back, burns CD mixtapes for his crush, and secretly loves drama.",
-      cfg: { gender: 'boy', skin: '#eab996', hair: 'skater', hairColor: '#4a3219', outfit: 'skaterTee', acc: 'beanie' }
+      bio: "Layered graphic tee, baggy jeans, and burns Avril Lavigne CDs for his crush.",
+      cfg: { gender: 'boy', skin: '#efd0b6', eyeColor: '#2e8b3c', hair: 'skater', hairColor: '#5c3c24', top: 'boyLayered', bottom: 'boyBaggyJeans', shoes: 'tealSneakers', bag: 'none', headAcc: 'truckerCap' }
     },
     {
       name: "Devon",
       role: "The Boy-Band Bombshell",
-      bio: "Frosted tips, track jackets, and smooth lines. Every girl's head turns when he walks in.",
-      cfg: { gender: 'boy', skin: '#c68658', hair: 'spiky', hairColor: '#222222', outfit: 'popTrack', acc: 'shades' }
+      bio: "Frosted spikes and retro track jacket. Turns every head the second he walks in.",
+      cfg: { gender: 'boy', skin: '#c5926b', eyeColor: '#3d2314', hair: 'spiky', hairColor: '#111111', top: 'boyTrack', bottom: 'boyBaggyJeans', shoes: 'redWedges', bag: 'none', headAcc: 'visorShades' }
     },
     {
       name: "Liam",
       role: "The Preppy Varsity Guy",
-      bio: "Acts loyal on day one, but folds the second a new bombshell texts him.",
-      cfg: { gender: 'boy', skin: '#f5d0b5', hair: 'spiky', hairColor: '#c99e48', outfit: 'pinkPolo', acc: 'none' }
+      bio: "Acts loyal on day one, but folds the second a new bombshell texts his Razr.",
+      cfg: { gender: 'boy', skin: '#f7dcc8', eyeColor: '#2a85e4', hair: 'spiky', hairColor: '#f3d27a', top: 'redPolo', bottom: 'boyBaggyJeans', shoes: 'tanWedges', bag: 'none', headAcc: 'headphones' }
     }
   ];
 
-  // Dynamic SVG Character Generator
-  function renderCharacterSVG(cfg, width = 170) {
-    // Hair back layer
+  function renderCharacterSVG(cfg, width = 210) {
     let hairBack = '';
-    if (cfg.hair === 'highlights') {
-      hairBack = `<path d="M45,55 Q35,130 42,165 L158,165 Q165,130 155,55 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
-                  <path d="M55,65 L52,160 M145,65 L148,160" stroke="#f7d574" stroke-width="5"/>`;
-    } else if (cfg.hair === 'ponytail') {
-      hairBack = `<path d="M135,45 Q175,55 165,125 Q150,135 140,115 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
-                  <path d="M52,55 Q50,100 58,110 L142,110 Q150,100 148,55 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
+    if (cfg.hair === 'sleekPart') {
+      hairBack = `
+        <path d="M46,60 Q38,155 44,218 L156,218 Q162,155 154,60 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+        <path d="M56,95 L53,212 M66,110 L64,212 M134,110 L136,212 M144,95 L147,212" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+      `;
+    } else if (cfg.hair === 'sidePony') {
+      hairBack = `
+        <path d="M132,38 Q182,42 174,115 Q168,155 142,148 Q154,115 144,85 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+        <path d="M50,60 Q45,115 58,125 L142,125 Q155,115 150,60 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+      `;
+    } else if (cfg.hair === 'pigtails') {
+      hairBack = `
+        <path d="M54,105 Q32,135 44,168 Q52,182 64,165 Q58,140 66,118 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+        <path d="M146,105 Q168,135 156,168 Q148,182 136,165 Q142,140 134,118 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+      `;
     } else if (cfg.hair === 'curly') {
-      hairBack = `<circle cx="52" cy="70" r="24" fill="${cfg.hairColor}"/><circle cx="148" cy="70" r="24" fill="${cfg.hairColor}"/>
-                  <circle cx="48" cy="105" r="26" fill="${cfg.hairColor}"/><circle cx="152" cy="105" r="26" fill="${cfg.hairColor}"/>
-                  <circle cx="55" cy="135" r="22" fill="${cfg.hairColor}"/><circle cx="145" cy="135" r="22" fill="${cfg.hairColor}"/>`;
+      hairBack = `
+        <g fill="${cfg.hairColor}" stroke="#222" stroke-width="2.2">
+          <circle cx="48" cy="60" r="18"/><circle cx="152" cy="60" r="18"/>
+          <circle cx="42" cy="88" r="20"/><circle cx="158" cy="88" r="20"/>
+          <circle cx="44" cy="118" r="20"/><circle cx="156" cy="118" r="20"/>
+          <circle cx="52" cy="145" r="18"/><circle cx="148" cy="145" r="18"/>
+          <circle cx="66" cy="162" r="16"/><circle cx="134" cy="162" r="16"/>
+        </g>
+      `;
+    } else if (cfg.hair === 'headband') {
+      hairBack = `
+        <path d="M44,62 Q34,155 46,210 L154,210 Q166,155 156,62 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+      `;
     }
 
-    // Hair front layer
+    let shoesSVG = '';
+    if (cfg.shoes === 'tanWedges') {
+      shoesSVG = `
+        <path d="M77,255 L95,255 L97,276 L73,276 Z" fill="#d9b37c" stroke="#222" stroke-width="2"/>
+        <path d="M105,255 L123,255 L127,276 L103,276 Z" fill="#d9b37c" stroke="#222" stroke-width="2"/>
+        <line x1="78" y1="262" x2="94" y2="262" stroke="#fff" stroke-width="2"/>
+        <line x1="106" y1="262" x2="122" y2="262" stroke="#fff" stroke-width="2"/>
+      `;
+    } else if (cfg.shoes === 'slouchBoots') {
+      shoesSVG = `
+        <path d="M76,232 L96,232 L97,276 L74,276 Z" fill="#6b564c" stroke="#222" stroke-width="2"/>
+        <path d="M104,232 L124,232 L126,276 L103,276 Z" fill="#6b564c" stroke="#222" stroke-width="2"/>
+        <path d="M76,244 Q86,248 96,244 M75,256 Q86,260 96,256" fill="none" stroke="#3d2f29" stroke-width="1.8"/>
+        <path d="M104,244 Q114,248 124,244 M104,256 Q114,260 125,256" fill="none" stroke="#3d2f29" stroke-width="1.8"/>
+      `;
+    } else if (cfg.shoes === 'redWedges') {
+      shoesSVG = `
+        <path d="M77,252 L95,252 L97,276 L73,276 Z" fill="#e6192e" stroke="#222" stroke-width="2"/>
+        <path d="M105,252 L123,252 L127,276 L103,276 Z" fill="#e6192e" stroke="#222" stroke-width="2"/>
+        <rect x="75" y="271" width="21" height="5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+        <rect x="104" y="271" width="21" height="5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+      `;
+    } else if (cfg.shoes === 'whitePlatforms') {
+      shoesSVG = `
+        <path d="M76,242 L96,242 L97,276 L74,276 Z" fill="#f7f7f7" stroke="#222" stroke-width="2"/>
+        <path d="M104,242 L124,242 L126,276 L103,276 Z" fill="#f7f7f7" stroke="#222" stroke-width="2"/>
+        <rect x="74" y="266" width="23" height="10" fill="#e0e0e0" stroke="#222" stroke-width="1.8"/>
+        <rect x="103" y="266" width="23" height="10" fill="#e0e0e0" stroke="#222" stroke-width="1.8"/>
+      `;
+    } else if (cfg.shoes === 'tealSneakers') {
+      shoesSVG = `
+        <rect x="75" y="262" width="21" height="14" rx="4" fill="#5ce1e6" stroke="#222" stroke-width="2"/>
+        <rect x="104" y="262" width="21" height="14" rx="4" fill="#5ce1e6" stroke="#222" stroke-width="2"/>
+        <line x1="76" y1="273" x2="95" y2="273" stroke="#fff" stroke-width="3"/>
+        <line x1="105" y1="273" x2="124" y2="273" stroke="#fff" stroke-width="3"/>
+      `;
+    } else if (cfg.shoes === 'pinkHeels') {
+      shoesSVG = `
+        <rect x="77" y="264" width="18" height="12" rx="4" fill="#ff1e8a" stroke="#222" stroke-width="2"/>
+        <rect x="105" y="264" width="18" height="12" rx="4" fill="#ff1e8a" stroke="#222" stroke-width="2"/>
+      `;
+    }
+
+    let bottomSVG = '';
+    if (cfg.bottom === 'embroideredFlares') {
+      bottomSVG = `
+        <polygon points="76,192 124,192 133,270 104,270 100,218 96,270 67,270" fill="#2c496e" stroke="#222" stroke-width="2.2"/>
+        <rect x="76" y="191" width="48" height="6" fill="#e6c15c" stroke="#222" stroke-width="1.5"/>
+        <path d="M112,225 Q122,235 114,248 Q108,255 118,262" fill="none" stroke="#f7e39c" stroke-width="2"/>
+      `;
+    } else if (cfg.bottom === 'pinkVelour') {
+      bottomSVG = `
+        <polygon points="75,192 125,192 130,270 104,270 100,218 96,270 70,270" fill="#ff1e8a" stroke="#222" stroke-width="2.2"/>
+        <line x1="80" y1="194" x2="120" y2="194" stroke="#fff" stroke-width="2.5" stroke-dasharray="3,2"/>
+      `;
+    } else if (cfg.bottom === 'denimShorts') {
+      bottomSVG = `
+        <polygon points="76,192 124,192 127,214 103,214 100,206 97,214 73,214" fill="#2b3d54" stroke="#222" stroke-width="2.2"/>
+        <rect x="76" y="191" width="48" height="6" fill="#5c3a21" stroke="#222" stroke-width="1.5"/>
+        <rect x="96" y="190" width="8" height="8" fill="#d4af37" stroke="#222" stroke-width="1.2"/>
+      `;
+    } else if (cfg.bottom === 'whiteShorts') {
+      bottomSVG = `
+        <polygon points="76,192 124,192 127,214 103,214 100,206 97,214 73,214" fill="#f7f7f7" stroke="#222" stroke-width="2.2"/>
+        <rect x="76" y="191" width="48" height="6" fill="#e0e0e0" stroke="#222" stroke-width="1.5"/>
+        <rect x="96" y="190" width="8" height="8" fill="silver" stroke="#222" stroke-width="1.2"/>
+      `;
+    } else if (cfg.bottom === 'pinkBeltSkirt') {
+      bottomSVG = `
+        <polygon points="76,192 124,192 128,216 72,216" fill="#3a5373" stroke="#222" stroke-width="2.2"/>
+        <rect x="75" y="191" width="50" height="6" fill="#ff85c2" stroke="#222" stroke-width="1.5"/>
+        <polygon points="106,196 116,196 120,210 110,210" fill="#ff85c2" stroke="#222" stroke-width="1.5"/>
+      `;
+    } else if (cfg.bottom === 'blackCargos') {
+      bottomSVG = `
+        <polygon points="73,192 127,192 131,232 103,232 100,212 97,232 69,232" fill="#181818" stroke="#222" stroke-width="2.2"/>
+        <rect x="73" y="191" width="54" height="5" fill="#fff" stroke="#222" stroke-width="1.5" stroke-dasharray="3,2"/>
+      `;
+    } else if (cfg.bottom === 'boyBaggyJeans') {
+      bottomSVG = `
+        <polygon points="72,192 128,192 133,270 103,270 100,216 97,270 67,270" fill="#3b5b82" stroke="#222" stroke-width="2.2"/>
+        <rect x="72" y="191" width="56" height="6" fill="#222"/>
+      `;
+    }
+
+    let topSVG = '';
+    if (cfg.top === 'pinkBrownPolo') {
+      topSVG = `
+        <polygon points="75,146 125,146 122,190 78,190" fill="#ff8ec7" stroke="#222" stroke-width="2.2"/>
+        <line x1="76" y1="158" x2="124" y2="158" stroke="#5c3824" stroke-width="4.5"/>
+        <line x1="77" y1="170" x2="123" y2="170" stroke="#5c3824" stroke-width="4.5"/>
+        <line x1="78" y1="182" x2="122" y2="182" stroke="#5c3824" stroke-width="4.5"/>
+        <polygon points="86,146 100,156 92,146" fill="#ff8ec7" stroke="#222" stroke-width="1.8"/>
+        <polygon points="114,146 100,156 108,146" fill="#ff8ec7" stroke="#222" stroke-width="1.8"/>
+      `;
+    } else if (cfg.top === 'redWhiteStripe') {
+      topSVG = `
+        <polygon points="75,146 125,146 122,190 78,190" fill="#e6192e" stroke="#222" stroke-width="2.2"/>
+        <line x1="76" y1="156" x2="124" y2="156" stroke="#fff" stroke-width="4"/>
+        <line x1="77" y1="167" x2="123" y2="167" stroke="#fff" stroke-width="4"/>
+        <line x1="78" y1="178" x2="122" y2="178" stroke="#fff" stroke-width="4"/>
+        <path d="M88,146 Q100,158 112,146" fill="${cfg.skin}" stroke="#222" stroke-width="2"/>
+      `;
+    } else if (cfg.top === 'yellowPolkaCami') {
+      topSVG = `
+        <line x1="84" y1="145" x2="84" y2="154" stroke="#ff2a85" stroke-width="2.2"/>
+        <line x1="116" y1="145" x2="116" y2="154" stroke="#ff2a85" stroke-width="2.2"/>
+        <polygon points="79,153 121,153 119,188 81,188" fill="#e8ff59" stroke="#222" stroke-width="2.2"/>
+        <circle cx="88" cy="162" r="2.8" fill="#ff2a85"/><circle cx="100" cy="162" r="2.8" fill="#ff2a85"/><circle cx="112" cy="162" r="2.8" fill="#ff2a85"/>
+        <circle cx="94" cy="173" r="2.8" fill="#ff2a85"/><circle cx="106" cy="173" r="2.8" fill="#ff2a85"/>
+        <circle cx="88" cy="182" r="2.8" fill="#ff2a85"/><circle cx="112" cy="182" r="2.8" fill="#ff2a85"/>
+      `;
+    } else if (cfg.top === 'tealWingTee') {
+      topSVG = `
+        <polygon points="74,146 126,146 122,190 78,190" fill="#8ce3df" stroke="#222" stroke-width="2.2"/>
+        <path d="M97,158 Q84,154 86,178 Q94,174 97,168" fill="#3a8c88" stroke="#222" stroke-width="1.2"/>
+        <path d="M103,158 Q116,154 114,178 Q106,174 103,168" fill="#3a8c88" stroke="#222" stroke-width="1.2"/>
+      `;
+    } else if (cfg.top === 'pinkCorsetCami') {
+      topSVG = `
+        <line x1="84" y1="145" x2="84" y2="154" stroke="#ff99cc" stroke-width="2.5"/>
+        <line x1="116" y1="145" x2="116" y2="154" stroke="#ff99cc" stroke-width="2.5"/>
+        <polygon points="79,153 121,153 119,186 81,186" fill="#ff99cc" stroke="#222" stroke-width="2.2"/>
+        <path d="M79,153 Q90,166 100,157 Q110,166 121,153 L120,168 L80,168 Z" fill="#b83b82" stroke="#222" stroke-width="1.8"/>
+      `;
+    } else if (cfg.top === 'neonBrat') {
+      topSVG = `
+        <polygon points="78,150 122,150 120,187 80,187" fill="#8cff00" stroke="#222" stroke-width="2.2"/>
+        <line x1="84" y1="145" x2="116" y2="156" stroke="#8cff00" stroke-width="4"/>
+        <line x1="116" y1="145" x2="84" y2="156" stroke="#8cff00" stroke-width="4"/>
+        <text x="100" y="173" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">brat</text>
+      `;
+    } else if (cfg.top === 'redPolo') {
+      topSVG = `
+        <polygon points="73,146 127,146 124,193 76,193" fill="#d9162a" stroke="#222" stroke-width="2.2"/>
+        <polygon points="85,146 100,157 92,146" fill="#fff" stroke="#222" stroke-width="1.5"/>
+        <polygon points="115,146 100,157 108,146" fill="#fff" stroke="#222" stroke-width="1.5"/>
+      `;
+    } else if (cfg.top === 'blackStarJacket') {
+      topSVG = `
+        <polygon points="75,146 125,146 121,185 79,185" fill="#181818" stroke="#222" stroke-width="2.2"/>
+        <polygon points="88,146 112,146 100,174" fill="${cfg.skin}"/>
+        <polygon points="100,155 103,163 111,163 105,168 107,176 100,171 93,176 95,168 89,163 97,163" fill="#ff2a85" stroke="#222" stroke-width="1.2"/>
+      `;
+    } else if (cfg.top === 'boyLayered') {
+      topSVG = `
+        <polygon points="69,146 131,146 128,195 72,195" fill="#4cc9f0" stroke="#222" stroke-width="2.2"/>
+        <polygon points="90,160 110,160 100,180" fill="#b8ff00" stroke="#222" stroke-width="1.5"/>
+      `;
+    } else if (cfg.top === 'boyTrack') {
+      topSVG = `
+        <polygon points="69,146 131,146 128,195 72,195" fill="#1f1f2e" stroke="#222" stroke-width="2.2"/>
+        <line x1="100" y1="146" x2="100" y2="195" stroke="#fff" stroke-width="2.5"/>
+        <line x1="71" y1="160" x2="129" y2="160" stroke="#ff1e8a" stroke-width="4.5"/>
+      `;
+    }
+
     let hairFront = '';
-    if (cfg.hair === 'highlights' || cfg.hair === 'ponytail') {
-      hairFront = `<path d="M48,68 Q55,22 100,22 Q145,22 152,68 Q125,42 100,48 Q75,42 48,68 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
+    if (cfg.hair === 'sleekPart') {
+      hairFront = `
+        <path d="M46,85 Q45,22 100,28 Q155,22 154,85 Q148,44 100,36 Q52,44 46,85 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+      `;
+    } else if (cfg.hair === 'sidePony') {
+      hairFront = `
+        <path d="M46,88 Q46,22 102,24 Q154,24 154,86 Q135,44 100,44 Q68,46 52,96 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+      `;
+    } else if (cfg.hair === 'pigtails') {
+      hairFront = `
+        <path d="M46,85 Q46,22 100,26 Q154,22 154,85 Q142,42 100,38 Q58,42 46,85 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+        <path d="M54,48 L66,68 M146,48 L134,68" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+      `;
     } else if (cfg.hair === 'curly') {
-      hairFront = `<path d="M48,65 Q60,18 100,20 Q140,18 152,65 Q125,45 100,45 Q75,45 48,65 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
-    } else if (cfg.hair === 'spiky') {
-      hairFront = `<polygon points="48,68 55,24 72,42 85,16 100,38 115,16 128,42 145,24 152,68 130,48 70,48" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
-                   <polygon points="85,16 80,28 90,28" fill="#ffe885"/>`;
+      hairFront = `
+        <path d="M46,82 Q52,20 100,22 Q148,20 154,82 Q132,42 100,44 Q68,42 46,82 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+      `;
+    } else if (cfg.hair === 'headband') {
+      hairFront = `
+        <path d="M44,86 Q44,20 100,22 Q156,20 156,86 Q142,44 100,42 Q58,44 44,86 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+        <path d="M49,54 Q100,28 151,54 L147,66 Q100,42 53,66 Z" fill="#f27d16" stroke="#222" stroke-width="2"/>
+      `;
     } else if (cfg.hair === 'skater') {
-      hairFront = `<path d="M46,72 Q52,20 102,20 Q150,20 154,72 Q125,58 72,72 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
-    }
-
-    // Outfits
-    let clothes = '';
-    if (cfg.outfit === 'pinkPolo') {
-      clothes = `
-        <!-- Flares -->
-        <polygon points="76,165 124,165 132,225 104,225 100,185 96,225 68,225" fill="#2d4c75" stroke="#222" stroke-width="2.5"/>
-        <!-- Pink Striped Polo -->
-        <polygon points="74,118 126,118 122,165 78,165" fill="#ff7eb9" stroke="#222" stroke-width="2.5"/>
-        <line x1="76" y1="130" x2="124" y2="130" stroke="#5c3824" stroke-width="4"/>
-        <line x1="77" y1="142" x2="123" y2="142" stroke="#5c3824" stroke-width="4"/>
-        <line x1="78" y1="154" x2="122" y2="154" stroke="#5c3824" stroke-width="4"/>
-        <!-- Belt -->
-        <rect x="76" y="162" width="48" height="6" fill="#f7d574" stroke="#222" stroke-width="1.5"/>
+      hairFront = `
+        <path d="M45,86 Q48,20 102,20 Q152,20 155,86 Q128,60 66,80 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
       `;
-    } else if (cfg.outfit === 'velour') {
-      clothes = `
-        <!-- Hot Pink Velour Pants -->
-        <polygon points="76,165 124,165 128,225 104,225 100,185 96,225 72,225" fill="#ff1e8a" stroke="#222" stroke-width="2.5"/>
-        <!-- Polka Dot Cami -->
-        <polygon points="78,122 122,122 120,160 80,160" fill="#e6ff4d" stroke="#222" stroke-width="2.5"/>
-        <circle cx="90" cy="135" r="3" fill="#ff1e8a"/><circle cx="110" cy="135" r="3" fill="#ff1e8a"/>
-        <circle cx="100" cy="148" r="3" fill="#ff1e8a"/>
-      `;
-    } else if (cfg.outfit === 'redStripe') {
-      clothes = `
-        <!-- Denim Mini Skirt -->
-        <polygon points="76,162 124,162 128,186 72,186" fill="#2b3d54" stroke="#222" stroke-width="2.5"/>
-        <!-- Boots -->
-        <rect x="76" y="198" width="16" height="27" fill="#5e493e" stroke="#222" stroke-width="2"/>
-        <rect x="108" y="198" width="16" height="27" fill="#5e493e" stroke="#222" stroke-width="2"/>
-        <!-- Red Striped Top -->
-        <polygon points="74,118 126,118 122,162 78,162" fill="#e6192e" stroke="#222" stroke-width="2.5"/>
-        <line x1="76" y1="128" x2="124" y2="128" stroke="#fff" stroke-width="4"/>
-        <line x1="77" y1="140" x2="123" y2="140" stroke="#fff" stroke-width="4"/>
-        <line x1="78" y1="152" x2="122" y2="152" stroke="#fff" stroke-width="4"/>
-      `;
-    } else if (cfg.outfit === 'skaterTee') {
-      clothes = `
-        <!-- Baggy Cargo Shorts -->
-        <polygon points="72,164 128,164 132,202 103,202 100,182 97,202 68,202" fill="#3a3f47" stroke="#222" stroke-width="2.5"/>
-        <!-- Layered Graphic Tee -->
-        <polygon points="68,118 132,118 128,166 72,166" fill="#00d2ff" stroke="#222" stroke-width="2.5"/>
-        <polygon points="88,128 112,128 100,152" fill="#a6ff00" stroke="#222" stroke-width="1.5"/>
-      `;
-    } else if (cfg.outfit === 'popTrack') {
-      clothes = `
-        <!-- Baggy Jeans -->
-        <polygon points="72,164 128,164 132,225 103,225 100,184 97,225 68,225" fill="#466995" stroke="#222" stroke-width="2.5"/>
-        <!-- Retro Track Jacket -->
-        <polygon points="68,118 132,118 128,165 72,165" fill="#1f1f2e" stroke="#222" stroke-width="2.5"/>
-        <line x1="100" y1="118" x2="100" y2="165" stroke="#fff" stroke-width="3"/>
-        <line x1="72" y1="130" x2="128" y2="130" stroke="#ff2a85" stroke-width="4"/>
+    } else if (cfg.hair === 'spiky') {
+      hairFront = `
+        <polygon points="46,82 54,28 72,46 86,18 100,42 114,18 128,46 146,28 154,82 134,48 66,48" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+        <polygon points="86,18 81,30 91,30" fill="#f7e39c"/>
+        <polygon points="114,18 109,30 119,30" fill="#f7e39c"/>
       `;
     }
 
-    // Accessories
-    let prop = '';
-    if (cfg.acc === 'shades') {
-      prop = `
-        <rect x="64" y="64" width="30" height="15" rx="5" fill="#ff2a85" fill-opacity="0.7" stroke="#222" stroke-width="2"/>
-        <rect x="106" y="64" width="30" height="15" rx="5" fill="#ff2a85" fill-opacity="0.7" stroke="#222" stroke-width="2"/>
-        <line x1="94" y1="70" x2="106" y2="70" stroke="#222" stroke-width="2.5"/>
+    let bagSVG = '';
+    if (cfg.bag === 'tealCityBag') {
+      bagSVG = `
+        <path d="M134,175 Q143,160 152,175" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="128" y="175" width="30" height="20" rx="5" fill="#4deeea" stroke="#222" stroke-width="2"/>
+        <line x1="133" y1="183" x2="153" y2="183" stroke="#222" stroke-width="1.5"/>
       `;
-    } else if (cfg.acc === 'ipod') {
-      prop = `
-        <rect x="136" y="148" width="16" height="26" rx="3" fill="#ff4da6" stroke="#222" stroke-width="2"/>
-        <rect x="139" y="151" width="10" height="8" fill="#d9f7ff"/>
-        <circle cx="144" cy="166" r="4" fill="#fff"/>
-        <path d="M136,160 Q118,150 112,122" fill="none" stroke="#fff" stroke-width="2"/>
+    } else if (cfg.bag === 'redGlossBag') {
+      bagSVG = `
+        <path d="M135,174 Q143,158 151,174" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="129" y="174" width="28" height="19" rx="4" fill="#e6192e" stroke="#222" stroke-width="2"/>
+        <rect x="140" y="180" width="6" height="6" fill="silver" stroke="#222" stroke-width="1"/>
       `;
-    } else if (cfg.acc === 'beanie') {
-      prop = `
-        <path d="M58,34 Q100,10 142,34 Z" fill="#00f0ff" stroke="#222" stroke-width="2.5"/>
-        <rect x="54" y="32" width="92" height="7" rx="3" fill="#222"/>
+    } else if (cfg.bag === 'leopardBag') {
+      bagSVG = `
+        <path d="M135,174 Q143,158 151,174" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="129" y="174" width="28" height="19" rx="5" fill="#c99e67" stroke="#222" stroke-width="2"/>
+        <circle cx="136" cy="181" r="2" fill="#3b2614"/><circle cx="147" cy="185" r="2.2" fill="#3b2614"/>
+      `;
+    } else if (cfg.bag === 'pinkIpod') {
+      bagSVG = `
+        <rect x="136" y="168" width="16" height="27" rx="3" fill="#ff3399" stroke="#222" stroke-width="2"/>
+        <rect x="139" y="171" width="10" height="9" fill="#d6f5ff" stroke="#222" stroke-width="1"/>
+        <circle cx="144" cy="187" r="4" fill="#fff"/>
+        <path d="M136,180 Q120,170 112,146" fill="none" stroke="#fff" stroke-width="2"/>
       `;
     }
 
-    // Mouth style by gender
-    const mouth = cfg.gender === 'girl'
-      ? `<ellipse cx="100" cy="96" rx="7" ry="4" fill="#ff5ca8" stroke="#222" stroke-width="1.5"/>`
-      : `<path d="M92,95 Q100,101 108,95" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>`;
+    let headAccSVG = '';
+    if (cfg.headAcc === 'pinkShades') {
+      headAccSVG = `
+        <ellipse cx="78" cy="48" rx="16" ry="9" fill="#1a1a1a" stroke="#ff7ac6" stroke-width="3.5"/>
+        <ellipse cx="122" cy="48" rx="16" ry="9" fill="#1a1a1a" stroke="#ff7ac6" stroke-width="3.5"/>
+        <line x1="94" y1="48" x2="106" y2="48" stroke="#ff7ac6" stroke-width="3.5"/>
+      `;
+    } else if (cfg.headAcc === 'visorShades') {
+      headAccSVG = `
+        <rect x="58" y="74" width="36" height="16" rx="6" fill="#2e1810" fill-opacity="0.82" stroke="#111" stroke-width="2"/>
+        <rect x="106" y="74" width="36" height="16" rx="6" fill="#2e1810" fill-opacity="0.82" stroke="#111" stroke-width="2"/>
+        <line x1="94" y1="80" x2="106" y2="80" stroke="#111" stroke-width="2.5"/>
+      `;
+    } else if (cfg.headAcc === 'truckerCap') {
+      headAccSVG = `
+        <path d="M56,36 Q100,10 144,36 Z" fill="#00e5ff" stroke="#222" stroke-width="2.2"/>
+        <rect x="52" y="34" width="96" height="7" rx="3" fill="#fff" stroke="#222" stroke-width="2"/>
+      `;
+    } else if (cfg.headAcc === 'headphones') {
+      headAccSVG = `
+        <path d="M44,82 Q44,16 100,16 Q156,16 156,82" fill="none" stroke="#c0c0c0" stroke-width="5"/>
+        <rect x="38" y="74" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#222" stroke-width="2"/>
+        <rect x="150" y="74" width="12" height="24" rx="5" fill="#e0e0e0" stroke="#222" stroke-width="2"/>
+      `;
+    }
+
+    const lashesSVG = cfg.gender === 'girl' ? `
+      <line x1="65" y1="78" x2="60" y2="73" stroke="#111" stroke-width="2"/>
+      <line x1="71" y1="75" x2="68" y2="69" stroke="#111" stroke-width="2"/>
+      <line x1="135" y1="78" x2="140" y2="73" stroke="#111" stroke-width="2"/>
+      <line x1="129" y1="75" x2="132" y2="69" stroke="#111" stroke-width="2"/>
+    ` : '';
+
+    const mouthSVG = cfg.gender === 'girl' ? `
+      <path d="M91,114 Q96,110 100,112 Q104,110 109,114 Q100,122 91,114 Z" fill="#e85d99" stroke="#222" stroke-width="1.8"/>
+      <line x1="92" y1="114" x2="108" y2="114" stroke="#222" stroke-width="1.2"/>
+    ` : `
+      <path d="M91,114 Q100,120 109,114" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+    `;
+
+    const hoopsSVG = cfg.gender === 'girl' ? `
+      <circle cx="48" cy="108" r="8" fill="none" stroke="#e6c15c" stroke-width="2.2"/>
+      <circle cx="152" cy="108" r="8" fill="none" stroke="#e6c15c" stroke-width="2.2"/>
+    ` : '';
 
     return `
-      <svg viewBox="0 0 200 235" width="${width}" xmlns="http://w3.org">
+      <svg viewBox="0 0 200 285" width="${width}" xmlns="http://w3.org">
         ${hairBack}
-        <!-- Arms & Legs -->
-        <line x1="72" y1="124" x2="56" y2="162" stroke="${cfg.skin}" stroke-width="10" stroke-linecap="round"/>
-        <line x1="128" y1="124" x2="144" y2="162" stroke="${cfg.skin}" stroke-width="10" stroke-linecap="round"/>
-        <rect x="78" y="180" width="14" height="44" fill="${cfg.skin}"/>
-        <rect x="108" y="180" width="14" height="44" fill="${cfg.skin}"/>
-        ${clothes}
-        <!-- Neck & Chibi Head -->
-        <rect x="92" y="106" width="16" height="16" fill="${cfg.skin}" stroke="#222" stroke-width="2"/>
-        <rect x="54" y="32" width="92" height="78" rx="38" fill="${cfg.skin}" stroke="#222" stroke-width="2.5"/>
-        <!-- Eyes -->
-        <circle cx="80" cy="72" r="8" fill="#fff" stroke="#222" stroke-width="2"/>
-        <circle cx="80" cy="72" r="4.5" fill="#2b5c34"/>
-        <circle cx="78" cy="70" r="1.5" fill="#fff"/>
-        <circle cx="120" cy="72" r="8" fill="#fff" stroke="#222" stroke-width="2"/>
-        <circle cx="120" cy="72" r="4.5" fill="#2b5c34"/>
-        <circle cx="118" cy="70" r="1.5" fill="#fff"/>
-        <!-- Eyebrows & Nose -->
-        <path d="M68,60 Q80,56 90,61" fill="none" stroke="#222" stroke-width="2.5"/>
-        <path d="M110,61 Q120,56 132,60" fill="none" stroke="#222" stroke-width="2.5"/>
-        <path d="M100,74 L98,84 L103,85" fill="none" stroke="#8a624a" stroke-width="2"/>
-        ${mouth}
+        <line x1="72" y1="150" x2="56" y2="195" stroke="${cfg.skin}" stroke-width="9" stroke-linecap="round"/>
+        <line x1="128" y1="150" x2="144" y2="195" stroke="${cfg.skin}" stroke-width="9" stroke-linecap="round"/>
+        <rect x="78" y="185" width="44" height="16" fill="${cfg.skin}"/>
+        <rect x="78" y="210" width="15" height="58" fill="${cfg.skin}" stroke="#222" stroke-width="1.8"/>
+        <rect x="107" y="210" width="15" height="58" fill="${cfg.skin}" stroke="#222" stroke-width="1.8"/>
+        ${shoesSVG}
+        ${bottomSVG}
+        ${topSVG}
+        <rect x="93" y="130" width="14" height="18" fill="${cfg.skin}" stroke="#222" stroke-width="2"/>
+        <ellipse cx="49" cy="96" rx="7" ry="11" fill="${cfg.skin}" stroke="#222" stroke-width="2"/>
+        <ellipse cx="151" cy="96" rx="7" ry="11" fill="${cfg.skin}" stroke="#222" stroke-width="2"/>
+        ${hoopsSVG}
+        <rect x="51" y="34" width="98" height="98" rx="44" fill="${cfg.skin}" stroke="#222" stroke-width="2.5"/>
+        <ellipse cx="77" cy="83" rx="12" ry="8" fill="#fff" stroke="#222" stroke-width="2.2"/>
+        <circle cx="77" cy="83" r="5.5" fill="${cfg.eyeColor}"/>
+        <circle cx="77" cy="83" r="2.8" fill="#111"/>
+        <circle cx="74" cy="80" r="1.8" fill="#fff"/>
+        <ellipse cx="123" cy="83" rx="12" ry="8" fill="#fff" stroke="#222" stroke-width="2.2"/>
+        <circle cx="123" cy="83" r="5.5" fill="${cfg.eyeColor}"/>
+        <circle cx="123" cy="83" r="2.8" fill="#111"/>
+        <circle cx="120" cy="80" r="1.8" fill="#fff"/>
+        ${lashesSVG}
+        <path d="M64,71 Q77,66 89,71" fill="none" stroke="#2e1a12" stroke-width="3" stroke-linecap="round"/>
+        <path d="M111,71 Q123,66 136,71" fill="none" stroke="#2e1a12" stroke-width="3" stroke-linecap="round"/>
+        <path d="M100,82 L97,98 Q100,101 103,98" fill="none" stroke="#7a563e" stroke-width="2"/>
+        ${mouthSVG}
         ${hairFront}
-        ${prop}
+        ${bagSVG}
+        ${headAccSVG}
       </svg>
     `;
   }
 
+  function initSwatches() {
+    const skinDiv = document.getElementById('skin-swatches');
+    skinTones.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'swatch-btn' + (c === playerState.skin ? ' selected' : '');
+      b.style.background = c;
+      b.onclick = () => {
+        playerState.skin = c;
+        skinDiv.querySelectorAll('.swatch-btn').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        updateAvatar();
+      };
+      skinDiv.appendChild(b);
+    });
+
+    const eyeDiv = document.getElementById('eye-swatches');
+    eyeColors.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'swatch-btn' + (c === playerState.eyeColor ? ' selected' : '');
+      b.style.background = c;
+      b.onclick = () => {
+        playerState.eyeColor = c;
+        eyeDiv.querySelectorAll('.swatch-btn').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        updateAvatar();
+      };
+      eyeDiv.appendChild(b);
+    });
+
+    const hairDiv = document.getElementById('hair-swatches');
+    hairColors.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'swatch-btn' + (c === playerState.hairColor ? ' selected' : '');
+      b.style.background = c;
+      b.onclick = () => {
+        playerState.hairColor = c;
+        hairDiv.querySelectorAll('.swatch-btn').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        updateAvatar();
+      };
+      hairDiv.appendChild(b);
+    });
+  }
+
   function updateAvatar() {
-    document.getElementById('player-avatar-box').innerHTML = renderCharacterSVG(playerState, 190);
-    const vibeNames = {
-      pinkPolo: "PREPPY MALL RAT",
-      velour: "MCBLING POP STAR",
-      redStripe: "EDGY Y2K BADDIE",
-      skaterTee: "2004 SKATER VIBES",
-      popTrack: "TRL HEARTTHROB"
+    document.getElementById('player-avatar-box').innerHTML = renderCharacterSVG(playerState, 225);
+    const tags = {
+      pinkBrownPolo: "2004 MALL QUEEN",
+      redWhiteStripe: "EDGY Y2K BADDIE",
+      yellowPolkaCami: "JUICY VELOUR ICON",
+      tealWingTee: "ANGEL WING CYBER",
+      pinkCorsetCami: "MCBLING PRINCESS",
+      neonBrat: "RAVE CLUB KID",
+      redPolo: "PREPPY HEARTBREAKER",
+      blackStarJacket: "ROCKSTAR REBEL",
+      boyLayered: "2004 SKATER BOY",
+      boyTrack: "TRL BOY-BAND STAR"
     };
-    document.getElementById('style-tag').textContent = "VIBE: " + (vibeNames[playerState.outfit] || "Y2K ICON");
+    document.getElementById('style-tag').textContent = "VIBE: " + (tags[playerState.top] || "Y2K ICON");
   }
 
   function setPlayer(key, val, btn) {
@@ -643,11 +1030,29 @@
     updateAvatar();
   }
 
+  function randomizeFit() {
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    playerState.hair = pick(['sleekPart', 'sidePony', 'pigtails', 'curly', 'headband', 'skater', 'spiky']);
+    playerState.top = pick(['pinkBrownPolo', 'redWhiteStripe', 'yellowPolkaCami', 'tealWingTee', 'pinkCorsetCami', 'neonBrat', 'redPolo', 'blackStarJacket', 'boyLayered', 'boyTrack']);
+    playerState.bottom = pick(['embroideredFlares', 'pinkVelour', 'denimShorts', 'whiteShorts', 'pinkBeltSkirt', 'blackCargos', 'boyBaggyJeans']);
+    playerState.shoes = pick(['tanWedges', 'slouchBoots', 'redWedges', 'whitePlatforms', 'tealSneakers', 'pinkHeels']);
+    playerState.bag = pick(['tealCityBag', 'redGlossBag', 'leopardBag', 'pinkIpod', 'none']);
+    playerState.headAcc = pick(['pinkShades', 'visorShades', 'truckerCap', 'headphones', 'none']);
+
+    document.querySelectorAll('.y2k-btn').forEach(btn => {
+      const k = btn.getAttribute('data-key');
+      const v = btn.getAttribute('data-val');
+      if (k && playerState[k] === v) btn.classList.add('selected');
+      else if (k) btn.classList.remove('selected');
+    });
+    updateAvatar();
+  }
+
   function renderCast() {
     const container = document.getElementById('cast-container');
     container.innerHTML = castMembers.map(c => `
       <div class="cast-card">
-        ${renderCharacterSVG(c.cfg, 130)}
+        ${renderCharacterSVG(c.cfg, 145)}
         <h3>${c.name}</h3>
         <div class="vibe">${c.role}</div>
         <p>${c.bio}</p>
@@ -655,7 +1060,6 @@
     `).join('');
   }
 
-  // Episode 1 Story Nodes
   let romance = 50;
   let drama = 20;
 
@@ -663,23 +1067,23 @@
     {
       locClass: "loc-pool",
       locName: "📍 LOCATION: INFLATABLE POOL DECK",
-      npcIndex: 0,
-      speaker: "CHLOE (The Y2K Princess)",
-      text: "Omg, your outfit is literally so 2004! Before the first recoupling tonight, who are you pulling for a chat by the pool?",
+      npcIndex: 4,
+      speaker: "AMBER (The Y2K Princess)",
+      text: "Omg, your outfit is literally straight out of a 2004 fashion magazine! Before the first recoupling tonight, who are you pulling for a chat by the pool?",
       phone: "📩 I'VE GOT A TEXT! The boys are ready to mingle. Make your move before Devon the bombshell arrives! #Villa2004",
       choices: [
         { label: "Flirt with Tyler (The Skater Heartthrob)", rom: +15, dra: +5, next: 1 },
-        { label: "Pull Devon (The Boy-Band Bombshell) away from Chloe", rom: +10, dra: +25, next: 2 },
-        { label: "Tell Raven you're here to stir up drama", rom: 0, dra: +30, next: 3 }
+        { label: "Pull Devon (The Boy-Band Bombshell) away from Amber", rom: +10, dra: +25, next: 2 },
+        { label: "Team up with Scarlett to stir up villa drama", rom: 0, dra: +30, next: 3 }
       ]
     },
     {
       locClass: "loc-mall",
       locName: "📍 LOCATION: 2004 BEACHFRONT MALL DATE",
-      npcIndex: 3,
+      npcIndex: 5,
       speaker: "TYLER (The Skater Heartthrob)",
-      text: "Yo, I burned you a mixtape CD with Avril Lavigne and Usher on it. Honestly, you're way cooler than everyone else in the villa.",
-      phone: "📩 ALERT! Hidden cameras caught you and Tyler sharing headphones at the food court! Public vote +10%!",
+      text: "Yo, I burned you a mixtape CD with Avril Lavigne and Usher on it. Honestly, you have the best style in the entire villa.",
+      phone: "📩 ALERT! Hidden cameras caught you and Tyler sharing iPod headphones at the food court! Public vote +10%!",
       choices: [
         { label: "Kiss him on the cheek & couple up at the Firepit", rom: +25, dra: 0, next: 4 },
         { label: "Keep your options open for the Firepit twist", rom: -5, dra: +20, next: 4 }
@@ -688,10 +1092,10 @@
     {
       locClass: "loc-firepit",
       locName: "📍 LOCATION: NEON LAVA-LAMP FIREPIT",
-      npcIndex: 4,
+      npcIndex: 6,
       speaker: "DEVON (The Boy-Band Bombshell)",
-      text: "Chloe is glaring daggers at us right now, and honestly? I love it. Pick me at the recoupling tonight and we'll run this villa.",
-      phone: "📩 DRAMA ALERT! Chloe just threw her pink iPod Mini onto a beanbag! Recoupling starts NOW!",
+      text: "Amber is glaring daggers at us right now, and honestly? I love it. Pick me at the recoupling tonight and we'll run this villa.",
+      phone: "📩 DRAMA ALERT! Amber just threw her pink iPod Mini onto a beanbag! Recoupling starts NOW!",
       choices: [
         { label: "Couple up with Devon in front of everyone", rom: +20, dra: +30, next: 4 },
         { label: "Curve Devon and pick Liam instead", rom: +5, dra: +35, next: 4 }
@@ -700,10 +1104,10 @@
     {
       locClass: "loc-firepit",
       locName: "📍 LOCATION: NEON LAVA-LAMP FIREPIT",
-      npcIndex: 1,
-      speaker: "RAVEN (The Rebel Rocker)",
-      text: "Finally someone with backbone! Let's team up, expose Liam's secret DMs, and steal whoever we want at the firepit.",
-      phone: "📩 SECRET TEXT: Raven leaked Liam's flip-phone messages to the group chat! Chaos level MAX!",
+      npcIndex: 0,
+      speaker: "SCARLETT (The Rebel Rocker)",
+      text: "Finally someone with backbone! Let's expose Liam's secret flip-phone texts and steal whoever we want at the firepit.",
+      phone: "📩 SECRET TEXT: Scarlett leaked Liam's Razr messages to the group chat! Chaos level MAX!",
       choices: [
         { label: "Own the chaos at the Firepit ceremony", rom: +10, dra: +35, next: 4 }
       ]
@@ -713,8 +1117,8 @@
       locName: "📍 EPISODE 1 FINALE // FIREPIT RECOUPLING",
       npcIndex: 2,
       speaker: "ZOE (The Cyber Baddie)",
-      text: "Episode 1 complete! You survived the first recoupling, served an iconic 2004 look, and already have the whole villa talking.",
-      phone: "📩 TO BE CONTINUED... Ready for Episode 2: Casa Amor? Replay to unlock different outfits & drama!",
+      text: "Episode 1 complete! You survived the first recoupling, served an iconic 2004 outfit, and already have the whole villa talking.",
+      phone: "📩 TO BE CONTINUED... Ready for Episode 2: Casa Amor? Replay or head back to the Closet to style a new fit!",
       choices: [
         { label: "🔄 Replay Episode 1 with a New Outfit", rom: 0, dra: 0, reset: true }
       ]
@@ -729,7 +1133,7 @@
     document.getElementById('speaker-name').textContent = s.speaker;
     document.getElementById('dialogue-text').textContent = s.text;
     document.getElementById('phone-msg').textContent = s.phone;
-    document.getElementById('scene-npc-avatar').innerHTML = renderCharacterSVG(castMembers[s.npcIndex].cfg, 115);
+    document.getElementById('scene-npc-avatar').innerHTML = renderCharacterSVG(castMembers[s.npcIndex].cfg, 125);
 
     const choiceDiv = document.getElementById('choice-container');
     choiceDiv.innerHTML = '';
@@ -758,14 +1162,21 @@
     document.getElementById('drama-pts').textContent = drama;
   }
 
-  function switchTab(tabId) {
+  function switchTab(tabId, btn) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
-    event.target.classList.add('active');
+    btn.classList.add('active');
   }
 
-  // Initialize
+  function switchSubTab(paneId, btn) {
+    document.querySelectorAll('.closet-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(paneId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  initSwatches();
   updateAvatar();
   renderCast();
   loadScene(0);
