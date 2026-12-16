@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VILLA 2004 // Y2K Reality Dating Sim</title>
+  <style>
+    :root {
+      --pink: #ff2a85;
+      --hotpink: #ff6ec7;
+      --cyan: #00f0ff;
+      --lime: #a6ff00;
+      --purple: #6a0dad;
+      --bg-grad: linear-gradient(135deg, #ff9a9e 0%, #fecfef 45%, #a1c4fd 100%);
+    }
+
+    * { box-sizing: border-box; font-family: "Trebuchet MS", Tahoma, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-grad);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: #222;
+    }
+
+    /* Classic Y2K Window Frame */
+    .y2k-window {
+      width: 100%;
+      max-width: 960px;
+      background: #fff0f8;
+      border: 3px solid #fff;
+      outline: 2px solid var(--pink);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(106, 13, 173, 0.25);
+      overflow: hidden;
+    }
+
+    .title-bar {
+      background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
+      color: #fff;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 2px #000;
+    }
+
+    .title-buttons span {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      background: #ffe6f2;
+      color: var(--pink);
+      text-align: center;
+      line-height: 16px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-left: 4px;
+      border: 1px solid #fff;
+    }
+
+    .marquee-bar {
+      background: #1a002b;
+      color: var(--lime);
+      font-size: 12px;
+      padding: 4px 0;
+      border-bottom: 2px solid var(--pink);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      background: #ffd6eb;
+      padding: 8px 12px 0;
+      gap: 6px;
+      border-bottom: 2px solid var(--pink);
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 2px solid var(--pink);
+      border-bottom: none;
+      padding: 8px 16px;
+      border-radius: 10px 10px 0 0;
+      font-weight: bold;
+      color: var(--purple);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .screen { display: none; padding: 18px; }
+    .screen.active { display: block; }
+
+    /* Dress-Up & Cast Layout */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-card {
+      background: radial-gradient(circle at top, #ffffff, #ffd1ea);
+      border: 2px dashed var(--pink);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .char-badge {
+      display: inline-block;
+      background: var(--purple);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-box {
+      background: #fff;
+      border: 2px solid #ffb3d9;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .control-box h4 {
+      margin: 0 0 8px;
+      color: var(--pink);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .y2k-btn {
+      background: linear-gradient(180deg, #ffffff, #ffe0f0);
+      border: 2px solid var(--pink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #4a004e;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .y2k-btn:hover { transform: scale(1.04); background: #fff5fa; }
+    .y2k-btn.selected {
+      background: var(--pink);
+      color: #fff;
+      box-shadow: 0 0 8px var(--hotpink);
+    }
+
+    /* Cast Cards */
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .cast-card {
+      background: #fff;
+      border: 2px solid var(--pink);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .cast-card h3 { margin: 6px 0 2px; color: var(--purple); font-size: 16px; }
+    .cast-card .vibe { font-size: 11px; color: var(--pink); font-weight: bold; }
+    .cast-card p { font-size: 12px; color: #555; margin: 6px 0 0; }
+
+    /* Villa Episode & Flip Phone */
+    .villa-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 16px;
+    }
+
+    @media (max-width: 750px) {
+      .villa-layout { grid-template-columns: 1fr; }
+    }
+
+    .scene-box {
+      border: 3px solid var(--purple);
+      border-radius: 12px;
+      padding: 16px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.4s;
+    }
+
+    .loc-pool { background: linear-gradient(180deg, #7be8ff 0%, #d8f8ff 65%, #ffe6f7 100%); }
+    .loc-firepit { background: linear-gradient(180deg, #2c0735 0%, #721158 65%, #ff5e62 100%); color: #fff; }
+    .loc-mall { background: linear-gradient(180deg, #fbc2eb 0%, #a6c1ee 100%); }
+
+    .scene-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.88);
+      color: #222;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .dialogue-stage {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .speech-bubble {
+      background: rgba(255, 255, 255, 0.94);
+      color: #222;
+      border: 2px solid var(--pink);
+      border-radius: 12px;
+      padding: 12px;
+      flex: 1;
+      box-shadow: 4px 4px 0 rgba(255, 42, 133, 0.3);
+    }
+
+    .speech-bubble strong { color: var(--pink); display: block; margin-bottom: 4px; }
+
+    .choice-list { display: flex; flex-direction: column; gap: 8px; }
+    .choice-btn {
+      background: #fff;
+      border: 2px solid var(--purple);
+      border-radius: 8px;
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: bold;
+      color: #222;
+      cursor: pointer;
+    }
+    .choice-btn:hover { background: var(--lime); }
+
+    /* Motorola Razr Style Flip Phone */
+    .flip-phone {
+      background: linear-gradient(145deg, #ff5ca8, #d9006c);
+      border: 3px solid #fff;
+      border-radius: 24px;
+      padding: 14px 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      color: #fff;
+      text-align: center;
+    }
+
+    .phone-screen {
+      background: #c7f0d8;
+      color: #102a1c;
+      border: 3px solid #333;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      min-height: 130px;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .phone-alert {
+      background: #102a1c;
+      color: #c7f0d8;
+      padding: 2px 6px;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 6px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0.4; } }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .key {
+      background: silver;
+      color: #222;
+      border-radius: 6px;
+      padding: 4px;
+      font-size: 10px;
+      font-weight: bold;
+      border: 1px solid #fff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="y2k-window">
+  <div class="title-bar">
+    <span>★ VILLA 2004.EXE // TRL PARADISE ★</span>
+    <div class="title-buttons"><span>_</span><span>□</span><span>×</span></div>
+  </div>
+  <div class="marquee-bar">
+    <marquee scrollamount="5">
+      ✦ WELCOME TO VILLA 2004 ✦ NEW BOMBSHELLS ENTERING TONIGHT ✦ KEEP YOUR FLIP PHONE CHARGED &amp; YOUR LIP GLOSS POPPIN' ✦
+    </marquee>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('closet')">1. Closet &amp; Avatar</button>
+    <button class="tab-btn" onclick="switchTab('cast')">2. Meet the Cast (Girls &amp; Boys)</button>
+    <button class="tab-btn" onclick="switchTab('villa')">3. Play Episode 1</button>
+  </div>
+
+  <!-- TAB 1: DRESS UP STUDIO -->
+  <div id="closet" class="screen active">
+    <div class="studio-grid">
+      <div class="stage-card">
+        <div class="char-badge" id="style-tag">VIBE: PREPPY MALL RAT</div>
+        <div id="player-avatar-box"></div>
+        <h3 style="margin:6px 0 2px;color:var(--purple);">YOUR ISLANDER</h3>
+        <div style="font-size:12px;color:#555;">Style Points: <strong id="style-score">100</strong></div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-box">
+          <h4>Body Type</h4>
+          <div class="btn-row">
+            <button class="y2k-btn selected" onclick="setPlayer('gender','girl',this)">Girl Islander</button>
+            <button class="y2k-btn" onclick="setPlayer('gender','boy',this)">Boy Islander</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <h4>2004 Hairstyles</h4>
+          <div class="btn-row">
+            <button class="y2k-btn selected" onclick="setPlayer('hair','highlights',this)">Chunky Highlights</button>
+            <button class="y2k-btn" onclick="setPlayer('hair','ponytail',this)">High Side-Pony</button>
+            <button class="y2k-btn" onclick="setPlayer('hair','curly',this)">Curly Fro</button>
+            <button class="y2k-btn" onclick="setPlayer('hair','spiky',this)">Frosted Spikes</button>
+            <button class="y2k-btn" onclick="setPlayer('hair','skater',this)">Skater Swoop</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <h4>Y2K Outfits (Inspired by Your Moodboard)</h4>
+          <div class="btn-row">
+            <button class="y2k-btn selected" onclick="setPlayer('outfit','pinkPolo',this)">Pink Striped Polo &amp; Flares</button>
+            <button class="y2k-btn" onclick="setPlayer('outfit','velour',this)">Hot Pink Velour &amp; Polka Cami</button>
+            <button class="y2k-btn" onclick="setPlayer('outfit','redStripe',this)">Red Stripe Top &amp; Denim Mini</button>
+            <button class="y2k-btn" onclick="setPlayer('outfit','skaterTee',this)">Layered Graphic Tee &amp; Cargos</button>
+            <button class="y2k-btn" onclick="setPlayer('outfit','popTrack',this)">Track Jacket &amp; Baggy Jeans</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <h4>Accessories</h4>
+          <div class="btn-row">
+            <button class="y2k-btn selected" onclick="setPlayer('acc','shades',this)">Tinted Visor Shades</button>
+            <button class="y2k-btn" onclick="setPlayer('acc','ipod',this)">Pink iPod Mini</button>
+            <button class="y2k-btn" onclick="setPlayer('acc','beanie',this)">Trucker Cap</button>
+            <button class="y2k-btn" onclick="setPlayer('acc','none',this)">No Extra Prop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: THE CAST -->
+  <div id="cast" class="screen">
+    <h2 style="margin-top:0;color:var(--purple);">Villa 2004 Islanders</h2>
+    <div class="cast-grid" id="cast-container"></div>
+  </div>
+
+  <!-- TAB 3: VILLA EPISODE -->
+  <div id="villa" class="screen">
+    <div class="villa-layout">
+      <div id="scene-box" class="scene-box loc-pool">
+        <div class="scene-header">
+          <span id="loc-label">📍 LOCATION: INFLATABLE POOL DECK</span>
+          <span>❤️ ROMANCE: <span id="romance-pts">50</span>% | 🔥 DRAMA: <span id="drama-pts">20</span>%</span>
+        </div>
+
+        <div class="dialogue-stage">
+          <div id="scene-npc-avatar" style="width:120px;flex-shrink:0;"></div>
+          <div class="speech-bubble">
+            <strong id="speaker-name">CHLOE (The Y2K Princess)</strong>
+            <span id="dialogue-text">Omg, I love your outfit! Did you literally just get off the plane from 2004? Quick—before the boys walk out, who are you eyeing for the first coupling?</span>
+          </div>
+        </div>
+
+        <div class="choice-list" id="choice-container"></div>
+      </div>
+
+      <div class="flip-phone">
+        <div style="font-size:11px;font-weight:bold;margin-bottom:6px;">MOTOROLA RAZR // VILLA SIM</div>
+        <div class="phone-screen">
+          <div class="phone-alert">📩 I'VE GOT A TEXT!</div>
+          <div id="phone-msg">Welcome to Villa 2004! Tonight there will be a recoupling. Whoever is left single risks getting dumped! #XOXO</div>
+        </div>
+        <div class="keypad">
+          <div class="key">1 .@</div><div class="key">2 ABC</div><div class="key">3 DEF</div>
+          <div class="key">4 GHI</div><div class="key">5 JKL</div><div class="key">6 MNO</div>
+          <div class="key">7 PQRS</div><div class="key">8 TUV</div><div class="key">9 WXYZ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Player State
+  const playerState = {
+    gender: 'girl',
+    skin: '#f2cbb0',
+    hair: 'highlights',
+    hairColor: '#5c3824',
+    outfit: 'pinkPolo',
+    acc: 'shades'
+  };
+
+  // Full Cast (Girls + New Boy Characters)
+  const castMembers = [
+    {
+      name: "Chloe",
+      role: "The Y2K Princess",
+      bio: "Obsessed with pink velour, lip gloss, and getting first pick at every firepit.",
+      cfg: { gender: 'girl', skin: '#f5d0b5', hair: 'ponytail', hairColor: '#d97b29', outfit: 'velour', acc: 'ipod' }
+    },
+    {
+      name: "Raven",
+      role: "The Rebel Rocker",
+      bio: "Brutally honest, wears low-rise flares, and isn't afraid to steal someone's man.",
+      cfg: { gender: 'girl', skin: '#f2cbb0', hair: 'highlights', hairColor: '#8c1d1d', outfit: 'redStripe', acc: 'shades' }
+    },
+    {
+      name: "Zoe",
+      role: "The Cyber Baddie",
+      bio: "Life of the pool party. Brings chaotic energy and iconic graphic tees.",
+      cfg: { gender: 'girl', skin: '#7c533c', hair: 'curly', hairColor: '#1a1a1a', outfit: 'pinkPolo', acc: 'ipod' }
+    },
+    {
+      name: "Tyler",
+      role: "The Skater Heartthrob",
+      bio: "Sweet, laid-back, burns CD mixtapes for his crush, and secretly loves drama.",
+      cfg: { gender: 'boy', skin: '#eab996', hair: 'skater', hairColor: '#4a3219', outfit: 'skaterTee', acc: 'beanie' }
+    },
+    {
+      name: "Devon",
+      role: "The Boy-Band Bombshell",
+      bio: "Frosted tips, track jackets, and smooth lines. Every girl's head turns when he walks in.",
+      cfg: { gender: 'boy', skin: '#c68658', hair: 'spiky', hairColor: '#222222', outfit: 'popTrack', acc: 'shades' }
+    },
+    {
+      name: "Liam",
+      role: "The Preppy Varsity Guy",
+      bio: "Acts loyal on day one, but folds the second a new bombshell texts him.",
+      cfg: { gender: 'boy', skin: '#f5d0b5', hair: 'spiky', hairColor: '#c99e48', outfit: 'pinkPolo', acc: 'none' }
+    }
+  ];
+
+  // Dynamic SVG Character Generator
+  function renderCharacterSVG(cfg, width = 170) {
+    // Hair back layer
+    let hairBack = '';
+    if (cfg.hair === 'highlights') {
+      hairBack = `<path d="M45,55 Q35,130 42,165 L158,165 Q165,130 155,55 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+                  <path d="M55,65 L52,160 M145,65 L148,160" stroke="#f7d574" stroke-width="5"/>`;
+    } else if (cfg.hair === 'ponytail') {
+      hairBack = `<path d="M135,45 Q175,55 165,125 Q150,135 140,115 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+                  <path d="M52,55 Q50,100 58,110 L142,110 Q150,100 148,55 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
+    } else if (cfg.hair === 'curly') {
+      hairBack = `<circle cx="52" cy="70" r="24" fill="${cfg.hairColor}"/><circle cx="148" cy="70" r="24" fill="${cfg.hairColor}"/>
+                  <circle cx="48" cy="105" r="26" fill="${cfg.hairColor}"/><circle cx="152" cy="105" r="26" fill="${cfg.hairColor}"/>
+                  <circle cx="55" cy="135" r="22" fill="${cfg.hairColor}"/><circle cx="145" cy="135" r="22" fill="${cfg.hairColor}"/>`;
+    }
+
+    // Hair front layer
+    let hairFront = '';
+    if (cfg.hair === 'highlights' || cfg.hair === 'ponytail') {
+      hairFront = `<path d="M48,68 Q55,22 100,22 Q145,22 152,68 Q125,42 100,48 Q75,42 48,68 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
+    } else if (cfg.hair === 'curly') {
+      hairFront = `<path d="M48,65 Q60,18 100,20 Q140,18 152,65 Q125,45 100,45 Q75,45 48,65 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
+    } else if (cfg.hair === 'spiky') {
+      hairFront = `<polygon points="48,68 55,24 72,42 85,16 100,38 115,16 128,42 145,24 152,68 130,48 70,48" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+                   <polygon points="85,16 80,28 90,28" fill="#ffe885"/>`;
+    } else if (cfg.hair === 'skater') {
+      hairFront = `<path d="M46,72 Q52,20 102,20 Q150,20 154,72 Q125,58 72,72 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
+    }
+
+    // Outfits
+    let clothes = '';
+    if (cfg.outfit === 'pinkPolo') {
+      clothes = `
+        <!-- Flares -->
+        <polygon points="76,165 124,165 132,225 104,225 100,185 96,225 68,225" fill="#2d4c75" stroke="#222" stroke-width="2.5"/>
+        <!-- Pink Striped Polo -->
+        <polygon points="74,118 126,118 122,165 78,165" fill="#ff7eb9" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="130" x2="124" y2="130" stroke="#5c3824" stroke-width="4"/>
+        <line x1="77" y1="142" x2="123" y2="142" stroke="#5c3824" stroke-width="4"/>
+        <line x1="78" y1="154" x2="122" y2="154" stroke="#5c3824" stroke-width="4"/>
+        <!-- Belt -->
+        <rect x="76" y="162" width="48" height="6" fill="#f7d574" stroke="#222" stroke-width="1.5"/>
+      `;
+    } else if (cfg.outfit === 'velour') {
+      clothes = `
+        <!-- Hot Pink Velour Pants -->
+        <polygon points="76,165 124,165 128,225 104,225 100,185 96,225 72,225" fill="#ff1e8a" stroke="#222" stroke-width="2.5"/>
+        <!-- Polka Dot Cami -->
+        <polygon points="78,122 122,122 120,160 80,160" fill="#e6ff4d" stroke="#222" stroke-width="2.5"/>
+        <circle cx="90" cy="135" r="3" fill="#ff1e8a"/><circle cx="110" cy="135" r="3" fill="#ff1e8a"/>
+        <circle cx="100" cy="148" r="3" fill="#ff1e8a"/>
+      `;
+    } else if (cfg.outfit === 'redStripe') {
+      clothes = `
+        <!-- Denim Mini Skirt -->
+        <polygon points="76,162 124,162 128,186 72,186" fill="#2b3d54" stroke="#222" stroke-width="2.5"/>
+        <!-- Boots -->
+        <rect x="76" y="198" width="16" height="27" fill="#5e493e" stroke="#222" stroke-width="2"/>
+        <rect x="108" y="198" width="16" height="27" fill="#5e493e" stroke="#222" stroke-width="2"/>
+        <!-- Red Striped Top -->
+        <polygon points="74,118 126,118 122,162 78,162" fill="#e6192e" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="128" x2="124" y2="128" stroke="#fff" stroke-width="4"/>
+        <line x1="77" y1="140" x2="123" y2="140" stroke="#fff" stroke-width="4"/>
+        <line x1="78" y1="152" x2="122" y2="152" stroke="#fff" stroke-width="4"/>
+      `;
+    } else if (cfg.outfit === 'skaterTee') {
+      clothes = `
+        <!-- Baggy Cargo Shorts -->
+        <polygon points="72,164 128,164 132,202 103,202 100,182 97,202 68,202" fill="#3a3f47" stroke="#222" stroke-width="2.5"/>
+        <!-- Layered Graphic Tee -->
+        <polygon points="68,118 132,118 128,166 72,166" fill="#00d2ff" stroke="#222" stroke-width="2.5"/>
+        <polygon points="88,128 112,128 100,152" fill="#a6ff00" stroke="#222" stroke-width="1.5"/>
+      `;
+    } else if (cfg.outfit === 'popTrack') {
+      clothes = `
+        <!-- Baggy Jeans -->
+        <polygon points="72,164 128,164 132,225 103,225 100,184 97,225 68,225" fill="#466995" stroke="#222" stroke-width="2.5"/>
+        <!-- Retro Track Jacket -->
+        <polygon points="68,118 132,118 128,165 72,165" fill="#1f1f2e" stroke="#222" stroke-width="2.5"/>
+        <line x1="100" y1="118" x2="100" y2="165" stroke="#fff" stroke-width="3"/>
+        <line x1="72" y1="130" x2="128" y2="130" stroke="#ff2a85" stroke-width="4"/>
+      `;
+    }
+
+    // Accessories
+    let prop = '';
+    if (cfg.acc === 'shades') {
+      prop = `
+        <rect x="64" y="64" width="30" height="15" rx="5" fill="#ff2a85" fill-opacity="0.7" stroke="#222" stroke-width="2"/>
+        <rect x="106" y="64" width="30" height="15" rx="5" fill="#ff2a85" fill-opacity="0.7" stroke="#222" stroke-width="2"/>
+        <line x1="94" y1="70" x2="106" y2="70" stroke="#222" stroke-width="2.5"/>
+      `;
+    } else if (cfg.acc === 'ipod') {
+      prop = `
+        <rect x="136" y="148" width="16" height="26" rx="3" fill="#ff4da6" stroke="#222" stroke-width="2"/>
+        <rect x="139" y="151" width="10" height="8" fill="#d9f7ff"/>
+        <circle cx="144" cy="166" r="4" fill="#fff"/>
+        <path d="M136,160 Q118,150 112,122" fill="none" stroke="#fff" stroke-width="2"/>
+      `;
+    } else if (cfg.acc === 'beanie') {
+      prop = `
+        <path d="M58,34 Q100,10 142,34 Z" fill="#00f0ff" stroke="#222" stroke-width="2.5"/>
+        <rect x="54" y="32" width="92" height="7" rx="3" fill="#222"/>
+      `;
+    }
+
+    // Mouth style by gender
+    const mouth = cfg.gender === 'girl'
+      ? `<ellipse cx="100" cy="96" rx="7" ry="4" fill="#ff5ca8" stroke="#222" stroke-width="1.5"/>`
+      : `<path d="M92,95 Q100,101 108,95" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>`;
+
+    return `
+      <svg viewBox="0 0 200 235" width="${width}" xmlns="http://w3.org">
+        ${hairBack}
+        <!-- Arms & Legs -->
+        <line x1="72" y1="124" x2="56" y2="162" stroke="${cfg.skin}" stroke-width="10" stroke-linecap="round"/>
+        <line x1="128" y1="124" x2="144" y2="162" stroke="${cfg.skin}" stroke-width="10" stroke-linecap="round"/>
+        <rect x="78" y="180" width="14" height="44" fill="${cfg.skin}"/>
+        <rect x="108" y="180" width="14" height="44" fill="${cfg.skin}"/>
+        ${clothes}
+        <!-- Neck & Chibi Head -->
+        <rect x="92" y="106" width="16" height="16" fill="${cfg.skin}" stroke="#222" stroke-width="2"/>
+        <rect x="54" y="32" width="92" height="78" rx="38" fill="${cfg.skin}" stroke="#222" stroke-width="2.5"/>
+        <!-- Eyes -->
+        <circle cx="80" cy="72" r="8" fill="#fff" stroke="#222" stroke-width="2"/>
+        <circle cx="80" cy="72" r="4.5" fill="#2b5c34"/>
+        <circle cx="78" cy="70" r="1.5" fill="#fff"/>
+        <circle cx="120" cy="72" r="8" fill="#fff" stroke="#222" stroke-width="2"/>
+        <circle cx="120" cy="72" r="4.5" fill="#2b5c34"/>
+        <circle cx="118" cy="70" r="1.5" fill="#fff"/>
+        <!-- Eyebrows & Nose -->
+        <path d="M68,60 Q80,56 90,61" fill="none" stroke="#222" stroke-width="2.5"/>
+        <path d="M110,61 Q120,56 132,60" fill="none" stroke="#222" stroke-width="2.5"/>
+        <path d="M100,74 L98,84 L103,85" fill="none" stroke="#8a624a" stroke-width="2"/>
+        ${mouth}
+        ${hairFront}
+        ${prop}
+      </svg>
+    `;
+  }
+
+  function updateAvatar() {
+    document.getElementById('player-avatar-box').innerHTML = renderCharacterSVG(playerState, 190);
+    const vibeNames = {
+      pinkPolo: "PREPPY MALL RAT",
+      velour: "MCBLING POP STAR",
+      redStripe: "EDGY Y2K BADDIE",
+      skaterTee: "2004 SKATER VIBES",
+      popTrack: "TRL HEARTTHROB"
+    };
+    document.getElementById('style-tag').textContent = "VIBE: " + (vibeNames[playerState.outfit] || "Y2K ICON");
+  }
+
+  function setPlayer(key, val, btn) {
+    playerState[key] = val;
+    btn.parentElement.querySelectorAll('.y2k-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    updateAvatar();
+  }
+
+  function renderCast() {
+    const container = document.getElementById('cast-container');
+    container.innerHTML = castMembers.map(c => `
+      <div class="cast-card">
+        ${renderCharacterSVG(c.cfg, 130)}
+        <h3>${c.name}</h3>
+        <div class="vibe">${c.role}</div>
+        <p>${c.bio}</p>
+      </div>
+    `).join('');
+  }
+
+  // Episode 1 Story Nodes
+  let romance = 50;
+  let drama = 20;
+
+  const scenes = [
+    {
+      locClass: "loc-pool",
+      locName: "📍 LOCATION: INFLATABLE POOL DECK",
+      npcIndex: 0,
+      speaker: "CHLOE (The Y2K Princess)",
+      text: "Omg, your outfit is literally so 2004! Before the first recoupling tonight, who are you pulling for a chat by the pool?",
+      phone: "📩 I'VE GOT A TEXT! The boys are ready to mingle. Make your move before Devon the bombshell arrives! #Villa2004",
+      choices: [
+        { label: "Flirt with Tyler (The Skater Heartthrob)", rom: +15, dra: +5, next: 1 },
+        { label: "Pull Devon (The Boy-Band Bombshell) away from Chloe", rom: +10, dra: +25, next: 2 },
+        { label: "Tell Raven you're here to stir up drama", rom: 0, dra: +30, next: 3 }
+      ]
+    },
+    {
+      locClass: "loc-mall",
+      locName: "📍 LOCATION: 2004 BEACHFRONT MALL DATE",
+      npcIndex: 3,
+      speaker: "TYLER (The Skater Heartthrob)",
+      text: "Yo, I burned you a mixtape CD with Avril Lavigne and Usher on it. Honestly, you're way cooler than everyone else in the villa.",
+      phone: "📩 ALERT! Hidden cameras caught you and Tyler sharing headphones at the food court! Public vote +10%!",
+      choices: [
+        { label: "Kiss him on the cheek & couple up at the Firepit", rom: +25, dra: 0, next: 4 },
+        { label: "Keep your options open for the Firepit twist", rom: -5, dra: +20, next: 4 }
+      ]
+    },
+    {
+      locClass: "loc-firepit",
+      locName: "📍 LOCATION: NEON LAVA-LAMP FIREPIT",
+      npcIndex: 4,
+      speaker: "DEVON (The Boy-Band Bombshell)",
+      text: "Chloe is glaring daggers at us right now, and honestly? I love it. Pick me at the recoupling tonight and we'll run this villa.",
+      phone: "📩 DRAMA ALERT! Chloe just threw her pink iPod Mini onto a beanbag! Recoupling starts NOW!",
+      choices: [
+        { label: "Couple up with Devon in front of everyone", rom: +20, dra: +30, next: 4 },
+        { label: "Curve Devon and pick Liam instead", rom: +5, dra: +35, next: 4 }
+      ]
+    },
+    {
+      locClass: "loc-firepit",
+      locName: "📍 LOCATION: NEON LAVA-LAMP FIREPIT",
+      npcIndex: 1,
+      speaker: "RAVEN (The Rebel Rocker)",
+      text: "Finally someone with backbone! Let's team up, expose Liam's secret DMs, and steal whoever we want at the firepit.",
+      phone: "📩 SECRET TEXT: Raven leaked Liam's flip-phone messages to the group chat! Chaos level MAX!",
+      choices: [
+        { label: "Own the chaos at the Firepit ceremony", rom: +10, dra: +35, next: 4 }
+      ]
+    },
+    {
+      locClass: "loc-firepit",
+      locName: "📍 EPISODE 1 FINALE // FIREPIT RECOUPLING",
+      npcIndex: 2,
+      speaker: "ZOE (The Cyber Baddie)",
+      text: "Episode 1 complete! You survived the first recoupling, served an iconic 2004 look, and already have the whole villa talking.",
+      phone: "📩 TO BE CONTINUED... Ready for Episode 2: Casa Amor? Replay to unlock different outfits & drama!",
+      choices: [
+        { label: "🔄 Replay Episode 1 with a New Outfit", rom: 0, dra: 0, reset: true }
+      ]
+    }
+  ];
+
+  function loadScene(idx) {
+    const s = scenes[idx];
+    const box = document.getElementById('scene-box');
+    box.className = "scene-box " + s.locClass;
+    document.getElementById('loc-label').textContent = s.locName;
+    document.getElementById('speaker-name').textContent = s.speaker;
+    document.getElementById('dialogue-text').textContent = s.text;
+    document.getElementById('phone-msg').textContent = s.phone;
+    document.getElementById('scene-npc-avatar').innerHTML = renderCharacterSVG(castMembers[s.npcIndex].cfg, 115);
+
+    const choiceDiv = document.getElementById('choice-container');
+    choiceDiv.innerHTML = '';
+    s.choices.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.textContent = "➤ " + c.label;
+      btn.onclick = () => {
+        if (c.reset) {
+          romance = 50; drama = 20;
+          updateMeters();
+          loadScene(0);
+        } else {
+          romance = Math.min(100, Math.max(0, romance + c.rom));
+          drama = Math.min(100, Math.max(0, drama + c.dra));
+          updateMeters();
+          loadScene(c.next);
+        }
+      };
+      choiceDiv.appendChild(btn);
+    });
+  }
+
+  function updateMeters() {
+    document.getElementById('romance-pts').textContent = romance;
+    document.getElementById('drama-pts').textContent = drama;
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Initialize
+  updateAvatar();
+  renderCast();
+  loadScene(0);
+</script>
+</body>
+</html>
