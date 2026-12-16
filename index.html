@@ -99,7 +99,6 @@
     .screen { display: none; padding: 16px; }
     .screen.active { display: block; }
 
-    /* Studio Layout */
     .studio-grid {
       display: grid;
       grid-template-columns: 310px 1fr;
@@ -147,7 +146,6 @@
 
     .randomize-btn:hover { transform: scale(1.04); }
 
-    /* Sub-tabs inside Closet */
     .closet-subtabs {
       display: flex;
       gap: 6px;
@@ -227,7 +225,6 @@
       transform: scale(1.15);
     }
 
-    /* Cast Grid */
     .cast-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -246,7 +243,6 @@
     .cast-card .vibe { font-size: 11px; color: var(--pink); font-weight: bold; }
     .cast-card p { font-size: 12px; color: #555; margin: 6px 0 0; }
 
-    /* Villa Gameplay */
     .villa-layout {
       display: grid;
       grid-template-columns: 1fr 250px;
@@ -315,7 +311,6 @@
     }
     .choice-btn:hover { background: var(--lime); }
 
-    /* Flip Phone */
     .flip-phone {
       background: linear-gradient(145deg, #ff5ca8, #d9006c);
       border: 3px solid #fff;
@@ -387,7 +382,6 @@
     <button class="tab-btn" onclick="switchTab('villa', this)">3. Play Villa Episode</button>
   </div>
 
-  <!-- TAB 1: FULL MIX & MATCH CLOSET -->
   <div id="closet" class="screen active">
     <div class="studio-grid">
       <div class="stage-card">
@@ -404,7 +398,6 @@
           <button class="subtab-btn" onclick="switchSubTab('pane-acc', this)">Bags &amp; Y2K Props</button>
         </div>
 
-        <!-- PANE 1: FACE & HAIR -->
         <div id="pane-face" class="closet-pane active">
           <div class="control-box">
             <h4>Body &amp; Lashes</h4>
@@ -443,7 +436,6 @@
           </div>
         </div>
 
-        <!-- PANE 2: TOPS -->
         <div id="pane-tops" class="closet-pane">
           <div class="control-box">
             <h4>2004 Tops (From Your Moodboards)</h4>
@@ -462,7 +454,6 @@
           </div>
         </div>
 
-        <!-- PANE 3: BOTTOMS & SHOES -->
         <div id="pane-bottoms" class="closet-pane">
           <div class="control-box">
             <h4>Low-Rise Bottoms</h4>
@@ -490,7 +481,6 @@
           </div>
         </div>
 
-        <!-- PANE 4: BAGS & ACCESSORIES -->
         <div id="pane-acc" class="closet-pane">
           <div class="control-box">
             <h4>Designer Bags &amp; 2004 Tech</h4>
@@ -518,13 +508,11 @@
     </div>
   </div>
 
-  <!-- TAB 2: THE CAST -->
   <div id="cast" class="screen">
     <h2 style="margin-top:0;color:var(--purple);">Villa 2004 Islanders (Girls &amp; Boys)</h2>
     <div class="cast-grid" id="cast-container"></div>
   </div>
 
-  <!-- TAB 3: VILLA EPISODE -->
   <div id="villa" class="screen">
     <div class="villa-layout">
       <div id="scene-box" class="scene-box loc-pool">
@@ -927,7 +915,7 @@
     ` : '';
 
     return `
-<svg viewBox="0 0 200 285" width="${width}" xmlns="http://w3.org">
+      <svg viewBox="0 0 200 285" width="${width}">
         ${hairBack}
         <line x1="72" y1="150" x2="56" y2="195" stroke="${cfg.skin}" stroke-width="9" stroke-linecap="round"/>
         <line x1="128" y1="150" x2="144" y2="195" stroke="${cfg.skin}" stroke-width="9" stroke-linecap="round"/>
