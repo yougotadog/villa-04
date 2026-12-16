@@ -1169,5 +1169,405 @@
   renderCast();
   loadScene(0);
 </script>
-</body>
-</html>
+<script>
+(function applyY2KExtension() {
+  // 1. Add Extension Styles for Clean Girls / Boys Sub-Sections
+  const extStyle = document.createElement('style');
+  extStyle.textContent = `
+    .gender-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 650px) {
+      .gender-split { grid-template-columns: 1fr; }
+    }
+    .section-girl {
+      background: #fff0f7;
+      border: 2px solid #ff7ac6;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .section-boy {
+      background: #eef8ff;
+      border: 2px solid #00b4d8;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .section-girl h4 { color: #ff1e8a !important; margin: 0 0 8px; font-size: 12px; }
+    .section-boy h4 { color: #0077b6 !important; margin: 0 0 8px; font-size: 12px; }
+  `;
+  document.head.appendChild(extStyle);
+
+  // 2. Rebuild Closet Panes with Separate Girls & Boys Sections + New Items
+  document.getElementById('pane-face').innerHTML = `
+    <div class="control-box">
+      <h4>Islander Base &amp; Lashes</h4>
+      <div class="btn-row">
+        <button class="y2k-btn ${playerState.gender==='girl'?'selected':''}" data-key="gender" data-val="girl" onclick="setPlayer('gender','girl',this)">Girl Islander</button>
+        <button class="y2k-btn ${playerState.gender==='boy'?'selected':''}" data-key="gender" data-val="boy" onclick="setPlayer('gender','boy',this)">Boy Islander</button>
+      </div>
+    </div>
+
+    <div class="gender-split">
+      <div class="control-box">
+        <h4>Skin Tone</h4>
+        <div class="btn-row" id="skin-swatches"></div>
+      </div>
+      <div class="control-box">
+        <h4>Eye &amp; Hair Color</h4>
+        <div class="btn-row" id="eye-swatches" style="margin-bottom:6px;"></div>
+        <div class="btn-row" id="hair-swatches"></div>
+      </div>
+    </div>
+
+    <div class="gender-split">
+      <div class="section-girl">
+        <h4>💖 Girls' 2004 Hairstyles</h4>
+        <div class="btn-row">
+          <button class="y2k-btn selected" data-key="hair" data-val="sleekPart" onclick="setPlayer('hair','sleekPart',this)">Sleek Middle-Part</button>
+          <button class="y2k-btn" data-key="hair" data-val="sidePony" onclick="setPlayer('hair','sidePony',this)">High Side-Pony</button>
+          <button class="y2k-btn" data-key="hair" data-val="pigtails" onclick="setPlayer('hair','pigtails',this)">Wavy Pigtails</button>
+          <button class="y2k-btn" data-key="hair" data-val="curly" onclick="setPlayer('hair','curly',this)">Voluminous Curls</button>
+          <button class="y2k-btn" data-key="hair" data-val="headband" onclick="setPlayer('hair','headband',this)">60s Mod Headband</button>
+          <button class="y2k-btn" data-key="hair" data-val="butterflyClips" onclick="setPlayer('hair','butterflyClips',this)">Butterfly Claw Clips</button>
+          <button class="y2k-btn" data-key="hair" data-val="halfUpTendrils" onclick="setPlayer('hair','halfUpTendrils',this)">Half-Up Face Tendrils</button>
+        </div>
+      </div>
+
+      <div class="section-boy">
+        <h4>⚡ Boys' 2004 Hairstyles</h4>
+        <div class="btn-row">
+          <button class="y2k-btn" data-key="hair" data-val="skater" onclick="setPlayer('hair','skater',this)">Skater Swoop</button>
+          <button class="y2k-btn" data-key="hair" data-val="spiky" onclick="setPlayer('hair','spiky',this)">Frosted Spikes</button>
+          <button class="y2k-btn" data-key="hair" data-val="surferShag" onclick="setPlayer('hair','surferShag',this)">Shaggy Surfer Cut</button>
+          <button class="y2k-btn" data-key="hair" data-val="braids" onclick="setPlayer('hair','braids',this)">2000s Cornrows</button>
+          <button class="y2k-btn" data-key="hair" data-val="buzzcut" onclick="setPlayer('hair','buzzcut',this)">Clean Buzzcut</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('pane-tops').innerHTML = `
+    <div class="gender-split">
+      <div class="section-girl">
+        <h4>💖 Girls' Y2K Tops</h4>
+        <div class="btn-row">
+          <button class="y2k-btn selected" data-key="top" data-val="pinkBrownPolo" onclick="setPlayer('top','pinkBrownPolo',this)">Pink &amp; Brown Striped Polo</button>
+          <button class="y2k-btn" data-key="top" data-val="redWhiteStripe" onclick="setPlayer('top','redWhiteStripe',this)">Red &amp; White Striped Scoop</button>
+          <button class="y2k-btn" data-key="top" data-val="yellowPolkaCami" onclick="setPlayer('top','yellowPolkaCami',this)">Yellow &amp; Pink Polka Cami</button>
+          <button class="y2k-btn" data-key="top" data-val="tealWingTee" onclick="setPlayer('top','tealWingTee',this)">Teal Angel-Wing Tee</button>
+          <button class="y2k-btn" data-key="top" data-val="pinkCorsetCami" onclick="setPlayer('top','pinkCorsetCami',this)">Two-Tone Pink Lace Cami</button>
+          <button class="y2k-btn" data-key="top" data-val="neonBrat" onclick="setPlayer('top','neonBrat',this)">Neon Lime Criss-Cross</button>
+          <button class="y2k-btn" data-key="top" data-val="blackStarJacket" onclick="setPlayer('top','blackStarJacket',this)">Cropped Jacket &amp; Star</button>
+          <button class="y2k-btn" data-key="top" data-val="metallicHalter" onclick="setPlayer('top','metallicHalter',this)">Silver Sequin Halter</button>
+          <button class="y2k-btn" data-key="top" data-val="juicyHoodie" onclick="setPlayer('top','juicyHoodie',this)">Pink Velour Zip Hoodie</button>
+          <button class="y2k-btn" data-key="top" data-val="angelBabyTee" onclick="setPlayer('top','angelBabyTee',this)">White "ANGEL" Baby Tee</button>
+        </div>
+      </div>
+
+      <div class="section-boy">
+        <h4>⚡ Boys' Y2K Tops</h4>
+        <div class="btn-row">
+          <button class="y2k-btn" data-key="top" data-val="boyLayered" onclick="setPlayer('top','boyLayered',this)">Layered Skater Graphic Tee</button>
+          <button class="y2k-btn" data-key="top" data-val="boyTrack" onclick="setPlayer('top','boyTrack',this)">Retro Striped Track Jacket</button>
+          <button class="y2k-btn" data-key="top" data-val="redPolo" onclick="setPlayer('top','redPolo',this)">Preppy Red Polo</button>
+          <button class="y2k-btn" data-key="top" data-val="poppedCollarPolo" onclick="setPlayer('top','poppedCollarPolo',this)">Double Popped-Collar Polo</button>
+          <button class="y2k-btn" data-key="top" data-val="meshJersey" onclick="setPlayer('top','meshJersey',this)">2004 Throwback Jersey</button>
+          <button class="y2k-btn" data-key="top" data-val="flameShirt" onclick="setPlayer('top','flameShirt',this)">Bowling Flame Button-Up</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('pane-bottoms').innerHTML = `
+    <div class="gender-split">
+      <div class="section-girl">
+        <h4>💖 Girls' Bottoms &amp; Shoes</h4>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button class="y2k-btn selected" data-key="bottom" data-val="embroideredFlares" onclick="setPlayer('bottom','embroideredFlares',this)">Embroidered Flares</button>
+          <button class="y2k-btn" data-key="bottom" data-val="pinkVelour" onclick="setPlayer('bottom','pinkVelour',this)">Hot Pink Velour</button>
+          <button class="y2k-btn" data-key="bottom" data-val="denimShorts" onclick="setPlayer('bottom','denimShorts',this)">Denim Micro Shorts</button>
+          <button class="y2k-btn" data-key="bottom" data-val="whiteShorts" onclick="setPlayer('bottom','whiteShorts',this)">White Stud Shorts</button>
+          <button class="y2k-btn" data-key="bottom" data-val="pinkBeltSkirt" onclick="setPlayer('bottom','pinkBeltSkirt',this)">Denim Mini &amp; Pink Belt</button>
+          <button class="y2k-btn" data-key="bottom" data-val="plaidMini" onclick="setPlayer('bottom','plaidMini',this)">Pleated Plaid Mini</button>
+          <button class="y2k-btn" data-key="bottom" data-val="lowRiseCargos" onclick="setPlayer('bottom','lowRiseCargos',this)">Low-Rise Parachute Cargos</button>
+        </div>
+        <div class="btn-row">
+          <button class="y2k-btn selected" data-key="shoes" data-val="tanWedges" onclick="setPlayer('shoes','tanWedges',this)">Tan Wedge Sneakers</button>
+          <button class="y2k-btn" data-key="shoes" data-val="slouchBoots" onclick="setPlayer('shoes','slouchBoots',this)">Slouchy Suede Boots</button>
+          <button class="y2k-btn" data-key="shoes" data-val="redWedges" onclick="setPlayer('shoes','redWedges',this)">Red High-Top Wedges</button>
+          <button class="y2k-btn" data-key="shoes" data-val="whitePlatforms" onclick="setPlayer('shoes','whitePlatforms',this)">White Platform Boots</button>
+          <button class="y2k-btn" data-key="shoes" data-val="pinkHeels" onclick="setPlayer('shoes','pinkHeels',this)">Hot Pink Heels</button>
+          <button class="y2k-btn" data-key="shoes" data-val="platformFlips" onclick="setPlayer('shoes','platformFlips',this)">Foam Platform Flip-Flops</button>
+        </div>
+      </div>
+
+      <div class="section-boy">
+        <h4>⚡ Boys' Bottoms &amp; Shoes</h4>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button class="y2k-btn" data-key="bottom" data-val="boyBaggyJeans" onclick="setPlayer('bottom','boyBaggyJeans',this)">Baggy Skater Jeans</button>
+          <button class="y2k-btn" data-key="bottom" data-val="blackCargos" onclick="setPlayer('bottom','blackCargos',this)">Baggy Black Rave Shorts</button>
+          <button class="y2k-btn" data-key="bottom" data-val="camoCargos" onclick="setPlayer('bottom','camoCargos',this)">Baggy Camo Cargo Pants</button>
+          <button class="y2k-btn" data-key="bottom" data-val="plaidShorts" onclick="setPlayer('bottom','plaidShorts',this)">Plaid Boardshorts</button>
+        </div>
+        <div class="btn-row">
+          <button class="y2k-btn" data-key="shoes" data-val="tealSneakers" onclick="setPlayer('shoes','tealSneakers',this)">Teal Retro Sneakers</button>
+          <button class="y2k-btn" data-key="shoes" data-val="chunkySkate" onclick="setPlayer('shoes','chunkySkate',this)">Chunky Puffy Skate Shoes</button>
+          <button class="y2k-btn" data-key="shoes" data-val="timberBoots" onclick="setPlayer('shoes','timberBoots',this)">Tan Work Boots</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('pane-acc').innerHTML = `
+    <div class="gender-split">
+      <div class="section-girl">
+        <h4>💖 Girls' Bags &amp; Props</h4>
+        <div class="btn-row">
+          <button class="y2k-btn selected" data-key="bag" data-val="tealCityBag" onclick="setPlayer('bag','tealCityBag',this)">Turquoise Moto Bag</button>
+          <button class="y2k-btn" data-key="bag" data-val="redGlossBag" onclick="setPlayer('bag','redGlossBag',this)">Red Patent Bag</button>
+          <button class="y2k-btn" data-key="bag" data-val="leopardBag" onclick="setPlayer('bag','leopardBag',this)">Leopard Purse</button>
+          <button class="y2k-btn" data-key="bag" data-val="pinkIpod" onclick="setPlayer('bag','pinkIpod',this)">Pink iPod Mini</button>
+          <button class="y2k-btn" data-key="bag" data-val="flipPhone" onclick="setPlayer('bag','flipPhone',this)">Bedazzled Flip Phone</button>
+          <button class="y2k-btn" data-key="bag" data-val="none" onclick="setPlayer('bag','none',this)">No Bag/Prop</button>
+        </div>
+      </div>
+
+      <div class="section-boy">
+        <h4>⚡ Boys' Chains &amp; Tech</h4>
+        <div class="btn-row">
+          <button class="y2k-btn" data-key="bag" data-val="blingChain" onclick="setPlayer('bag','blingChain',this)">Iced-Out Dog Tag Chain</button>
+          <button class="y2k-btn" data-key="bag" data-val="skateBoard" onclick="setPlayer('bag','skateBoard',this)">Flame Skateboard</button>
+          <button class="y2k-btn" data-key="bag" data-val="cdPlayer" onclick="setPlayer('bag','cdPlayer',this)">Silver Walkman CD Player</button>
+          <button class="y2k-btn" data-key="bag" data-val="none" onclick="setPlayer('bag','none',this)">No Chain/Prop</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-box">
+      <h4>Headwear &amp; Sunglasses (Unisex)</h4>
+      <div class="btn-row">
+        <button class="y2k-btn selected" data-key="headAcc" data-val="pinkShades" onclick="setPlayer('headAcc','pinkShades',this)">Pink Oval Shades (On Head)</button>
+        <button class="y2k-btn" data-key="headAcc" data-val="visorShades" onclick="setPlayer('headAcc','visorShades',this)">Y2K Shield Sunglasses</button>
+        <button class="y2k-btn" data-key="headAcc" data-val="truckerCap" onclick="setPlayer('headAcc','truckerCap',this)">Turquoise Trucker Cap</button>
+        <button class="y2k-btn" data-key="headAcc" data-val="headphones" onclick="setPlayer('headAcc','headphones',this)">Silver Over-Ear Headphones</button>
+        <button class="y2k-btn" data-key="headAcc" data-val="sweatband" onclick="setPlayer('headAcc','sweatband',this)">Terrycloth Sweatband</button>
+        <button class="y2k-btn" data-key="headAcc" data-val="bucketHat" onclick="setPlayer('headAcc','bucketHat',this)">Denim Bucket Hat</button>
+        <button class="y2k-btn" data-key="headAcc" data-val="none" onclick="setPlayer('headAcc','none',this)">None</button>
+      </div>
+    </div>
+  `;
+
+  // Re-initialize swatches inside the newly rebuilt pane-face
+  initSwatches();
+
+  // 3. Extend the Character Renderer with All New Clothes, Hairs & Accessories
+  const baseRender = window.renderCharacterSVG;
+  window.renderCharacterSVG = function(cfg, width = 210) {
+    let svg = baseRender(cfg, width);
+
+    // Extra Hairstyles
+    let extraHairBack = '';
+    let extraHairFront = '';
+    if (cfg.hair === 'butterflyClips') {
+      extraHairBack = `<path d="M46,60 Q38,155 44,218 L156,218 Q162,155 154,60 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
+      extraHairFront = `
+        <path d="M46,85 Q45,22 100,28 Q155,22 154,85 Q148,44 100,36 Q52,44 46,85 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+        <circle cx="66" cy="48" r="5" fill="#ff2a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="76" cy="43" r="4.5" fill="#00e5ff" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="134" cy="48" r="5" fill="#ff2a85" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="124" cy="43" r="4.5" fill="#00e5ff" stroke="#fff" stroke-width="1.5"/>
+      `;
+    } else if (cfg.hair === 'halfUpTendrils') {
+      extraHairBack = `
+        <path d="M80,18 Q100,6 120,18 L116,38 L84,38 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.2"/>
+        <path d="M48,65 Q42,145 48,205 L152,205 Q158,145 152,65 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+      `;
+      extraHairFront = `
+        <path d="M48,75 Q52,24 100,26 Q148,24 152,75 Q128,44 100,44 Q72,44 48,75 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+        <path d="M54,68 Q48,108 55,132" fill="none" stroke="${cfg.hairColor}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M146,68 Q152,108 145,132" fill="none" stroke="${cfg.hairColor}" stroke-width="5" stroke-linecap="round"/>
+      `;
+    } else if (cfg.hair === 'surferShag') {
+      extraHairBack = `<path d="M44,65 Q40,115 50,132 L150,132 Q160,115 156,65 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
+      extraHairFront = `<path d="M44,86 Q46,20 100,20 Q154,20 156,86 Q136,56 100,64 Q64,56 44,86 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`;
+    } else if (cfg.hair === 'braids') {
+      extraHairFront = `
+        <path d="M48,74 Q50,24 100,24 Q150,24 152,74 Q130,44 100,44 Q70,44 48,74 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>
+        <line x1="72" y1="28" x2="66" y2="54" stroke="#111" stroke-width="2"/>
+        <line x1="86" y1="25" x2="84" y2="48" stroke="#111" stroke-width="2"/>
+        <line x1="100" y1="24" x2="100" y2="45" stroke="#111" stroke-width="2"/>
+        <line x1="114" y1="25" x2="116" y2="48" stroke="#111" stroke-width="2"/>
+        <line x1="128" y1="28" x2="134" y2="54" stroke="#111" stroke-width="2"/>
+      `;
+    } else if (cfg.hair === 'buzzcut') {
+      extraHairFront = `<path d="M51,68 Q52,28 100,28 Q148,28 149,68 Q132,42 100,42 Q68,42 51,68 Z" fill="${cfg.hairColor}" fill-opacity="0.85" stroke="#222" stroke-width="2"/>`;
+    }
+
+    // Extra Tops
+    let extraTop = '';
+    if (cfg.top === 'metallicHalter') {
+      extraTop = `
+        <polygon points="88,145 112,145 121,187 79,187" fill="#d9e2ec" stroke="#222" stroke-width="2.2"/>
+        <circle cx="92" cy="158" r="2" fill="#fff"/><circle cx="108" cy="158" r="2" fill="#fff"/>
+        <circle cx="100" cy="170" r="2.5" fill="#fff"/><circle cx="88" cy="178" r="2" fill="#fff"/><circle cx="112" cy="178" r="2" fill="#fff"/>
+      `;
+    } else if (cfg.top === 'juicyHoodie') {
+      extraTop = `
+        <polygon points="73,146 127,146 124,186 76,186" fill="#ff5ca8" stroke="#222" stroke-width="2.2"/>
+        <line x1="100" y1="146" x2="100" y2="186" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="100" cy="160" r="3" fill="silver" stroke="#222" stroke-width="1"/>
+      `;
+    } else if (cfg.top === 'angelBabyTee') {
+      extraTop = `
+        <polygon points="75,146 125,146 122,186 78,186" fill="#ffffff" stroke="#222" stroke-width="2.2"/>
+        <text x="100" y="170" font-size="10" font-weight="bold" text-anchor="middle" fill="#ff1e8a">ANGEL</text>
+      `;
+    } else if (cfg.top === 'poppedCollarPolo') {
+      extraTop = `
+        <polygon points="69,146 131,146 128,195 72,195" fill="#00b4d8" stroke="#222" stroke-width="2.2"/>
+        <polygon points="82,138 98,150 86,150" fill="#ff7ac6" stroke="#222" stroke-width="1.8"/>
+        <polygon points="118,138 102,150 114,150" fill="#ff7ac6" stroke="#222" stroke-width="1.8"/>
+      `;
+    } else if (cfg.top === 'meshJersey') {
+      extraTop = `
+        <polygon points="68,146 132,146 129,196 71,196" fill="#1b263b" stroke="#222" stroke-width="2.2"/>
+        <text x="100" y="178" font-size="18" font-weight="bold" text-anchor="middle" fill="#00e5ff" stroke="#fff" stroke-width="0.6">04</text>
+      `;
+    } else if (cfg.top === 'flameShirt') {
+      extraTop = `
+        <polygon points="69,146 131,146 128,195 72,195" fill="#181818" stroke="#222" stroke-width="2.2"/>
+        <polygon points="73,195 82,172 90,188 100,168 110,188 118,172 127,195" fill="#ff5400"/>
+        <line x1="100" y1="146" x2="100" y2="195" stroke="#444" stroke-width="1.8"/>
+      `;
+    }
+
+    // Extra Bottoms
+    let extraBottom = '';
+    if (cfg.bottom === 'plaidMini') {
+      extraBottom = `
+        <polygon points="76,192 124,192 129,218 71,218" fill="#e63946" stroke="#222" stroke-width="2.2"/>
+        <line x1="88" y1="192" x2="86" y2="218" stroke="#1d3557" stroke-width="3"/>
+        <line x1="100" y1="192" x2="100" y2="218" stroke="#1d3557" stroke-width="3"/>
+        <line x1="112" y1="192" x2="114" y2="218" stroke="#1d3557" stroke-width="3"/>
+        <line x1="74" y1="205" x2="126" y2="205" stroke="#fff" stroke-width="2"/>
+      `;
+    } else if (cfg.bottom === 'lowRiseCargos') {
+      extraBottom = `
+        <polygon points="74,192 126,192 133,270 104,270 100,218 96,270 67,270" fill="#8d99ae" stroke="#222" stroke-width="2.2"/>
+        <rect x="70" y="226" width="11" height="16" fill="#6c757d" stroke="#222" stroke-width="1.5"/>
+        <rect x="119" y="226" width="11" height="16" fill="#6c757d" stroke="#222" stroke-width="1.5"/>
+      `;
+    } else if (cfg.bottom === 'camoCargos') {
+      extraBottom = `
+        <polygon points="71,192 129,192 134,270 103,270 100,216 97,270 66,270" fill="#588157" stroke="#222" stroke-width="2.2"/>
+        <ellipse cx="84" cy="215" rx="7" ry="5" fill="#3a5a40"/>
+        <ellipse cx="116" cy="235" rx="8" ry="6" fill="#a3b18a"/>
+        <ellipse cx="82" cy="250" rx="6" ry="5" fill="#344e41"/>
+      `;
+    } else if (cfg.bottom === 'plaidShorts') {
+      extraBottom = `
+        <polygon points="72,192 128,192 131,234 103,234 100,214 97,234 69,234" fill="#457b9d" stroke="#222" stroke-width="2.2"/>
+        <line x1="71" y1="208" x2="129" y2="208" stroke="#f1faee" stroke-width="3"/>
+        <line x1="70" y1="222" x2="130" y2="222" stroke="#e63946" stroke-width="3"/>
+      `;
+    }
+
+    // Extra Shoes
+    let extraShoes = '';
+    if (cfg.shoes === 'platformFlips') {
+      extraShoes = `
+        <rect x="76" y="266" width="19" height="10" rx="2" fill="#ff7ac6" stroke="#222" stroke-width="1.8"/>
+        <rect x="105" y="266" width="19" height="10" rx="2" fill="#ff7ac6" stroke="#222" stroke-width="1.8"/>
+        <path d="M78,266 Q85,260 93,266" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <path d="M107,266 Q114,260 122,266" fill="none" stroke="#fff" stroke-width="2.5"/>
+      `;
+    } else if (cfg.shoes === 'chunkySkate') {
+      extraShoes = `
+        <rect x="72" y="258" width="25" height="18" rx="6" fill="#222" stroke="#111" stroke-width="2"/>
+        <rect x="103" y="258" width="25" height="18" rx="6" fill="#222" stroke="#111" stroke-width="2"/>
+        <rect x="72" y="271" width="25" height="5" fill="#fff"/>
+        <rect x="103" y="271" width="25" height="5" fill="#fff"/>
+      `;
+    } else if (cfg.shoes === 'timberBoots') {
+      extraShoes = `
+        <rect x="74" y="252" width="22" height="24" rx="4" fill="#d48c2a" stroke="#222" stroke-width="2"/>
+        <rect x="104" y="252" width="22" height="24" rx="4" fill="#d48c2a" stroke="#222" stroke-width="2"/>
+        <rect x="74" y="252" width="22" height="5" fill="#5c3a21"/>
+        <rect x="104" y="252" width="22" height="5" fill="#5c3a21"/>
+      `;
+    }
+
+    // Extra Accessories & Headwear
+    let extraAcc = '';
+    if (cfg.bag === 'flipPhone') {
+      extraAcc = `
+        <rect x="137" y="166" width="14" height="26" rx="3" fill="#ff66b2" stroke="#222" stroke-width="2"/>
+        <rect x="140" y="169" width="8" height="9" fill="#b8ff00"/>
+        <circle cx="144" cy="184" r="3" fill="#fff"/>
+      `;
+    } else if (cfg.bag === 'blingChain') {
+      extraAcc = `
+        <path d="M88,146 Q100,168 112,146" fill="none" stroke="#e0e0e0" stroke-width="2.5" stroke-dasharray="2,1"/>
+        <rect x="95" y="160" width="10" height="13" rx="2" fill="#fff" stroke="#222" stroke-width="1.5"/>
+      `;
+    } else if (cfg.bag === 'skateBoard') {
+      extraAcc = `
+        <rect x="135" y="142" width="18" height="72" rx="9" fill="#ff5400" stroke="#222" stroke-width="2.2"/>
+        <circle cx="144" cy="158" r="4" fill="#222"/><circle cx="144" cy="198" r="4" fill="#222"/>
+      `;
+    } else if (cfg.bag === 'cdPlayer') {
+      extraAcc = `
+        <circle cx="144" cy="184" r="13" fill="#c0c0c0" stroke="#222" stroke-width="2"/>
+        <circle cx="144" cy="184" r="5" fill="#00e5ff" stroke="#222" stroke-width="1.2"/>
+      `;
+    }
+
+    if (cfg.headAcc === 'sweatband') {
+      extraAcc += `<rect x="51" y="50" width="98" height="10" rx="4" fill="#ff1e8a" stroke="#fff" stroke-width="2"/>`;
+    } else if (cfg.headAcc === 'bucketHat') {
+      extraAcc += `
+        <path d="M56,44 Q100,16 144,44 Z" fill="#466995" stroke="#222" stroke-width="2"/>
+        <path d="M42,46 Q100,36 158,46 Q152,54 100,50 Q48,54 42,46 Z" fill="#5c85b8" stroke="#222" stroke-width="2"/>
+      `;
+    }
+
+    // Inject new SVG layers right before </svg>
+    const layers = extraHairBack + extraShoes + extraBottom + extraTop + extraHairFront + extraAcc;
+    return svg.replace('</svg>', layers + '</svg>');
+  };
+
+  // 4. Upgrade Randomize Function to Include All New Items
+  window.randomizeFit = function() {
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    if (playerState.gender === 'girl') {
+      playerState.hair = pick(['sleekPart', 'sidePony', 'pigtails', 'curly', 'headband', 'butterflyClips', 'halfUpTendrils']);
+      playerState.top = pick(['pinkBrownPolo', 'redWhiteStripe', 'yellowPolkaCami', 'tealWingTee', 'pinkCorsetCami', 'neonBrat', 'blackStarJacket', 'metallicHalter', 'juicyHoodie', 'angelBabyTee']);
+      playerState.bottom = pick(['embroideredFlares', 'pinkVelour', 'denimShorts', 'whiteShorts', 'pinkBeltSkirt', 'plaidMini', 'lowRiseCargos']);
+      playerState.shoes = pick(['tanWedges', 'slouchBoots', 'redWedges', 'whitePlatforms', 'pinkHeels', 'platformFlips']);
+      playerState.bag = pick(['tealCityBag', 'redGlossBag', 'leopardBag', 'pinkIpod', 'flipPhone', 'none']);
+    } else {
+      playerState.hair = pick(['skater', 'spiky', 'surferShag', 'braids', 'buzzcut']);
+      playerState.top = pick(['boyLayered', 'boyTrack', 'redPolo', 'poppedCollarPolo', 'meshJersey', 'flameShirt']);
+      playerState.bottom = pick(['boyBaggyJeans', 'blackCargos', 'camoCargos', 'plaidShorts']);
+      playerState.shoes = pick(['tealSneakers', 'chunkySkate', 'timberBoots']);
+      playerState.bag = pick(['blingChain', 'skateBoard', 'cdPlayer', 'none']);
+    }
+    playerState.headAcc = pick(['pinkShades', 'visorShades', 'truckerCap', 'headphones', 'sweatband', 'bucketHat', 'none']);
+
+    document.querySelectorAll('.y2k-btn').forEach(btn => {
+      const k = btn.getAttribute('data-key');
+      const v = btn.getAttribute('data-val');
+      if (k && playerState[k] === v) btn.classList.add('selected');
+      else if (k) btn.classList.remove('selected');
+    });
+    updateAvatar();
+  };
+
+  // Refresh avatar & cast with new extension items
+  updateAvatar();
+  renderCast();
+})();
+</script>
+
