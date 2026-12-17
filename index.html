@@ -568,353 +568,89 @@
   updateAvatar();
   loadScene();
 </script>
-  // === Y2K COUTURE & WAIST-CINCHED EXTENSION ===
-  wardrobe.girlHair.push(
-    new Array('ribbonBraids', '🎀 Ribbon Braids'),
-    new Array('chunkyHighlights', '✨ Chunky Y2K Highlights'),
-    new Array('clawClipUpdo', '🦋 Claw-Clip Twist')
-  );
-  wardrobe.boyHair.push(
-    new Array('dreadLocs', '🔥 2004 Twists / Locs'),
-    new Array('bleachTips', '⚡ Bleached Tips')
-  );
-  wardrobe.girlTop.push(
-    new Array('cinchedCorsetDress', '👗 Waist-Cinched Corset Dress'),
-    new Array('babydollRuffleDress', '🎀 Babydoll Ruffle Dress'),
-    new Array('halterGownSparkle', '✨ Cinched Sparkle Halter Dress'),
-    new Array('offShoulderY2K', '💖 Off-Shoulder Cinched Top')
-  );
-  wardrobe.boyTop.push(
-    new Array('velourTracksuit', '🔥 Y2K Velour Track Jacket'),
-    new Array('openVestChain', '⛓️ Sleeveless Ribbed Tank')
-  );
-  wardrobe.girlBottom.push(
-    new Array('noneDress', '👗 (Wearing Full Dress)'),
-    new Array('pleatedRuffleMini', '🎀 Pleated Ruffle Mini'),
-    new Array('lowRiseRhinestone', '💎 Low-Rise Rhinestone Jeans')
-  );
-  wardrobe.girlShoes.push(
-    new Array('fuzzyLegWarmers', '🧸 Fuzzy Leg Warmers & Platforms')
-  );
-  wardrobe.girlBag.push(
-    new Array('heartPurse', '💖 Quilted Heart Purse'),
-    new Array('starChoker', '⭐ Rhinestone Star Choker')
-  );
-  wardrobe.boyBag.push(
-    new Array('icedCross', '✝️ Iced Bling Cross'),
-    new Array('duffelBag', '🎒 Retro Gym Duffel')
-  );
-  wardrobe.headAcc.push(
-    new Array('heartShades', '💕 Rimless Heart Shades'),
-    new Array('cowboyHat', '🤠 Pink Y2K Cowboy Hat')
-  );
-
-  const baseRenderSVG = renderCharacterSVG;
-  renderCharacterSVG = function(cfg, width = 210) {
-    let svg = baseRenderSVG(cfg, width);
-
-    // 1. Curved Waist-Cinched Bodice & Tailored Silhouettes
-    let waistSVG = '';
-    if (cfg.top === 'cinchedCorsetDress') {
-      waistSVG = `
-        <path d="M76,150 Q88,162 100,153 Q112,162 124,150 L116,188 Q100,194 84,188 Z" fill="#ff1e8a" stroke="#222" stroke-width="2.2"/>
-        <path d="M84,188 Q62,215 54,242 Q100,254 146,242 Q138,215 116,188 Z" fill="#ff5ca8" stroke="#222" stroke-width="2.2"/>
-        <path d="M93,157 L93,188 M100,155 L100,189 M107,157 L107,188" stroke="#fff" stroke-width="1.4" stroke-dasharray="3,2"/>
-        <path d="M56,238 Q100,249 144,238" fill="none" stroke="#fff" stroke-width="2.5"/>
-      `;
-    } else if (cfg.top === 'babydollRuffleDress') {
-      waistSVG = `
-        <path d="M77,152 Q100,164 123,152 L117,182 Q100,187 83,182 Z" fill="#c084fc" stroke="#222" stroke-width="2.2"/>
-        <path d="M83,182 Q64,206 58,232 Q72,238 84,231 Q100,239 116,231 Q128,238 142,232 Q136,206 117,182 Z" fill="#e9d5ff" stroke="#222" stroke-width="2.2"/>
-        <rect x="83" y="179" width="34" height="5" rx="2" fill="#ff1e8a" stroke="#222" stroke-width="1.2"/>
-      `;
-    } else if (cfg.top === 'halterGownSparkle') {
-      waistSVG = `
-        <path d="M90,144 L78,186 Q100,192 122,186 L110,144 Z" fill="#00b4d8" stroke="#222" stroke-width="2.2"/>
-        <path d="M78,186 Q64,230 56,270 Q100,278 144,270 Q136,230 122,186 Z" fill="#0096c7" stroke="#222" stroke-width="2.2"/>
-        <circle cx="92" cy="210" r="2.5" fill="#fff"/><circle cx="108" cy="228" r="2.5" fill="#fff"/><circle cx="88" cy="248" r="2.5" fill="#fff"/>
-      `;
-    } else if (cfg.top === 'offShoulderY2K') {
-      waistSVG = `
-        <path d="M64,154 Q100,164 136,154 L132,167 Q118,165 116,188 Q100,193 84,188 Q82,165 68,167 Z" fill="#ff7ac6" stroke="#222" stroke-width="2.2"/>
-      `;
-    } else if (cfg.top === 'velourTracksuit') {
-      waistSVG = `
-        <path d="M69,146 L131,146 L127,195 L73,195 Z" fill="#5e17eb" stroke="#222" stroke-width="2.2"/>
-        <line x1="100" y1="146" x2="100" y2="195" stroke="#00e5ff" stroke-width="3"/>
-      `;
-    } else if (cfg.top === 'openVestChain') {
-      waistSVG = `
-        <path d="M75,146 L125,146 L122,195 L78,195 Z" fill="#f8fafc" stroke="#222" stroke-width="2.2"/>
-        <line x1="88" y1="146" x2="88" y2="195" stroke="#cbd5e1" stroke-width="1.5"/>
-        <line x1="112" y1="146" x2="112" y2="195" stroke="#cbd5e1" stroke-width="1.5"/>
-      `;
-    }
-
-    // 2. Curved Bottoms & Leg Warmers
-    let extraBottom = '';
-    if (cfg.bottom === 'pleatedRuffleMini') {
-      extraBottom = `
-        <path d="M82,190 L118,190 L132,218 Q116,223 100,218 Q84,223 68,218 Z" fill="#ff7ac6" stroke="#222" stroke-width="2.2"/>
-        <line x1="91" y1="191" x2="86" y2="219" stroke="#222" stroke-width="1.5"/>
-        <line x1="100" y1="191" x2="100" y2="219" stroke="#222" stroke-width="1.5"/>
-        <line x1="109" y1="191" x2="114" y2="219" stroke="#222" stroke-width="1.5"/>
-      `;
-    } else if (cfg.bottom === 'lowRiseRhinestone') {
-      extraBottom = `
-        <path d="M78,191 L122,191 L134,270 L104,270 L100,218 L96,270 L66,270 Z" fill="#3b82f6" stroke="#222" stroke-width="2.2"/>
-        <path d="M78,193 Q100,200 122,193" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2,3"/>
-      `;
-    }
-    if (cfg.shoes === 'fuzzyLegWarmers') {
-      extraBottom += `
-        <path d="M74,234 L97,234 L99,276 L72,276 Z" fill="#fff0f7" stroke="#222" stroke-width="2"/>
-        <path d="M103,234 L126,234 L128,276 L101,276 Z" fill="#fff0f7" stroke="#222" stroke-width="2"/>
-        <path d="M73,246 Q85,250 98,246 M102,246 Q115,250 127,246" fill="none" stroke="#ff7ac6" stroke-width="2.5"/>
-      `;
-    }
-
-    // 3. Extra Hairstyles & Accessories
-    let extraHairAcc = '';
-    if (cfg.hair === 'ribbonBraids') {
-      extraHairAcc += `
-        <path d="M54,95 Q46,155 52,205" fill="none" stroke="${cfg.hairColor}" stroke-width="8" stroke-linecap="round"/>
-        <path d="M146,95 Q154,155 148,205" fill="none" stroke="${cfg.hairColor}" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="52" cy="195" r="5" fill="#ff1e8a"/><circle cx="148" cy="195" r="5" fill="#ff1e8a"/>
-      `;
-    } else if (cfg.hair === 'chunkyHighlights') {
-      extraHairAcc += `
-        <path d="M58,42 Q50,115 54,185" fill="none" stroke="#fef08a" stroke-width="5"/>
-        <path d="M142,42 Q150,115 146,185" fill="none" stroke="#fef08a" stroke-width="5"/>
-      `;
-    } else if (cfg.hair === 'clawClipUpdo') {
-      extraHairAcc += `
-        <ellipse cx="100" cy="22" rx="22" ry="13" fill="${cfg.hairColor}" stroke="#222" stroke-width="2"/>
-        <rect x="91" y="18" width="18" height="10" rx="4" fill="#ff1e8a" stroke="#fff" stroke-width="1.5"/>
-      `;
-    } else if (cfg.hair === 'dreadLocs' || cfg.hair === 'bleachTips') {
-      extraHairAcc += `
-        <path d="M46,80 Q50,20 100,20 Q150,20 154,80 Q130,45 70,45 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.2"/>
-        <circle cx="75" cy="30" r="4" fill="#fef08a"/><circle cx="100" cy="26" r="4" fill="#fef08a"/><circle cx="125" cy="30" r="4" fill="#fef08a"/>
-      `;
-    }
-
-    if (cfg.bag === 'heartPurse') {
-      extraHairAcc += `<path d="M143,180 C138,172 128,176 132,186 L143,196 L154,186 C158,176 148,172 143,180 Z" fill="#ff1e8a" stroke="#222" stroke-width="2"/>`;
-    } else if (cfg.bag === 'starChoker') {
-      extraHairAcc += `<line x1="92" y1="141" x2="108" y2="141" stroke="#111" stroke-width="3"/><circle cx="100" cy="141" r="3.5" fill="#00e5ff"/>`;
-    } else if (cfg.bag === 'icedCross') {
-      extraHairAcc += `<path d="M88,146 Q100,168 112,146" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M100,158 L100,174 M94,163 L106,163" stroke="#fff" stroke-width="3.5"/>`;
-    } else if (cfg.bag === 'duffelBag') {
-      extraHairAcc += `<rect x="126" y="174" width="34" height="20" rx="8" fill="#0284c7" stroke="#222" stroke-width="2"/>`;
-    }
-
-    if (cfg.headAcc === 'heartShades') {
-      extraHairAcc += `
-        <path d="M77,78 C72,72 62,75 66,85 L77,93 L88,85 C92,75 82,72 77,78 Z" fill="#ff1e8a" fill-opacity="0.8" stroke="#fff" stroke-width="1.8"/>
-        <path d="M123,78 C118,72 108,75 112,85 L123,93 L134,85 C138,75 128,72 123,78 Z" fill="#ff1e8a" fill-opacity="0.8" stroke="#fff" stroke-width="1.8"/>
-      `;
-    } else if (cfg.headAcc === 'cowboyHat') {
-      extraHairAcc += `
-        <ellipse cx="100" cy="40" rx="54" ry="11" fill="#ff7ac6" stroke="#222" stroke-width="2"/>
-        <path d="M68,40 Q100,12 132,40 Z" fill="#ff5ca8" stroke="#222" stroke-width="2"/>
-      `;
-    }
-
-    return svg.replace('</svg>', extraBottom + waistSVG + extraHairAcc + '</svg>');
-  };
-
-  buildClosetUI();
-  initSwatches();
-  renderSaveSlots();
-  updateAvatar();
   loadScene();
-</script>
-  // === EXTENSION 2: MORE BAGS, BOTTOMS & SHOES ===
-  wardrobe.girlBottom.push(
-    new Array('butterflyHemSkirt', '🦋 Y2K Handkerchief Skirt'),
-    new Array('patchworkJeans', '🧵 Patchwork Bell-Bottoms'),
-    new Array('tierRuffleSkirt', '🎀 Tiered Lace Mini Skirt'),
-    new Array('cargoMiniSkirt', '⚡ Buckle Cargo Mini')
-  );
-  wardrobe.boyBottom.push(
-    new Array('jorts2004', '🛹 Oversized Baggy Jorts'),
-    new Array('zipOffCargos', '⛓️ Zip-Off Rave Pants'),
-    new Array('pinstripeShorts', '⚾ Retro Pinstripe Shorts')
-  );
-  wardrobe.girlShoes.push(
-    new Array('laceUpGladiators', '✨ Lace-Up Strappy Heels'),
-    new Array('fuzzyMules', '💖 Fluffy Marabou Mules'),
-    new Array('chunkyMaryJanes', '🖤 Platform Mary Janes'),
-    new Array('kneeGoGoBoots', '🤍 White Knee-High Go-Go Boots')
-  );
-  wardrobe.boyShoes.push(
-    new Array('highTops', '👟 Retro High-Top Sneakers'),
-    new Array('flameLoafers', '🔥 Flame Slip-On Vans')
-  );
-  wardrobe.girlBag.push(
-    new Array('baguettePurse', '👛 Fendi-Style Baguette Bag'),
-    new Array('butterflyClutch', '🦋 Sparkle Butterfly Clutch'),
-    new Array('clearVinylTote', '💎 Clear Jelly Vinyl Tote'),
-    new Array('plushPuppyBag', '🐩 Y2K Plush Toy Purse')
-  );
-  wardrobe.boyBag.push(
-    new Array('crossbodySling', '🎒 Y2K Tech Sling Bag'),
-    new Array('boombox', '📻 Mini Stereo Boombox'),
-    new Array('walletChain', '⛓️ Double Chrome Wallet Chain')
-  );
+    // === CLEAN COUTURE & EPISODES 4-5 EXTENSION (PART A) ===
+  wardrobe.girlHair.push(['ribbonBraids','🎀 Ribbon Braids'],['chunkyHighlights','✨ Chunky Highlights'],['clawClipUpdo','🦋 Claw-Clip Twist']);
+  wardrobe.boyHair.push(['dreadLocs','🔥 2004 Twists'],['bleachTips','⚡ Bleached Tips']);
+  wardrobe.girlTop.push(['cinchedCorsetDress','👗 Waist-Cinched Corset Dress'],['babydollRuffleDress','🎀 Babydoll Ruffle Dress'],['halterGownSparkle','✨ Cinched Sparkle Gown'],['offShoulderY2K','💖 Off-Shoulder Top'],['heartRateBikini','❤️‍🔥 Red Show Set'],['butterflyTubeTop','🦋 Butterfly Top'],['reunionSlitGown','✨ Gold Reunion Gown'],['denimCorsetTop','👖 Denim Corset']);
+  wardrobe.boyTop.push(['velourTracksuit','🔥 Velour Track Jacket'],['openVestChain','⛓️ Ribbed Tank'],['firefighterVest','❤️‍🔥 Dance Vest'],['reunionVelvetSuit','🥂 Velvet Blazer'],['meshRaveTank','⚡ Mesh Rave Tank']);
+  wardrobe.girlBottom.push(['noneDress','👗 (Wearing Full Dress)'],['pleatedRuffleMini','🎀 Pleated Ruffle Mini'],['lowRiseRhinestone','💎 Rhinestone Jeans'],['butterflyHemSkirt','🦋 Butterfly Skirt'],['patchworkJeans','🧵 Patchwork Jeans'],['tierRuffleSkirt','🎀 Tiered Lace Mini'],['cargoMiniSkirt','⚡ Cargo Mini'],['fringeDanceSkirt','💃 Fringe Mini'],['satinMermaidSkirt','✨ Gold Mermaid Skirt']);
+  wardrobe.boyBottom.push(['jorts2004','🛹 Baggy Jorts'],['zipOffCargos','⛓️ Zip-Off Pants'],['pinstripeShorts','⚾ Pinstripe Shorts']);
+  wardrobe.girlShoes.push(['fuzzyLegWarmers','🧸 Fuzzy Leg Warmers'],['laceUpGladiators','✨ Strappy Heels'],['fuzzyMules','💖 Marabou Mules'],['chunkyMaryJanes','🖤 Mary Janes'],['kneeGoGoBoots','🤍 Go-Go Boots']);
+  wardrobe.boyShoes.push(['highTops','👟 High-Tops'],['flameLoafers','🔥 Flame Vans']);
+  wardrobe.girlBag.push(['heartPurse','💖 Heart Purse'],['starChoker','⭐ Star Choker'],['baguettePurse','👛 Baguette Bag'],['butterflyClutch','🦋 Butterfly Clutch'],['clearVinylTote','💎 Clear Tote'],['plushPuppyBag','🐩 Plush Purse'],['micSparkle','🎤 Pop-Star Mic'],['champagneGlass','🥂 VIP Glass']);
+  wardrobe.boyBag.push(['icedCross','✝️ Iced Cross'],['duffelBag','🎒 Gym Duffel'],['crossbodySling','🎒 Tech Sling'],['boombox','📻 Boombox'],['walletChain','⛓️ Wallet Chain'],['djHeadphones','🎧 DJ Headphones'],['trophyCup','🏆 MVP Trophy']);
+  wardrobe.headAcc.push(['heartShades','💕 Heart Shades'],['cowboyHat','🤠 Pink Cowboy Hat'],['butterflyClipsCrown','🦋 Butterfly Halo'],['starShades','⭐ Star Shades']);
 
-  const prevRenderSVG = renderCharacterSVG;
-  renderCharacterSVG = function(cfg, width = 210) {
-    let svg = prevRenderSVG(cfg, width);
-    let extraLayer = '';
-
-    // 1. New Curved Bottoms
-    if (cfg.bottom === 'butterflyHemSkirt') {
-      extraLayer += `
-        <path d="M80,191 L120,191 L136,228 Q118,216 100,234 Q82,216 64,228 Z" fill="#00e5ff" stroke="#222" stroke-width="2.2"/>
-        <path d="M72,216 Q100,226 128,216" fill="none" stroke="#fff" stroke-width="2"/>
-      `;
-    } else if (cfg.bottom === 'patchworkJeans') {
-      extraLayer += `
-        <path d="M76,191 L124,191 L135,270 L104,270 L100,218 L96,270 L65,270 Z" fill="#3b82f6" stroke="#222" stroke-width="2.2"/>
-        <rect x="74" y="212" width="16" height="18" fill="#93c5fd" stroke="#222" stroke-width="1.4"/>
-        <rect x="110" y="232" width="16" height="20" fill="#1d4ed8" stroke="#222" stroke-width="1.4"/>
-      `;
-    } else if (cfg.bottom === 'tierRuffleSkirt') {
-      extraLayer += `
-        <path d="M80,191 L120,191 L128,206 Q100,212 72,206 Z" fill="#fbcfe8" stroke="#222" stroke-width="2"/>
-        <path d="M72,206 Q100,212 128,206 L134,222 Q100,229 66,222 Z" fill="#f472b6" stroke="#222" stroke-width="2"/>
-      `;
-    } else if (cfg.bottom === 'cargoMiniSkirt') {
-      extraLayer += `
-        <path d="M78,191 L122,191 L127,216 L73,216 Z" fill="#6b7280" stroke="#222" stroke-width="2.2"/>
-        <rect x="75" y="198" width="9" height="12" fill="#4b5563" stroke="#222" stroke-width="1.4"/>
-        <rect x="116" y="198" width="9" height="12" fill="#4b5563" stroke="#222" stroke-width="1.4"/>
-      `;
-    } else if (cfg.bottom === 'jorts2004') {
-      extraLayer += `
-        <path d="M71,191 L129,191 L133,242 L103,242 L100,216 L97,242 L67,242 Z" fill="#60a5fa" stroke="#222" stroke-width="2.2"/>
-        <line x1="70" y1="236" x2="98" y2="236" stroke="#fff" stroke-width="2" stroke-dasharray="3,2"/>
-        <line x1="102" y1="236" x2="130" y2="236" stroke="#fff" stroke-width="2" stroke-dasharray="3,2"/>
-      `;
-    } else if (cfg.bottom === 'zipOffCargos') {
-      extraLayer += `
-        <path d="M72,191 L128,191 L133,270 L103,270 L100,216 L97,270 L67,270 Z" fill="#27272a" stroke="#222" stroke-width="2.2"/>
-        <line x1="70" y1="232" x2="98" y2="232" stroke="#e5e7eb" stroke-width="2.5" stroke-dasharray="2,2"/>
-        <line x1="102" y1="232" x2="130" y2="232" stroke="#e5e7eb" stroke-width="2.5" stroke-dasharray="2,2"/>
-      `;
-    } else if (cfg.bottom === 'pinstripeShorts') {
-      extraLayer += `
-        <path d="M72,191 L128,191 L131,236 L103,236 L100,216 L97,236 L69,236 Z" fill="#f8fafc" stroke="#222" stroke-width="2.2"/>
-        <line x1="82" y1="191" x2="80" y2="236" stroke="#1e3a8a" stroke-width="2"/>
-        <line x1="118" y1="191" x2="120" y2="236" stroke="#1e3a8a" stroke-width="2"/>
-      `;
-    }
-
-    // 2. New Shoes
-    if (cfg.shoes === 'laceUpGladiators') {
-      extraLayer += `
-        <rect x="76" y="264" width="18" height="12" rx="3" fill="#fbbf24" stroke="#222" stroke-width="1.8"/>
-        <rect x="106" y="264" width="18" height="12" rx="3" fill="#fbbf24" stroke="#222" stroke-width="1.8"/>
-        <path d="M78,242 L92,250 L78,258 L92,264 M108,242 L122,250 L108,258 L122,264" fill="none" stroke="#d97706" stroke-width="2"/>
-      `;
-    } else if (cfg.shoes === 'fuzzyMules') {
-      extraLayer += `
-        <path d="M75,264 Q85,254 96,264 L96,276 L75,276 Z" fill="#ff7ac6" stroke="#222" stroke-width="2"/>
-        <path d="M104,264 Q115,254 125,264 L125,276 L104,276 Z" fill="#ff7ac6" stroke="#222" stroke-width="2"/>
-      `;
-    } else if (cfg.shoes === 'chunkyMaryJanes') {
-      extraLayer += `
-        <rect x="74" y="256" width="22" height="20" rx="5" fill="#18181b" stroke="#111" stroke-width="2"/>
-        <rect x="104" y="256" width="22" height="20" rx="5" fill="#18181b" stroke="#111" stroke-width="2"/>
-        <line x1="75" y1="261" x2="95" y2="261" stroke="#fff" stroke-width="2"/>
-        <line x1="105" y1="261" x2="125" y2="261" stroke="#fff" stroke-width="2"/>
-      `;
-    } else if (cfg.shoes === 'kneeGoGoBoots') {
-      extraLayer += `
-        <path d="M75,224 L96,224 L97,276 L73,276 Z" fill="#ffffff" stroke="#222" stroke-width="2.2"/>
-        <path d="M104,224 L125,224 L127,276 L103,276 Z" fill="#ffffff" stroke="#222" stroke-width="2.2"/>
-      `;
-    } else if (cfg.shoes === 'highTops') {
-      extraLayer += `
-        <rect x="74" y="252" width="22" height="24" rx="4" fill="#ef4444" stroke="#222" stroke-width="2"/>
-        <rect x="104" y="252" width="22" height="24" rx="4" fill="#ef4444" stroke="#222" stroke-width="2"/>
-        <rect x="74" y="271" width="22" height="5" fill="#fff"/>
-        <rect x="104" y="271" width="22" height="5" fill="#fff"/>
-      `;
-    } else if (cfg.shoes === 'flameLoafers') {
-      extraLayer += `
-        <rect x="73" y="261" width="24" height="15" rx="5" fill="#111" stroke="#111" stroke-width="2"/>
-        <rect x="103" y="261" width="24" height="15" rx="5" fill="#111" stroke="#111" stroke-width="2"/>
-        <polygon points="75,272 81,264 86,272 91,264 95,272" fill="#f97316"/>
-        <polygon points="105,272 111,264 116,272 121,264 125,272" fill="#f97316"/>
-      `;
-    }
-
-    // 3. New Bags & Props
-    if (cfg.bag === 'baguettePurse') {
-      extraLayer += `
-        <path d="M132,175 Q143,156 154,175" fill="none" stroke="#5c3824" stroke-width="2.5"/>
-        <rect x="127" y="175" width="32" height="14" rx="6" fill="#d97706" stroke="#222" stroke-width="2"/>
-        <rect x="140" y="179" width="6" height="6" fill="#fef08a"/>
-      `;
-    } else if (cfg.bag === 'butterflyClutch') {
-      extraLayer += `
-        <ellipse cx="138" cy="184" rx="8" ry="11" fill="#c084fc" stroke="#222" stroke-width="1.8"/>
-        <ellipse cx="150" cy="184" rx="8" ry="11" fill="#c084fc" stroke="#222" stroke-width="1.8"/>
-        <line x1="144" y1="173" x2="144" y2="195" stroke="#222" stroke-width="2.5"/>
-      `;
-    } else if (cfg.bag === 'clearVinylTote') {
-      extraLayer += `
-        <path d="M134,172 Q143,156 152,172" fill="none" stroke="#ff1e8a" stroke-width="2.5"/>
-        <rect x="128" y="172" width="30" height="24" rx="4" fill="#e0f2fe" fill-opacity="0.7" stroke="#ff1e8a" stroke-width="2"/>
-        <rect x="134" y="180" width="9" height="12" rx="2" fill="#ff7ac6"/>
-      `;
-    } else if (cfg.bag === 'plushPuppyBag') {
-      extraLayer += `
-        <circle cx="143" cy="184" r="12" fill="#fbcfe8" stroke="#222" stroke-width="2"/>
-        <circle cx="134" cy="177" r="5" fill="#f472b6" stroke="#222" stroke-width="1.5"/>
-        <circle cx="152" cy="177" r="5" fill="#f472b6" stroke="#222" stroke-width="1.5"/>
-        <circle cx="143" cy="186" r="2.5" fill="#111"/>
-      `;
-    } else if (cfg.bag === 'crossbodySling') {
-      extraLayer += `
-        <line x1="76" y1="148" x2="126" y2="190" stroke="#111" stroke-width="4"/>
-        <rect x="108" y="172" width="20" height="14" rx="4" fill="#00e5ff" stroke="#222" stroke-width="2"/>
-      `;
-    } else if (cfg.bag === 'boombox') {
-      extraLayer += `
-        <rect x="124" y="172" width="38" height="22" rx="4" fill="#334155" stroke="#111" stroke-width="2"/>
-        <circle cx="133" cy="184" r="6" fill="#111" stroke="#94a3b8" stroke-width="1.5"/>
-        <circle cx="153" cy="184" r="6" fill="#111" stroke="#94a3b8" stroke-width="1.5"/>
-      `;
-    } else if (cfg.bag === 'walletChain') {
-      extraLayer += `
-        <path d="M74,193 Q86,216 102,194" fill="none" stroke="#e5e7eb" stroke-width="2.5" stroke-dasharray="3,2"/>
-      `;
-    }
-
-    return svg.replace('</svg>', extraLayer + '</svg>');
-  };
-    // 3. Talent Show & Reunion Props + Halos
-    if (cfg.bag === 'micSparkle') {
-      glamLayer += `<line x1="142" y1="194" x2="148" y2="168" stroke="#333" stroke-width="4"/><circle cx="150" cy="164" r="6" fill="#e5e7eb" stroke="#ff1e8a" stroke-width="2"/>`;
-    } else if (cfg.bag === 'champagneGlass') {
-      glamLayer += `<line x1="145" y1="194" x2="145" y2="180" stroke="#fff" stroke-width="2.5"/><polygon points="139,166 151,166 145,180" fill="#fef08a" stroke="#222" stroke-width="1.5"/>`;
-    } else if (cfg.bag === 'djHeadphones') {
-      glamLayer += `<path d="M84,142 Q100,162 116,142" fill="none" stroke="#111" stroke-width="4"/><rect x="80" y="138" width="8" height="12" rx="3" fill="#00e5ff"/><rect x="112" y="138" width="8" height="12" rx="3" fill="#00e5ff"/>`;
-    } else if (cfg.bag === 'trophyCup') {
-      glamLayer += `<polygon points="136,166 154,166 150,182 140,182" fill="#fbbf24" stroke="#222" stroke-width="1.8"/><rect x="140" y="188" width="10" height="6" fill="#78350f"/>`;
-    }
-
-    if (cfg.headAcc === 'butterflyClipsCrown') {
-      glamLayer += `<circle cx="66" cy="40" r="5" fill="#00e5ff"/><circle cx="82" cy="30" r="5" fill="#ff1e8a"/><circle cx="100" cy="26" r="6" fill="#fef08a"/><circle cx="118" cy="30" r="5" fill="#ff1e8a"/><circle cx="134" cy="40" r="5" fill="#00e5ff"/>`;
-    } else if (cfg.headAcc === 'starShades') {
-      glamLayer += `<polygon points="77,72 80,79 88,79 82,84 84,91 77,87 70,91 72,84 66,79 74,79" fill="#00e5ff" fill-opacity="0.8" stroke="#111" stroke-width="1.5"/><polygon points="123,72 126,79 134,79 128,84 130,91 123,87 116,91 118,84 112,79 120,79" fill="#00e5ff" fill-opacity="0.8" stroke="#111" stroke-width="1.5"/>`;
-    }
-
-    return svg.replace('</svg>', glamLayer + '</svg>');
+  const epBar = document.querySelector('.ep-selector');
+  if (epBar && !document.getElementById('ep-btn-3')) {
+    epBar.innerHTML += '\x3cbutton class="ep-pill" id="ep-btn-3" onclick="startEpisode(3)"\x3eEp 4: Heart-Rate &amp; Talent Show (5 Events)\x3c/button\x3e\x3cbutton class="ep-pill" id="ep-btn-4" onclick="startEpisode(4)"\x3eEp 5: Live Reunion &amp; Awards (5 Events)\x3c/button\x3e';
+    episodes.push(
+      new Array(
+        { loc: "loc-prom", title: "📍 EP 4 (1/5) // HEART-RATE CHALLENGE", dress: "❤️‍🔥 HEART-RATE SHOW FIT", npcs: new Array(2, 6), spk: "ZOE & TYLER", txt: "Heart-rate monitors are on! Zoe does a 2004 Britney choreo routine that spikes Tyler's pulse to 165 BPM—making Madison gasp!", msg: "📩 HEART-RATE ALERT! Put on your Red Show Set or Dance Vest!", ch: new Array({ t: "Perform an iconic Y2K pop-star dance routine", r: 25, d: 15 }, { t: "Tease Tyler & Madison about his heart-rate spike", r: 5, d: 30 }) },
+        { loc: "loc-prom", title: "📍 EP 4 (2/5) // PULSE RESULTS", dress: "❤️‍🔥 DANCE CHALLENGE", npcs: new Array(0, 8), spk: "SCARLETT & LIAM", txt: "Scarlett raised Liam's heart rate higher than Amber did! Amber storms off to the dressing room!", msg: "📩 PULSE RESULTS! Amber is fuming—Scarlett is smirking!", ch: new Array({ t: "Go comfort Amber in the makeup room", r: 15, d: 5 }, { t: "High-five Scarlett for total chaos", r: 10, d: 30 }) },
+        { loc: "loc-campfire", title: "📍 EP 4 (3/5) // TALENT SHOW REHEARSALS", dress: "🦋 BUTTERFLY / RAVE FIT", npcs: new Array(5, 9), spk: "CHLOE & JACE", txt: "Chloe and Jace practice an acoustic duet, while Marcus teaches Noah how to juggle coconuts!", msg: "📩 TALENT SHOW TONIGHT! Grab a Pop-Star Mic or DJ Headphones!", ch: new Array({ t: "Sing a 2004 pop-anthem solo on stage", r: 20, d: 10 }, { t: "DJ a Y2K remix set with Zoe & Marcus", r: 20, d: 15 }) },
+        { loc: "loc-movie", title: "📍 EP 4 (4/5) // BACKSTAGE SABOTAGE!", dress: "🦋 TALENT SHOW GLAM", npcs: new Array(4, 1), spk: "AMBER & MIA", txt: "Backstage, Mia catches Amber trying to unplug Scarlett's amp! Mia asks {NAME}: 'Do we expose her on live mic or keep quiet?'", msg: "📩 BACKSTAGE DRAMA! Amber is caught red-handed!", ch: new Array({ t: "Grab the mic & expose Amber on stage", r: 5, d: 40 }, { t: "Plug the amp back in quietly & save the show", r: 25, d: 5 }) },
+        { loc: "loc-prom", title: "📍 EP 4 (5/5) // PUBLIC VOTE TWIST", dress: "✨ EVENING GLAM", npcs: new Array(3, 10), spk: "FIREPIT RESULTS", txt: "America voted! Your performance saved you at #1, while Amber & Liam land in the bottom two!", msg: "📩 EPISODE 4 COMPLETE! Ready for Episode 5: The Live Reunion?", ch: new Array({ t: "🥂 Continue to Episode 5: Live Reunion & Awards!", r: 20, d: 10, nextEp: 4 }) }
+      ),
+      new Array(
+        { loc: "loc-prom", title: "📍 EP 5 (1/5) // RED CARPET REUNION", dress: "✨ GOLD GOWN / VELVET BLAZER", npcs: new Array(11, 4), spk: "NOAH & AMBER", txt: "Six months later, the entire cast is back on a glittery 2004 TV soundstage! Dress in your Gold Reunion Gown or Velvet Blazer!", msg: "📩 LIVE REUNION! Step onto the red carpet in Reunion Couture!", ch: new Array({ t: "Pose for paparazzi with your Villa partner", r: 25, d: 5 }, { t: "Make a solo diva entrance on the red carpet", r: 15, d: 20 }) },
+        { loc: "loc-movie", title: "📍 EP 5 (2/5) // UNSEEN FOOTAGE REEL", dress: "✨ REUNION COUTURE", npcs: new Array(1, 7), spk: "MIA & DEVON", txt: "Unseen footage shows Mia & Devon sneaking snacks at 3 AM—and they admit they're secretly back together!", msg: "📩 PLOT TWIST! Mia & Devon are officially back together!", ch: new Array({ t: "Cheer for Mia & Devon's reunion", r: 20, d: 0 }, { t: "Ask why they hid it from the group chat!", r: 10, d: 20 }) },
+        { loc: "loc-campfire", title: "📍 EP 5 (3/5) // SCARLETT VS. AMBER", dress: "✨ REUNION COUTURE", npcs: new Array(0, 4), spk: "SCARLETT & AMBER", txt: "The host brings up the Talent Show amp drama! Scarlett and Amber both turn to {NAME} to confirm what really happened.", msg: "📩 HOT SEAT! All cameras are zoomed in on {NAME}!", ch: new Array({ t: "Tell the whole truth live on air", r: 10, d: 35 }, { t: "Squash the beef so everyone can party", r: 25, d: -10 }) },
+        { loc: "loc-prom", title: "📍 EP 5 (4/5) // THE 2004 VILLA AWARDS", dress: "✨ REUNION GALA", npcs: new Array(2, 6), spk: "ZOE & TYLER", txt: "Time for the Golden Flip-Phone Awards! Zoe & Tyler win 'Best Chaos Duo', and {NAME} is nominated for 'Ultimate 2004 Style Icon'!", msg: "📩 AWARD NOMINEE! Give your acceptance speech!", ch: new Array({ t: "Thank your partner & dedicate the trophy to love", r: 30, d: 0 }, { t: "Deliver an iconic 2004 catchphrase speech", r: 15, d: 25 }) },
+        { loc: "loc-prom", title: "📍 EP 5 (5/5) // AFTERPARTY & FINALE", dress: "🥂 VIP AFTERPARTY", npcs: new Array(10, 5), spk: "ENTIRE VILLA CAST", txt: "Confetti rains down as the entire cast dances to 2004 pop hits! You conquered all 5 episodes of VILLA 2004, {NAME}!", msg: "📩 SERIES COMPLETE! Replay any episode (1–5) anytime!", ch: new Array({ t: "🔄 Replay from Episode 1", r: 0, d: 0, reset: true }) }
+      )
+    );
+  }
+  // === CLEAN COUTURE SVG RENDERER & BOOT (PART B) ===
+  const origRender = renderCharacterSVG;
+  renderCharacterSVG = function(cfg, width) {
+    let svg = origRender(cfg, width || 210);
+    const tops = {
+      cinchedCorsetDress: '\x3cpath d="M76,150 Q88,162 100,153 Q112,162 124,150 L116,188 Q100,194 84,188 Z" fill="#ff1e8a" stroke="#222" stroke-width="2.2"/\x3e\x3cpath d="M84,188 Q62,215 54,242 Q100,254 146,242 Q138,215 116,188 Z" fill="#ff5ca8" stroke="#222" stroke-width="2.2"/\x3e\x3cpath d="M56,238 Q100,249 144,238" fill="none" stroke="#fff" stroke-width="2.5"/\x3e',
+      babydollRuffleDress: '\x3cpath d="M77,152 Q100,164 123,152 L117,182 Q100,187 83,182 Z" fill="#c084fc" stroke="#222" stroke-width="2.2"/\x3e\x3cpath d="M83,182 Q64,206 58,232 Q100,239 142,232 Q136,206 117,182 Z" fill="#e9d5ff" stroke="#222" stroke-width="2.2"/\x3e\x3crect x="83" y="179" width="34" height="5" rx="2" fill="#ff1e8a"/\x3e',
+      halterGownSparkle: '\x3cpath d="M90,144 L78,186 Q100,192 122,186 L110,144 Z" fill="#00b4d8" stroke="#222" stroke-width="2.2"/\x3e\x3cpath d="M78,186 Q64,230 56,270 Q100,278 144,270 Q136,230 122,186 Z" fill="#0096c7" stroke="#222" stroke-width="2.2"/\x3e\x3ccircle cx="92" cy="210" r="2.5" fill="#fff"/\x3e\x3ccircle cx="108" cy="228" r="2.5" fill="#fff"/\x3e',
+      offShoulderY2K: '\x3cpath d="M64,154 Q100,164 136,154 L132,167 Q118,165 116,188 Q100,193 84,188 Q82,165 68,167 Z" fill="#ff7ac6" stroke="#222" stroke-width="2.2"/\x3e',
+      heartRateBikini: '\x3cpath d="M78,156 Q89,165 100,158 Q111,165 122,156 L119,172 L81,172 Z" fill="#e11d48" stroke="#222" stroke-width="2"/\x3e',
+      butterflyTubeTop: '\x3cpath d="M77,154 Q100,162 123,154 L118,186 Q100,192 82,186 Z" fill="#a855f7" stroke="#222" stroke-width="2.2"/\x3e\x3cellipse cx="92" cy="168" rx="6" ry="8" fill="#00e5ff"/\x3e\x3cellipse cx="108" cy="168" rx="6" ry="8" fill="#00e5ff"/\x3e',
+      reunionSlitGown: '\x3cpath d="M78,152 Q100,164 122,152 L116,188 Q100,194 84,188 Z" fill="#fbbf24" stroke="#222" stroke-width="2.2"/\x3e\x3cpath d="M84,188 Q66,228 58,270 L94,270 L102,226 L108,270 L142,270 Q134,228 116,188 Z" fill="#f59e0b" stroke="#222" stroke-width="2.2"/\x3e',
+      denimCorsetTop: '\x3cpath d="M77,152 Q100,162 123,152 L117,188 Q100,193 83,188 Z" fill="#2563eb" stroke="#222" stroke-width="2.2"/\x3e',
+      velourTracksuit: '\x3cpath d="M69,146 L131,146 L127,195 L73,195 Z" fill="#5e17eb" stroke="#222" stroke-width="2.2"/\x3e\x3cline x1="100" y1="146" x2="100" y2="195" stroke="#00e5ff" stroke-width="3"/\x3e',
+      openVestChain: '\x3cpath d="M75,146 L125,146 L122,195 L78,195 Z" fill="#f8fafc" stroke="#222" stroke-width="2.2"/\x3e',
+      firefighterVest: '\x3cpath d="M71,146 L129,146 L126,195 L74,195 Z" fill="#dc2626" stroke="#222" stroke-width="2.2"/\x3e\x3cline x1="72" y1="172" x2="128" y2="172" stroke="#facc15" stroke-width="5"/\x3e',
+      reunionVelvetSuit: '\x3cpath d="M70,146 L130,146 L127,196 L73,196 Z" fill="#881337" stroke="#222" stroke-width="2.2"/\x3e\x3cpolygon points="90,146 110,146 100,186" fill="#111"/\x3e',
+      meshRaveTank: '\x3cpath d="M74,146 L126,146 L123,195 L77,195 Z" fill="#111" fill-opacity="0.85" stroke="#00e5ff" stroke-width="2"/\x3e'
+    };
+    const bots = {
+      pleatedRuffleMini: '\x3cpath d="M82,190 L118,190 L132,218 Q116,223 100,218 Q84,223 68,218 Z" fill="#ff7ac6" stroke="#222" stroke-width="2.2"/\x3e',
+      lowRiseRhinestone: '\x3cpath d="M78,191 L122,191 L134,270 L104,270 L100,218 L96,270 L66,270 Z" fill="#3b82f6" stroke="#222" stroke-width="2.2"/\x3e\x3cpath d="M78,193 Q100,200 122,193" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2,3"/\x3e',
+      butterflyHemSkirt: '\x3cpath d="M80,191 L120,191 L136,228 Q118,216 100,234 Q82,216 64,228 Z" fill="#00e5ff" stroke="#222" stroke-width="2.2"/\x3e',
+      patchworkJeans: '\x3cpath d="M76,191 L124,191 L135,270 L104,270 L100,218 L96,270 L65,270 Z" fill="#3b82f6" stroke="#222" stroke-width="2.2"/\x3e\x3crect x="74" y="212" width="16" height="18" fill="#93c5fd"/\x3e',
+      tierRuffleSkirt: '\x3cpath d="M80,191 L120,191 L134,222 Q100,229 66,222 Z" fill="#f472b6" stroke="#222" stroke-width="2"/\x3e',
+      cargoMiniSkirt: '\x3cpath d="M78,191 L122,191 L127,216 L73,216 Z" fill="#6b7280" stroke="#222" stroke-width="2.2"/\x3e',
+      fringeDanceSkirt: '\x3cpath d="M78,191 L122,191 L128,220 L72,220 Z" fill="#e11d48" stroke="#222" stroke-width="2"/\x3e',
+      satinMermaidSkirt: '\x3cpath d="M80,191 L120,191 L116,232 Q132,252 142,270 L58,270 Q68,252 84,232 Z" fill="#fbbf24" stroke="#222" stroke-width="2.2"/\x3e',
+      jorts2004: '\x3cpath d="M71,191 L129,191 L133,242 L103,242 L100,216 L97,242 L67,242 Z" fill="#60a5fa" stroke="#222" stroke-width="2.2"/\x3e',
+      zipOffCargos: '\x3cpath d="M72,191 L128,191 L133,270 L103,270 L100,216 L97,270 L67,270 Z" fill="#27272a" stroke="#222" stroke-width="2.2"/\x3e',
+      pinstripeShorts: '\x3cpath d="M72,191 L128,191 L131,236 L103,236 L100,216 L97,236 L69,236 Z" fill="#f8fafc" stroke="#222" stroke-width="2.2"/\x3e'
+    };
+    const extras = {
+      fuzzyLegWarmers: '\x3cpath d="M74,234 L97,234 L99,276 L72,276 Z" fill="#fff0f7" stroke="#222" stroke-width="2"/\x3e\x3cpath d="M103,234 L126,234 L128,276 L101,276 Z" fill="#fff0f7" stroke="#222" stroke-width="2"/\x3e',
+      kneeGoGoBoots: '\x3cpath d="M75,224 L96,224 L97,276 L73,276 Z" fill="#ffffff" stroke="#222" stroke-width="2.2"/\x3e\x3cpath d="M104,224 L125,224 L127,276 L103,276 Z" fill="#ffffff" stroke="#222" stroke-width="2.2"/\x3e',
+      chunkyMaryJanes: '\x3crect x="74" y="256" width="22" height="20" rx="5" fill="#18181b"/\x3e\x3crect x="104" y="256" width="22" height="20" rx="5" fill="#18181b"/\x3e',
+      highTops: '\x3crect x="74" y="252" width="22" height="24" rx="4" fill="#ef4444" stroke="#222" stroke-width="2"/\x3e\x3crect x="104" y="252" width="22" height="24" rx="4" fill="#ef4444" stroke="#222" stroke-width="2"/\x3e',
+      heartPurse: '\x3cpath d="M143,180 C138,172 128,176 132,186 L143,196 L154,186 C158,176 148,172 143,180 Z" fill="#ff1e8a" stroke="#222" stroke-width="2"/\x3e',
+      baguettePurse: '\x3crect x="127" y="175" width="32" height="14" rx="6" fill="#d97706" stroke="#222" stroke-width="2"/\x3e',
+      clearVinylTote: '\x3crect x="128" y="172" width="30" height="24" rx="4" fill="#e0f2fe" fill-opacity="0.7" stroke="#ff1e8a" stroke-width="2"/\x3e',
+      micSparkle: '\x3cline x1="142" y1="194" x2="148" y2="168" stroke="#333" stroke-width="4"/\x3e\x3ccircle cx="150" cy="164" r="6" fill="#e5e7eb" stroke="#ff1e8a" stroke-width="2"/\x3e',
+      trophyCup: '\x3cpolygon points="136,166 154,166 150,182 140,182" fill="#fbbf24" stroke="#222" stroke-width="1.8"/\x3e',
+      boombox: '\x3crect x="124" y="172" width="38" height="22" rx="4" fill="#334155" stroke="#111" stroke-width="2"/\x3e',
+      heartShades: '\x3cpath d="M77,78 C72,72 62,75 66,85 L77,93 L88,85 C92,75 82,72 77,78 Z" fill="#ff1e8a" fill-opacity="0.8"/\x3e\x3cpath d="M123,78 C118,72 108,75 112,85 L123,93 L134,85 C138,75 128,72 123,78 Z" fill="#ff1e8a" fill-opacity="0.8"/\x3e',
+      cowboyHat: '\x3cellipse cx="100" cy="40" rx="54" ry="11" fill="#ff7ac6" stroke="#222" stroke-width="2"/\x3e\x3cpath d="M68,40 Q100,12 132,40 Z" fill="#ff5ca8" stroke="#222" stroke-width="2"/\x3e',
+      starShades: '\x3cpolygon points="77,72 80,79 88,79 82,84 84,91 77,87 70,91 72,84 66,79 74,79" fill="#00e5ff" fill-opacity="0.8"/\x3e\x3cpolygon points="123,72 126,79 134,79 128,84 130,91 123,87 116,91 118,84 112,79 120,79" fill="#00e5ff" fill-opacity="0.8"/\x3e'
+    };
+    const x = (bots[cfg.bottom] || '') + (tops[cfg.top] || '') + (extras[cfg.shoes] || '') + (extras[cfg.bag] || '') + (extras[cfg.headAcc] || '');
+    return svg.replace('\x3c/svg\x3e', x + '\x3c/svg\x3e');
   };
 
   buildClosetUI();
