@@ -10,20 +10,18 @@
     body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top left, #ffd6ec, #e0c3fc 50%, #8ec5fc 100%); display: flex; justify-content: center; align-items: center; padding: 12px; color: #222; }
     .y2k-window { width: 100%; max-width: 1120px; background: #fff5fa; border: 3px solid #fff; outline: 2px solid var(--pink); border-radius: 16px; box-shadow: 0 14px 35px rgba(94, 23, 235, 0.25); overflow: hidden; }
     .title-bar { background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan)); color: #fff; padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; letter-spacing: 1px; text-shadow: 1px 1px 2px #000; }
-    .title-buttons span { display: inline-block; width: 19px; height: 19px; background: #ffe6f2; color: var(--pink); text-align: center; line-height: 17px; border-radius: 4px; font-size: 12px; margin-left: 4px; border: 1px solid #fff; }
     .marquee-bar { background: #180029; color: var(--lime); font-size: 12px; padding: 4px 0; border-bottom: 2px solid var(--pink); }
     .nav-tabs { display: flex; background: #ffd1e8; padding: 8px 14px 0; gap: 6px; border-bottom: 2px solid var(--pink); flex-wrap: wrap; }
     .tab-btn { background: #fff; border: 2px solid var(--pink); border-bottom: none; padding: 8px 16px; border-radius: 10px 10px 0 0; font-weight: bold; color: var(--purple); cursor: pointer; }
     .tab-btn.active { background: var(--pink); color: #fff; }
     .screen { display: none; padding: 16px; }
     .screen.active { display: block; }
-    .studio-grid { display: grid; grid-template-columns: 315px 1fr; gap: 16px; }
+    .studio-grid { display: grid; grid-template-columns: 310px 1fr; gap: 16px; }
     @media (max-width: 820px) { .studio-grid { grid-template-columns: 1fr; } }
     .stage-card { background: radial-gradient(circle at top, #ffffff 10%, #ffe0f2 75%, #ffc2e5 100%); border: 2px dashed var(--pink); border-radius: 14px; padding: 14px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; }
     .char-badge { background: var(--purple); color: #fff; font-size: 11px; padding: 4px 12px; border-radius: 20px; font-weight: bold; }
-    .profile-inputs { width: 100%; display: flex; flex-direction: column; gap: 6px; }
     .y2k-input { width: 100%; padding: 6px 10px; border: 2px solid var(--pink); border-radius: 8px; font-size: 12px; font-weight: bold; color: #3d0040; background: #fff; text-align: center; }
-    .randomize-btn { width: 100%; background: linear-gradient(90deg, var(--pink), var(--purple)); color: #fff; border: 2px solid #fff; border-radius: 20px; padding: 7px 14px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(255, 30, 138, 0.3); }
+    .randomize-btn { width: 100%; background: linear-gradient(90deg, var(--pink), var(--purple)); color: #fff; border: 2px solid #fff; border-radius: 20px; padding: 7px 14px; font-weight: bold; font-size: 12px; cursor: pointer; }
     .save-slots-box { width: 100%; background: rgba(255,255,255,0.9); border: 1.5px solid var(--purple); border-radius: 10px; padding: 8px; }
     .save-slots-box h5 { margin: 0 0 6px; font-size: 11px; color: var(--purple); text-transform: uppercase; }
     .slot-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
@@ -41,17 +39,15 @@
     .control-box { background: #fff; border: 2px solid #ffb8de; border-radius: 10px; padding: 10px 12px; }
     .section-girl { background: #fff0f7; border: 2px solid #ff7ac6; border-radius: 10px; padding: 10px; }
     .section-boy { background: #eef8ff; border: 2px solid #00b4d8; border-radius: 10px; padding: 10px; }
-    .control-box h4 { margin: 0 0 8px; color: var(--pink); font-size: 12px; text-transform: uppercase; }
-    .section-girl h4 { margin: 0 0 8px; color: #ff1e8a; font-size: 12px; text-transform: uppercase; }
-    .section-boy h4 { margin: 0 0 8px; color: #0077b6; font-size: 12px; text-transform: uppercase; }
+    .control-box h4, .section-girl h4, .section-boy h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; }
+    .control-box h4, .section-girl h4 { color: #ff1e8a; }
+    .section-boy h4 { color: #0077b6; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 5px; }
-    .y2k-btn { background: linear-gradient(180deg, #ffffff, #ffe6f3); border: 2px solid var(--pink); border-radius: 8px; padding: 5px 8px; font-size: 11px; font-weight: bold; color: #3d0040; cursor: pointer; }
-    .section-boy .y2k-btn { background: linear-gradient(180deg, #ffffff, #e0f4ff); border-color: #0096c7; color: #023e8a; }
-    .y2k-btn:hover { transform: translateY(-1px); }
-    .y2k-btn.selected { background: var(--pink) !important; border-color: var(--pink) !important; color: #fff !important; box-shadow: 0 0 8px var(--hotpink); }
+    .y2k-btn { background: #fff; border: 2px solid var(--pink); border-radius: 8px; padding: 5px 8px; font-size: 11px; font-weight: bold; color: #3d0040; cursor: pointer; }
+    .section-boy .y2k-btn { border-color: #0096c7; color: #023e8a; }
+    .y2k-btn.selected { background: var(--pink) !important; border-color: var(--pink) !important; color: #fff !important; }
     .swatch-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #333; cursor: pointer; }
     .swatch-btn.selected { outline: 3px solid var(--pink); transform: scale(1.15); }
-    .cast-filter { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .cast-card { background: #fff; border: 2px solid var(--pink); border-radius: 12px; padding: 10px; text-align: center; }
     .cast-card.boy-card { border-color: #0096c7; background: #f4fbff; }
@@ -59,7 +55,6 @@
     .cast-card .vibe { font-size: 11px; color: var(--pink); font-weight: bold; }
     .cast-card.boy-card .vibe { color: #0077b6; }
     .cast-card p { font-size: 11.5px; color: #444; margin: 6px 0 0; }
-    .ep-selector { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .ep-pill { background: #fff; border: 2px solid var(--purple); border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: bold; color: var(--purple); cursor: pointer; }
     .ep-pill.active { background: var(--purple); color: #fff; }
     .villa-layout { display: grid; grid-template-columns: 1fr 250px; gap: 16px; }
@@ -82,23 +77,15 @@
     .choice-btn:hover { background: var(--lime); }
     .flip-phone { background: linear-gradient(145deg, #ff5ca8, #d9006c); border: 3px solid #fff; border-radius: 24px; padding: 14px 12px; box-shadow: 0 8px 18px rgba(0,0,0,0.2); color: #fff; text-align: center; }
     .phone-screen { background: #c7f0d8; color: #102a1c; border: 3px solid #333; border-radius: 8px; padding: 10px; font-family: "Courier New", monospace; font-size: 12px; min-height: 175px; text-align: left; margin-bottom: 10px; }
-    .phone-alert { background: #102a1c; color: #c7f0d8; padding: 2px 6px; font-weight: bold; display: inline-block; margin-bottom: 6px; animation: blink 1s infinite; }
-    @keyframes blink { 50% { opacity: 0.4; } }
+    .phone-alert { background: #102a1c; color: #c7f0d8; padding: 2px 6px; font-weight: bold; display: inline-block; margin-bottom: 6px; }
     .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
     .key { background: silver; color: #222; border-radius: 6px; padding: 4px; font-size: 10px; font-weight: bold; border: 1px solid #fff; }
   </style>
 </head>
 <body>
 <div class="y2k-window">
-  <div class="title-bar">
-    <span>★ VILLA 2004.EXE // Y2K DRESS-UP &amp; REALITY DRAMA ★</span>
-    <div class="title-buttons"><span>_</span><span>□</span><span>×</span></div>
-  </div>
-  <div class="marquee-bar">
-    <marquee scrollamount="5">
-      ✦ POOL PARTIES ✦ LATE-NIGHT CAMPFIRE SECRETS ✦ OUTDOOR MOVIE NIGHT ✦ 2004 Y2K PROM FINALE ✦ DRESS FOR EVERY EVENT! ✦
-    </marquee>
-  </div>
+  <div class="title-bar"><span>★ VILLA 2004.EXE // Y2K DRESS-UP &amp; REALITY DRAMA ★</span><span>_ □ ×</span></div>
+  <div class="marquee-bar"><marquee scrollamount="5">✦ POOL PARTIES ✦ CAMPFIRE SECRETS ✦ MOVIE NIGHT ✦ 2004 Y2K PROM FINALE ✦ DRESS FOR EVERY EVENT! ✦</marquee></div>
 
   <div class="nav-tabs">
     <button class="tab-btn active" onclick="switchTab('closet', this)">1. Y2K Event Closet</button>
@@ -111,10 +98,8 @@
       <div class="stage-card">
         <div class="char-badge" id="style-tag">VIBE: 2004 MALL QUEEN</div>
         <div id="player-avatar-box"></div>
-        <div class="profile-inputs">
-          <input type="text" id="player-name-input" class="y2k-input" value="Britney" maxlength="16" placeholder="Your Islander Name..." oninput="updateProfileText()" />
-          <input type="text" id="player-bio-input" class="y2k-input" style="font-weight:normal;font-size:11px;" value="Here for drama, lip gloss &amp; true love xoxo" maxlength="48" placeholder="Your 2004 tagline..." oninput="updateProfileText()" />
-        </div>
+        <input type="text" id="player-name-input" class="y2k-input" value="Britney" maxlength="16" oninput="updateProfileText()" />
+        <input type="text" id="player-bio-input" class="y2k-input" style="font-weight:normal;font-size:11px;" value="Here for drama, lip gloss &amp; true love xoxo" maxlength="48" oninput="updateProfileText()" />
         <button class="randomize-btn" onclick="randomizeFit()">🎲 Randomize Y2K Fit</button>
         <div class="save-slots-box">
           <h5>💾 Saved Event Outfits</h5>
@@ -125,92 +110,14 @@
       <div>
         <div class="closet-subtabs">
           <button class="subtab-btn active" onclick="switchSubTab('pane-face', this)">Face, Colors &amp; Hair</button>
-          <button class="subtab-btn" onclick="switchSubTab('pane-tops', this)">Casual &amp; Event Tops</button>
+          <button class="subtab-btn" onclick="switchSubTab('pane-tops', this)">Tops &amp; Event Wear</button>
           <button class="subtab-btn" onclick="switchSubTab('pane-bottoms', this)">Bottoms &amp; Shoes</button>
           <button class="subtab-btn" onclick="switchSubTab('pane-acc', this)">Bags, Props &amp; Shades</button>
         </div>
-
-        <div id="pane-face" class="closet-pane active">
-          <div class="control-box">
-            <h4>Islander Base</h4>
-            <div class="btn-row">
-              <button class="y2k-btn selected" data-key="gender" data-val="girl" onclick="setPlayer('gender','girl',this)">Girl Islander</button>
-              <button class="y2k-btn" data-key="gender" data-val="boy" onclick="setPlayer('gender','boy',this)">Boy Islander</button>
-            </div>
-          </div>
-
-          <div class="gender-split">
-            <div class="control-box">
-              <h4>Skin Tone (8 Shades)</h4>
-              <div class="btn-row" id="skin-swatches"></div>
-            </div>
-            <div class="control-box">
-              <h4>Eye &amp; Hair Colors (10 Shades Each)</h4>
-              <div class="btn-row" id="eye-swatches" style="margin-bottom:6px;"></div>
-              <div class="btn-row" id="hair-swatches"></div>
-            </div>
-          </div>
-
-          <div class="gender-split">
-            <div class="section-girl">
-              <h4>💖 Girls' Hairstyles</h4>
-              <div class="btn-row">
-                <button class="y2k-btn selected" data-key="hair" data-val="sleekPart" onclick="setPlayer('hair','sleekPart',this)">Sleek Middle-Part</button>
-                <button class="y2k-btn" data-key="hair" data-val="sidePony" onclick="setPlayer('hair','sidePony',this)">High Side-Pony</button>
-                <button class="y2k-btn" data-key="hair" data-val="pigtails" onclick="setPlayer('hair','pigtails',this)">Wavy Pigtails</button>
-                <button class="y2k-btn" data-key="hair" data-val="curly" onclick="setPlayer('hair','curly',this)">Voluminous Curls</button>
-                <button class="y2k-btn" data-key="hair" data-val="headband" onclick="setPlayer('hair','headband',this)">60s Mod Headband</button>
-                <button class="y2k-btn" data-key="hair" data-val="butterflyClips" onclick="setPlayer('hair','butterflyClips',this)">Butterfly Clips</button>
-                <button class="y2k-btn" data-key="hair" data-val="halfUpTendrils" onclick="setPlayer('hair','halfUpTendrils',this)">Half-Up Tendrils</button>
-                <button class="y2k-btn" data-key="hair" data-val="promUpdo" onclick="setPlayer('hair','promUpdo',this)">✨ Prom Updo</button>
-                <button class="y2k-btn" data-key="hair" data-val="spaceBuns" onclick="setPlayer('hair','spaceBuns',this)">Space Buns</button>
-              </div>
-            </div>
-
-            <div class="section-boy">
-              <h4>⚡ Boys' Hairstyles</h4>
-              <div class="btn-row">
-                <button class="y2k-btn" data-key="hair" data-val="skater" onclick="setPlayer('hair','skater',this)">Skater Swoop</button>
-                <button class="y2k-btn" data-key="hair" data-val="spiky" onclick="setPlayer('hair','spiky',this)">Frosted Spikes</button>
-                <button class="y2k-btn" data-key="hair" data-val="surferShag" onclick="setPlayer('hair','surferShag',this)">Shaggy Surfer</button>
-                <button class="y2k-btn" data-key="hair" data-val="braids" onclick="setPlayer('hair','braids',this)">2000s Cornrows</button>
-                <button class="y2k-btn" data-key="hair" data-val="buzzcut" onclick="setPlayer('hair','buzzcut',this)">Clean Buzzcut</button>
-                <button class="y2k-btn" data-key="hair" data-val="curtainBangs" onclick="setPlayer('hair','curtainBangs',this)">Curtain Bangs</button>
-                <button class="y2k-btn" data-key="hair" data-val="emoFringe" onclick="setPlayer('hair','emoFringe',this)">Emo Fringe</button>
-              </div>
-            </div>
-          </div>
-        </div>
-                <button class="y2k-btn" data-key="bag" data-val="none" onclick="setPlayer('bag','none',this)">None</button>
-              </div>
-            </div>
-            <div class="section-boy">
-              <h4>⚡ Boys' Chains &amp; Props</h4>
-              <div class="btn-row">
-                <button class="y2k-btn" data-key="bag" data-val="blingChain" onclick="setPlayer('bag','blingChain',this)">Dog-Tag Chain</button>
-                <button class="y2k-btn" data-key="bag" data-val="skateBoard" onclick="setPlayer('bag','skateBoard',this)">Flame Skateboard</button>
-                <button class="y2k-btn" data-key="bag" data-val="cdPlayer" onclick="setPlayer('bag','cdPlayer',this)">CD Walkman</button>
-                <button class="y2k-btn" data-key="bag" data-val="guitar" onclick="setPlayer('bag','guitar',this)">🎸 Acoustic Guitar</button>
-                <button class="y2k-btn" data-key="bag" data-val="surfboard" onclick="setPlayer('bag','surfboard',this)">🏄 Surfboard</button>
-                <button class="y2k-btn" data-key="bag" data-val="none" onclick="setPlayer('bag','none',this)">None</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="control-box">
-            <h4>Headwear, Tiaras &amp; Sunglasses</h4>
-            <div class="btn-row">
-              <button class="y2k-btn selected" data-key="headAcc" data-val="pinkShades" onclick="setPlayer('headAcc','pinkShades',this)">Pink Oval Shades</button>
-              <button class="y2k-btn" data-key="headAcc" data-val="visorShades" onclick="setPlayer('headAcc','visorShades',this)">Y2K Shield Shades</button>
-              <button class="y2k-btn" data-key="headAcc" data-val="truckerCap" onclick="setPlayer('headAcc','truckerCap',this)">Trucker Cap</button>
-              <button class="y2k-btn" data-key="headAcc" data-val="headphones" onclick="setPlayer('headAcc','headphones',this)">Headphones</button>
-              <button class="y2k-btn" data-key="headAcc" data-val="sleepMask" onclick="setPlayer('headAcc','sleepMask',this)">🍿 Sleep Mask</button>
-              <button class="y2k-btn" data-key="headAcc" data-val="bucketHat" onclick="setPlayer('headAcc','bucketHat',this)">Bucket Hat</button>
-              <button class="y2k-btn" data-key="headAcc" data-val="tiara" onclick="setPlayer('headAcc','tiara',this)">👑 Prom Tiara</button>
-              <button class="y2k-btn" data-key="headAcc" data-val="none" onclick="setPlayer('headAcc','none',this)">None</button>
-            </div>
-          </div>
-        </div>
+        <div id="pane-face" class="closet-pane active"></div>
+        <div id="pane-tops" class="closet-pane"></div>
+        <div id="pane-bottoms" class="closet-pane"></div>
+        <div id="pane-acc" class="closet-pane"></div>
       </div>
     </div>
   </div>
@@ -218,22 +125,21 @@
   <div id="cast" class="screen">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
       <h2 style="margin:0;color:var(--purple);">Villa 2004 Cast (6 Girls &amp; 6 Boys)</h2>
-      <div class="cast-filter">
-        <button class="ep-pill active" onclick="filterCast('all', this)">All Islanders (12)</button>
-        <button class="ep-pill" onclick="filterCast('girl', this)">Girls Only (6)</button>
-        <button class="ep-pill" onclick="filterCast('boy', this)">Boys Only (6)</button>
+      <div class="cast-filter" style="display:flex;gap:6px;">
+        <button class="ep-pill active" onclick="filterCast('all', this)">All (12)</button>
+        <button class="ep-pill" onclick="filterCast('girl', this)">Girls (6)</button>
+        <button class="ep-pill" onclick="filterCast('boy', this)">Boys (6)</button>
       </div>
     </div>
     <div class="cast-grid" id="cast-container"></div>
   </div>
 
   <div id="villa" class="screen">
-    <div class="ep-selector">
+    <div class="ep-selector" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
       <button class="ep-pill active" id="ep-btn-0" onclick="startEpisode(0)">Ep 1: Pool Party &amp; Firepit (5 Events)</button>
       <button class="ep-pill" id="ep-btn-1" onclick="startEpisode(1)">Ep 2: Campfire &amp; Movie Night (5 Events)</button>
       <button class="ep-pill" id="ep-btn-2" onclick="startEpisode(2)">Ep 3: Casa Amor &amp; 2004 Prom (5 Events)</button>
     </div>
-
     <div class="villa-layout">
       <div id="scene-box" class="scene-box loc-pool">
         <div>
@@ -246,23 +152,20 @@
             <button class="quick-dress-btn" onclick="goDressForEvent()">✨ Change Outfit for Event</button>
           </div>
         </div>
-
         <div class="dialogue-stage">
           <div class="cast-duo" id="scene-npc-avatar"></div>
           <div class="speech-bubble">
-            <strong id="speaker-name">AMBER (The Y2K Princess)</strong>
-            <span id="dialogue-text">Loading scene...</span>
+            <strong id="speaker-name">AMBER</strong>
+            <span id="dialogue-text">Loading...</span>
           </div>
         </div>
-
         <div class="choice-list" id="choice-container"></div>
       </div>
-
       <div class="flip-phone">
         <div style="font-size:11px;font-weight:bold;margin-bottom:6px;">MOTOROLA RAZR // VILLA SIM</div>
         <div class="phone-screen">
           <div class="phone-alert">📩 I'VE GOT A TEXT!</div>
-          <div id="phone-msg">Welcome to Villa 2004!</div>
+          <div id="phone-msg">Welcome!</div>
         </div>
         <div class="keypad">
           <div class="key">1 .@</div><div class="key">2 ABC</div><div class="key">3 DEF</div>
@@ -293,6 +196,20 @@
     headAcc: 'pinkShades'
   };
 
+  const wardrobe = {
+    girlHair: [['sleekPart','Middle-Part'],['sidePony','Side-Pony'],['pigtails','Pigtails'],['curly','Curls'],['headband','Mod Headband'],['butterflyClips','Butterfly Clips'],['halfUpTendrils','Tendrils'],['promUpdo','👑 Prom Updo'],['spaceBuns','Space Buns']],
+    boyHair: [['skater','Skater Swoop'],['spiky','Frosted Spikes'],['surferShag','Surfer Shag'],['braids','Cornrows'],['buzzcut','Buzzcut'],['curtainBangs','Curtain Bangs'],['emoFringe','Emo Fringe']],
+    girlTop: [['pinkBrownPolo','Pink/Brown Polo'],['redWhiteStripe','Red/White Stripe'],['yellowPolkaCami','Polka Cami'],['tealWingTee','Angel-Wing Tee'],['pinkCorsetCami','Pink Lace Cami'],['neonBrat','Neon Lime Top'],['blackStarJacket','Star Jacket'],['bikiniTop','👙 Bikini Top'],['juicyHoodie','🔥 Velour Hoodie'],['campfireFlannel','🔥 Flannel'],['promBodice','👑 Prom Bodice']],
+    boyTop: [['boyLayered','Skater Tee'],['boyTrack','Track Jacket'],['poppedCollarPolo','Popped Polo'],['meshJersey','04 Jersey'],['bareChest','🏊 Pool Swim'],['campfireFlannel','🔥 Flannel'],['emoHoodie','🍿 Movie Hoodie'],['promTux','🤵 Prom Tux']],
+    girlBottom: [['embroideredFlares','Flares'],['pinkVelour','Pink Velour'],['denimShorts','Denim Shorts'],['whiteShorts','White Shorts'],['pinkBeltSkirt','Mini Skirt'],['plaidMini','Plaid Mini'],['lowRiseCargos','Cargos'],['bikiniBottoms','👙 Bikini Bottom'],['pajamaPants','🍿 PJ Pants'],['promGownSkirt','👑 Prom Skirt']],
+    boyBottom: [['boyBaggyJeans','Baggy Jeans'],['blackCargos','Black Shorts'],['camoCargos','Camo Cargos'],['plaidShorts','Plaid Shorts'],['hibiscusTrunks','🏊 Swim Trunks'],['tuxSlacks','🤵 Prom Slacks']],
+    girlShoes: [['tanWedges','Tan Wedges'],['slouchBoots','Slouch Boots'],['redWedges','Red Wedges'],['whitePlatforms','Platforms'],['pinkHeels','Pink Heels'],['platformFlips','Flip-Flops'],['fuzzySlippers','🍿 Slippers'],['sparkleHeels','👑 Sparkle Heels']],
+    boyShoes: [['tealSneakers','Teal Sneakers'],['chunkySkate','Skate Shoes'],['timberBoots','Work Boots'],['poolSlides','🏊 Pool Slides'],['dressLoafers','🤵 Prom Loafers']],
+    girlBag: [['tealCityBag','Turquoise Bag'],['redGlossBag','Red Bag'],['leopardBag','Leopard Bag'],['pinkIpod','Pink iPod'],['flipPhone','Flip Phone'],['popcornBucket','🍿 Popcorn'],['marshmallow','🔥 Marshmallow'],['roseBouquet','💐 Prom Roses'],['none','None']],
+    boyBag: [['blingChain','Dog-Tag Chain'],['skateBoard','Skateboard'],['cdPlayer','CD Walkman'],['guitar','🎸 Guitar'],['surfboard','🏄 Surfboard'],['none','None']],
+    headAcc: [['pinkShades','Pink Shades'],['visorShades','Shield Shades'],['truckerCap','Trucker Cap'],['headphones','Headphones'],['sleepMask','🍿 Sleep Mask'],['bucketHat','Bucket Hat'],['tiara','👑 Prom Tiara'],['none','None']]
+  };
+
   const castMembers = [
     { name: "Scarlett", role: "The Rebel Rocker", bio: "Auburn hair, green eyes, and zero filter. Always stirring the pot at the firepit.", cfg: { gender: 'girl', skin: '#efd0b6', eyeColor: '#2e8b3c', hair: 'sleekPart', hairColor: '#7a1313', top: 'blackStarJacket', bottom: 'embroideredFlares', shoes: 'pinkHeels', bag: 'flipPhone', headAcc: 'none' } },
     { name: "Mia", role: "The Unbothered It-Girl", bio: "Side ponytail, pink sunglasses on her head, and effortless 2004 street style.", cfg: { gender: 'girl', skin: '#efd0b6', eyeColor: '#3d2314', hair: 'sidePony', hairColor: '#2e1a12', top: 'redWhiteStripe', bottom: 'denimShorts', shoes: 'slouchBoots', bag: 'redGlossBag', headAcc: 'pinkShades' } },
@@ -320,8 +237,6 @@
       promUpdo: `<ellipse cx="100" cy="24" rx="26" ry="16" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`,
       surferShag: `<path d="M44,65 Q40,115 50,132 L150,132 Q160,115 156,65 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`
     };
-    const hairBack = H[cfg.hair] || '';
-
     const S = {
       tanWedges: `<path d="M77,255 L95,255 L97,276 L73,276 Z" fill="#d9b37c" stroke="#222" stroke-width="2"/><path d="M105,255 L123,255 L127,276 L103,276 Z" fill="#d9b37c" stroke="#222" stroke-width="2"/>`,
       slouchBoots: `<path d="M76,232 L96,232 L97,276 L74,276 Z" fill="#6b564c" stroke="#222" stroke-width="2"/><path d="M104,232 L124,232 L126,276 L103,276 Z" fill="#6b564c" stroke="#222" stroke-width="2"/>`,
@@ -337,15 +252,13 @@
       poolSlides: `<rect x="74" y="266" width="22" height="10" rx="3" fill="#00e5ff" stroke="#222" stroke-width="2"/><rect x="104" y="266" width="22" height="10" rx="3" fill="#00e5ff" stroke="#222" stroke-width="2"/>`,
       dressLoafers: `<rect x="74" y="264" width="22" height="12" rx="4" fill="#111" stroke="#222" stroke-width="2"/><rect x="104" y="264" width="22" height="12" rx="4" fill="#111" stroke="#222" stroke-width="2"/>`
     };
-    const shoesSVG = S[cfg.shoes] || '';
-
     const B = {
       embroideredFlares: `<polygon points="76,192 124,192 133,270 104,270 100,218 96,270 67,270" fill="#2c496e" stroke="#222" stroke-width="2.2"/><rect x="76" y="191" width="48" height="6" fill="#e6c15c"/>`,
       pinkVelour: `<polygon points="75,192 125,192 130,270 104,270 100,218 96,270 70,270" fill="#ff1e8a" stroke="#222" stroke-width="2.2"/>`,
-      denimShorts: `<polygon points="76,192 124,192 127,214 103,214 100,206 97,214 73,214" fill="#2b3d54" stroke="#222" stroke-width="2.2"/><rect x="76" y="191" width="48" height="6" fill="#5c3a21"/>`,
+      denimShorts: `<polygon points="76,192 124,192 127,214 103,214 100,206 97,214 73,214" fill="#2b3d54" stroke="#222" stroke-width="2.2"/>`,
       whiteShorts: `<polygon points="76,192 124,192 127,214 103,214 100,206 97,214 73,214" fill="#f7f7f7" stroke="#222" stroke-width="2.2"/>`,
       pinkBeltSkirt: `<polygon points="76,192 124,192 128,216 72,216" fill="#3a5373" stroke="#222" stroke-width="2.2"/><rect x="75" y="191" width="50" height="6" fill="#ff85c2"/>`,
-      plaidMini: `<polygon points="76,192 124,192 129,218 71,218" fill="#e63946" stroke="#222" stroke-width="2.2"/><line x1="100" y1="192" x2="100" y2="218" stroke="#1d3557" stroke-width="3"/>`,
+      plaidMini: `<polygon points="76,192 124,192 129,218 71,218" fill="#e63946" stroke="#222" stroke-width="2.2"/>`,
       lowRiseCargos: `<polygon points="74,192 126,192 133,270 104,270 100,218 96,270 67,270" fill="#8d99ae" stroke="#222" stroke-width="2.2"/>`,
       promGownSkirt: `<polygon points="76,190 124,190 144,270 56,270" fill="#ff1e8a" stroke="#222" stroke-width="2.2"/>`,
       bikiniBottoms: `<polygon points="76,192 124,192 108,212 92,212" fill="#00e5ff" stroke="#222" stroke-width="2"/>`,
@@ -357,12 +270,11 @@
       hibiscusTrunks: `<polygon points="72,192 128,192 131,232 103,232 100,214 97,232 69,232" fill="#ff5400" stroke="#222" stroke-width="2.2"/>`,
       tuxSlacks: `<polygon points="73,192 127,192 130,270 103,270 100,216 97,270 70,270" fill="#18181b" stroke="#222" stroke-width="2.2"/>`
     };
-    const bottomSVG = B[cfg.bottom] || '';
     const T = {
       pinkBrownPolo: `<polygon points="75,146 125,146 122,190 78,190" fill="#ff8ec7" stroke="#222" stroke-width="2.2"/><line x1="76" y1="160" x2="124" y2="160" stroke="#5c3824" stroke-width="4.5"/><line x1="78" y1="176" x2="122" y2="176" stroke="#5c3824" stroke-width="4.5"/>`,
       redWhiteStripe: `<polygon points="75,146 125,146 122,190 78,190" fill="#e6192e" stroke="#222" stroke-width="2.2"/><line x1="76" y1="160" x2="124" y2="160" stroke="#fff" stroke-width="4"/><line x1="78" y1="176" x2="122" y2="176" stroke="#fff" stroke-width="4"/>`,
       yellowPolkaCami: `<polygon points="79,153 121,153 119,188 81,188" fill="#e8ff59" stroke="#222" stroke-width="2.2"/><circle cx="90" cy="166" r="3" fill="#ff2a85"/><circle cx="110" cy="176" r="3" fill="#ff2a85"/>`,
-      tealWingTee: `<polygon points="74,146 126,146 122,190 78,190" fill="#8ce3df" stroke="#222" stroke-width="2.2"/><path d="M97,158 Q84,154 86,178 Q94,174 97,168" fill="#3a8c88"/><path d="M103,158 Q116,154 114,178 Q106,174 103,168" fill="#3a8c88"/>`,
+      tealWingTee: `<polygon points="74,146 126,146 122,190 78,190" fill="#8ce3df" stroke="#222" stroke-width="2.2"/>`,
       pinkCorsetCami: `<polygon points="79,153 121,153 119,186 81,186" fill="#ff99cc" stroke="#222" stroke-width="2.2"/><path d="M79,153 Q100,166 121,153 L120,168 L80,168 Z" fill="#b83b82"/>`,
       neonBrat: `<polygon points="78,150 122,150 120,187 80,187" fill="#8cff00" stroke="#222" stroke-width="2.2"/><text x="100" y="173" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">brat</text>`,
       blackStarJacket: `<polygon points="75,146 125,146 121,185 79,185" fill="#181818" stroke="#222" stroke-width="2.2"/><polygon points="88,146 112,146 100,174" fill="${cfg.skin}"/><circle cx="100" cy="164" r="5" fill="#ff2a85"/>`,
@@ -372,12 +284,11 @@
       juicyHoodie: `<polygon points="73,146 127,146 124,186 76,186" fill="#ff5ca8" stroke="#222" stroke-width="2.2"/><line x1="100" y1="146" x2="100" y2="186" stroke="#fff" stroke-width="2.5"/>`,
       boyLayered: `<polygon points="69,146 131,146 128,195 72,195" fill="#4cc9f0" stroke="#222" stroke-width="2.2"/><polygon points="90,160 110,160 100,180" fill="#b8ff00"/>`,
       boyTrack: `<polygon points="69,146 131,146 128,195 72,195" fill="#1f1f2e" stroke="#222" stroke-width="2.2"/><line x1="71" y1="160" x2="129" y2="160" stroke="#ff1e8a" stroke-width="4.5"/>`,
-      poppedCollarPolo: `<polygon points="69,146 131,146 128,195 72,195" fill="#00b4d8" stroke="#222" stroke-width="2.2"/><polygon points="82,138 98,150 86,150" fill="#ff7ac6"/><polygon points="118,138 102,150 114,150" fill="#ff7ac6"/>`,
+      poppedCollarPolo: `<polygon points="69,146 131,146 128,195 72,195" fill="#00b4d8" stroke="#222" stroke-width="2.2"/>`,
       promTux: `<polygon points="70,146 130,146 127,196 73,196" fill="#18181b" stroke="#222" stroke-width="2.2"/><polygon points="90,146 110,146 100,186" fill="#fff"/>`,
       emoHoodie: `<polygon points="69,146 131,146 128,196 72,196" fill="#18181b" stroke="#222" stroke-width="2.2"/><line x1="70" y1="168" x2="130" y2="168" stroke="#e6192e" stroke-width="6"/>`,
       meshJersey: `<polygon points="68,146 132,146 129,196 71,196" fill="#1b263b" stroke="#222" stroke-width="2.2"/><text x="100" y="178" font-size="18" font-weight="bold" text-anchor="middle" fill="#00e5ff">04</text>`
     };
-    const topSVG = T[cfg.top] || '';
     const HF = {
       sleekPart: `<path d="M46,85 Q45,22 100,28 Q155,22 154,85 Q148,44 100,36 Q52,44 46,85 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`,
       butterflyClips: `<path d="M46,85 Q45,22 100,28 Q155,22 154,85 Q148,44 100,36 Q52,44 46,85 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/><circle cx="68" cy="46" r="5" fill="#ff2a85"/><circle cx="132" cy="46" r="5" fill="#00e5ff"/>`,
@@ -385,7 +296,7 @@
       pigtails: `<path d="M46,85 Q46,22 100,26 Q154,22 154,85 Q142,42 100,38 Q58,42 46,85 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`,
       curly: `<path d="M46,82 Q52,20 100,22 Q148,20 154,82 Q132,42 100,44 Q68,42 46,82 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`,
       headband: `<path d="M44,86 Q44,20 100,22 Q156,20 156,86 Q142,44 100,42 Q58,44 44,86 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/><path d="M49,54 Q100,28 151,54 L147,66 Q100,42 53,66 Z" fill="#f27d16"/>`,
-      halfUpTendrils: `<path d="M48,75 Q52,24 100,26 Q148,24 152,75 Q128,44 100,44 Q72,44 48,75 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/><path d="M54,68 Q48,108 55,132" fill="none" stroke="${cfg.hairColor}" stroke-width="5"/><path d="M146,68 Q152,108 145,132" fill="none" stroke="${cfg.hairColor}" stroke-width="5"/>`,
+      halfUpTendrils: `<path d="M48,75 Q52,24 100,26 Q148,24 152,75 Q128,44 100,44 Q72,44 48,75 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`,
       spaceBuns: `<path d="M46,85 Q45,22 100,28 Q155,22 154,85 Q148,44 100,36 Q52,44 46,85 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`,
       promUpdo: `<path d="M46,85 Q45,22 100,28 Q155,22 154,85 Q148,44 100,36 Q52,44 46,85 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`,
       skater: `<path d="M45,86 Q48,20 102,20 Q152,20 155,86 Q128,60 66,80 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`,
@@ -396,7 +307,6 @@
       braids: `<path d="M48,74 Q50,24 100,24 Q150,24 152,74 Q130,44 100,44 Q70,44 48,74 Z" fill="${cfg.hairColor}" stroke="#222" stroke-width="2.5"/>`,
       buzzcut: `<path d="M51,68 Q52,28 100,28 Q148,28 149,68 Q132,42 100,42 Q68,42 51,68 Z" fill="${cfg.hairColor}" fill-opacity="0.85" stroke="#222" stroke-width="2"/>`
     };
-    const hairFront = HF[cfg.hair] || '';
     const BAG = {
       tealCityBag: `<rect x="128" y="175" width="30" height="20" rx="5" fill="#4deeea" stroke="#222" stroke-width="2"/>`,
       redGlossBag: `<rect x="129" y="174" width="28" height="19" rx="4" fill="#e6192e" stroke="#222" stroke-width="2"/>`,
@@ -412,8 +322,6 @@
       surfboard: `<ellipse cx="152" cy="185" rx="11" ry="52" fill="#00e5ff" stroke="#222" stroke-width="2.2"/>`,
       roseBouquet: `<polygon points="138,175 154,175 146,198" fill="#fbcfe8"/><circle cx="146" cy="171" r="6" fill="#e11d48"/>`
     };
-    const bagSVG = BAG[cfg.bag] || '';
-
     const ACC = {
       pinkShades: `<ellipse cx="78" cy="48" rx="16" ry="9" fill="#1a1a1a" stroke="#ff7ac6" stroke-width="3.5"/><ellipse cx="122" cy="48" rx="16" ry="9" fill="#1a1a1a" stroke="#ff7ac6" stroke-width="3.5"/>`,
       visorShades: `<rect x="58" y="74" width="36" height="16" rx="6" fill="#2e1810" fill-opacity="0.82" stroke="#111" stroke-width="2"/><rect x="106" y="74" width="36" height="16" rx="6" fill="#2e1810" fill-opacity="0.82" stroke="#111" stroke-width="2"/>`,
@@ -423,14 +331,49 @@
       sleepMask: `<rect x="56" y="42" width="88" height="15" rx="7" fill="#ff7ac6" stroke="#222" stroke-width="2"/>`,
       bucketHat: `<path d="M56,44 Q100,16 144,44 Z" fill="#466995" stroke="#222" stroke-width="2"/><path d="M42,46 Q100,36 158,46 Q152,54 100,50 Q48,54 42,46 Z" fill="#5c85b8" stroke="#222" stroke-width="2"/>`
     };
-    const headAccSVG = ACC[cfg.headAcc] || '';
-
     const lashes = cfg.gender === 'girl' ? `<line x1="65" y1="78" x2="60" y2="73" stroke="#111" stroke-width="2"/><line x1="135" y1="78" x2="140" y2="73" stroke="#111" stroke-width="2"/>` : '';
     const mouth = cfg.gender === 'girl' ? `<path d="M91,114 Q100,110 109,114 Q100,122 91,114 Z" fill="#e85d99" stroke="#222" stroke-width="1.8"/>` : `<path d="M91,114 Q100,120 109,114" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>`;
     const hoops = cfg.gender === 'girl' ? `<circle cx="48" cy="108" r="8" fill="none" stroke="#e6c15c" stroke-width="2.2"/><circle cx="152" cy="108" r="8" fill="none" stroke="#e6c15c" stroke-width="2.2"/>` : '';
 
-    return `<svg viewBox="0 0 200 285" width="${width}">${hairBack}<line x1="72" y1="150" x2="56" y2="195" stroke="${cfg.skin}" stroke-width="9" stroke-linecap="round"/><line x1="128" y1="150" x2="144" y2="195" stroke="${cfg.skin}" stroke-width="9" stroke-linecap="round"/><rect x="78" y="148" width="44" height="52" fill="${cfg.skin}" stroke="#222" stroke-width="1.8"/><rect x="78" y="210" width="15" height="58" fill="${cfg.skin}" stroke="#222" stroke-width="1.8"/><rect x="107" y="210" width="15" height="58" fill="${cfg.skin}" stroke="#222" stroke-width="1.8"/>${shoesSVG}${bottomSVG}${topSVG}<rect x="93" y="130" width="14" height="18" fill="${cfg.skin}" stroke="#222" stroke-width="2"/><ellipse cx="49" cy="96" rx="7" ry="11" fill="${cfg.skin}" stroke="#222" stroke-width="2"/><ellipse cx="151" cy="96" rx="7" ry="11" fill="${cfg.skin}" stroke="#222" stroke-width="2"/>${hoops}<rect x="51" y="34" width="98" height="98" rx="44" fill="${cfg.skin}" stroke="#222" stroke-width="2.5"/><ellipse cx="77" cy="83" rx="12" ry="8" fill="#fff" stroke="#222" stroke-width="2.2"/><circle cx="77" cy="83" r="5.5" fill="${cfg.eyeColor}"/><circle cx="77" cy="83" r="2.8" fill="#111"/><ellipse cx="123" cy="83" rx="12" ry="8" fill="#fff" stroke="#222" stroke-width="2.2"/><circle cx="123" cy="83" r="5.5" fill="${cfg.eyeColor}"/><circle cx="123" cy="83" r="2.8" fill="#111"/>${lashes}<path d="M64,71 Q77,66 89,71" fill="none" stroke="#2e1a12" stroke-width="3"/><path d="M111,71 Q123,66 136,71" fill="none" stroke="#2e1a12" stroke-width="3"/><path d="M100,82 L97,98 Q100,101 103,98" fill="none" stroke="#7a563e" stroke-width="2"/>${mouth}${hairFront}${bagSVG}${headAccSVG}</svg>`;
+    return `<svg viewBox="0 0 200 285" width="${width}">${H[cfg.hair]||''}<line x1="72" y1="150" x2="56" y2="195" stroke="${cfg.skin}" stroke-width="9" stroke-linecap="round"/><line x1="128" y1="150" x2="144" y2="195" stroke="${cfg.skin}" stroke-width="9" stroke-linecap="round"/><rect x="78" y="148" width="44" height="52" fill="${cfg.skin}" stroke="#222" stroke-width="1.8"/><rect x="78" y="210" width="15" height="58" fill="${cfg.skin}" stroke="#222" stroke-width="1.8"/><rect x="107" y="210" width="15" height="58" fill="${cfg.skin}" stroke="#222" stroke-width="1.8"/>${S[cfg.shoes]||''}${B[cfg.bottom]||''}${T[cfg.top]||''}<rect x="93" y="130" width="14" height="18" fill="${cfg.skin}" stroke="#222" stroke-width="2"/><ellipse cx="49" cy="96" rx="7" ry="11" fill="${cfg.skin}" stroke="#222" stroke-width="2"/><ellipse cx="151" cy="96" rx="7" ry="11" fill="${cfg.skin}" stroke="#222" stroke-width="2"/>${hoops}<rect x="51" y="34" width="98" height="98" rx="44" fill="${cfg.skin}" stroke="#222" stroke-width="2.5"/><ellipse cx="77" cy="83" rx="12" ry="8" fill="#fff" stroke="#222" stroke-width="2.2"/><circle cx="77" cy="83" r="5.5" fill="${cfg.eyeColor}"/><circle cx="77" cy="83" r="2.8" fill="#111"/><ellipse cx="123" cy="83" rx="12" ry="8" fill="#fff" stroke="#222" stroke-width="2.2"/><circle cx="123" cy="83" r="5.5" fill="${cfg.eyeColor}"/><circle cx="123" cy="83" r="2.8" fill="#111"/>${lashes}<path d="M64,71 Q77,66 89,71" fill="none" stroke="#2e1a12" stroke-width="3"/><path d="M111,71 Q123,66 136,71" fill="none" stroke="#2e1a12" stroke-width="3"/><path d="M100,82 L97,98 Q100,101 103,98" fill="none" stroke="#7a563e" stroke-width="2"/>${mouth}${HF[cfg.hair]||''}${BAG[cfg.bag]||''}${ACC[cfg.headAcc]||''}</svg>`;
   }
+  function buildClosetUI() {
+    const mkBtns = (key, arr) => arr.map(pair => `<button class="y2k-btn ${playerState[key]===pair[0]?'selected':''}" data-key="${key}" data-val="${pair[0]}" onclick="setPlayer('${key}','${pair[0]}',this)">${pair[1]}</button>`).join('');
+
+    document.getElementById('pane-face').innerHTML = `
+      <div class="control-box"><h4>Islander Base</h4><div class="btn-row">
+        <button class="y2k-btn selected" data-key="gender" data-val="girl" onclick="setPlayer('gender','girl',this)">Girl Islander</button>
+        <button class="y2k-btn" data-key="gender" data-val="boy" onclick="setPlayer('gender','boy',this)">Boy Islander</button>
+      </div></div>
+      <div class="gender-split">
+        <div class="control-box"><h4>Skin Tone (8 Shades)</h4><div class="btn-row" id="skin-swatches"></div></div>
+        <div class="control-box"><h4>Eye &amp; Hair Colors</h4><div class="btn-row" id="eye-swatches" style="margin-bottom:6px;"></div><div class="btn-row" id="hair-swatches"></div></div>
+      </div>
+      <div class="gender-split">
+        <div class="section-girl"><h4>💖 Girls' Hairstyles</h4><div class="btn-row">${mkBtns('hair', wardrobe.girlHair)}</div></div>
+        <div class="section-boy"><h4>⚡ Boys' Hairstyles</h4><div class="btn-row">${mkBtns('hair', wardrobe.boyHair)}</div></div>
+      </div>`;
+
+    document.getElementById('pane-tops').innerHTML = `
+      <div class="gender-split">
+        <div class="section-girl"><h4>💖 Girls' Tops &amp; Event Wear</h4><div class="btn-row">${mkBtns('top', wardrobe.girlTop)}</div></div>
+        <div class="section-boy"><h4>⚡ Boys' Tops &amp; Event Wear</h4><div class="btn-row">${mkBtns('top', wardrobe.boyTop)}</div></div>
+      </div>`;
+
+    document.getElementById('pane-bottoms').innerHTML = `
+      <div class="gender-split">
+        <div class="section-girl"><h4>💖 Girls' Bottoms &amp; Shoes</h4><div class="btn-row" style="margin-bottom:8px;">${mkBtns('bottom', wardrobe.girlBottom)}</div><div class="btn-row">${mkBtns('shoes', wardrobe.girlShoes)}</div></div>
+        <div class="section-boy"><h4>⚡ Boys' Bottoms &amp; Shoes</h4><div class="btn-row" style="margin-bottom:8px;">${mkBtns('bottom', wardrobe.boyBottom)}</div><div class="btn-row">${mkBtns('shoes', wardrobe.boyShoes)}</div></div>
+      </div>`;
+
+    document.getElementById('pane-acc').innerHTML = `
+      <div class="gender-split">
+        <div class="section-girl"><h4>💖 Girls' Bags &amp; Event Props</h4><div class="btn-row">${mkBtns('bag', wardrobe.girlBag)}</div></div>
+        <div class="section-boy"><h4>⚡ Boys' Chains &amp; Event Props</h4><div class="btn-row">${mkBtns('bag', wardrobe.boyBag)}</div></div>
+      </div>
+      <div class="control-box"><h4>Headwear, Tiaras &amp; Sunglasses</h4><div class="btn-row">${mkBtns('headAcc', wardrobe.headAcc)}</div></div>`;
+  }
+
   function initSwatches() {
     const build = (id, list, key) => {
       const div = document.getElementById(id);
@@ -471,17 +414,7 @@
 
   function updateAvatar() {
     document.getElementById('player-avatar-box').innerHTML = renderCharacterSVG(playerState, 215);
-    const tags = {
-      bikiniTop: "POOL PARTY SIREN",
-      bareChest: "LIFEGUARD BOMBSHELL",
-      juicyHoodie: "CAMPFIRE COZY",
-      campfireFlannel: "BONFIRE ACOUSTIC",
-      emoHoodie: "MOVIE NIGHT CHILL",
-      promBodice: "2004 PROM QUEEN",
-      promTux: "2004 PROM KING",
-      boyLayered: "2004 SKATER BOY",
-      boyTrack: "BOY-BAND STAR"
-    };
+    const tags = { bikiniTop: "POOL PARTY SIREN", bareChest: "LIFEGUARD BOMBSHELL", juicyHoodie: "CAMPFIRE COZY", campfireFlannel: "BONFIRE ACOUSTIC", emoHoodie: "MOVIE NIGHT CHILL", promBodice: "2004 PROM QUEEN", promTux: "2004 PROM KING", boyLayered: "2004 SKATER BOY", boyTrack: "BOY-BAND STAR" };
     document.getElementById('style-tag').textContent = "VIBE: " + (tags[playerState.top] || "Y2K ICON");
     renderCast();
   }
@@ -494,21 +427,14 @@
   }
 
   function randomizeFit() {
-    const pick = a => a[Math.floor(Math.random() * a.length)];
-    if (playerState.gender === 'girl') {
-      playerState.hair = pick(['sleekPart', 'sidePony', 'pigtails', 'curly', 'headband', 'butterflyClips', 'halfUpTendrils', 'promUpdo', 'spaceBuns']);
-      playerState.top = pick(['pinkBrownPolo', 'redWhiteStripe', 'yellowPolkaCami', 'tealWingTee', 'pinkCorsetCami', 'neonBrat', 'blackStarJacket', 'bikiniTop', 'juicyHoodie', 'promBodice']);
-      playerState.bottom = pick(['embroideredFlares', 'pinkVelour', 'denimShorts', 'whiteShorts', 'pinkBeltSkirt', 'plaidMini', 'lowRiseCargos', 'bikiniBottoms', 'pajamaPants', 'promGownSkirt']);
-      playerState.shoes = pick(['tanWedges', 'slouchBoots', 'redWedges', 'whitePlatforms', 'pinkHeels', 'platformFlips', 'fuzzySlippers', 'sparkleHeels']);
-      playerState.bag = pick(['tealCityBag', 'redGlossBag', 'leopardBag', 'pinkIpod', 'flipPhone', 'popcornBucket', 'marshmallow', 'roseBouquet', 'none']);
-    } else {
-      playerState.hair = pick(['skater', 'spiky', 'surferShag', 'braids', 'buzzcut', 'curtainBangs', 'emoFringe']);
-      playerState.top = pick(['boyLayered', 'boyTrack', 'poppedCollarPolo', 'meshJersey', 'bareChest', 'campfireFlannel', 'emoHoodie', 'promTux']);
-      playerState.bottom = pick(['boyBaggyJeans', 'blackCargos', 'camoCargos', 'plaidShorts', 'hibiscusTrunks', 'tuxSlacks']);
-      playerState.shoes = pick(['tealSneakers', 'chunkySkate', 'timberBoots', 'poolSlides', 'dressLoafers']);
-      playerState.bag = pick(['blingChain', 'skateBoard', 'cdPlayer', 'guitar', 'surfboard', 'none']);
-    }
-    playerState.headAcc = pick(['pinkShades', 'visorShades', 'truckerCap', 'headphones', 'sleepMask', 'bucketHat', 'tiara', 'none']);
+    const pick = a => a[Math.floor(Math.random() * a.length)][0];
+    const g = playerState.gender === 'girl';
+    playerState.hair = pick(g ? wardrobe.girlHair : wardrobe.boyHair);
+    playerState.top = pick(g ? wardrobe.girlTop : wardrobe.boyTop);
+    playerState.bottom = pick(g ? wardrobe.girlBottom : wardrobe.boyBottom);
+    playerState.shoes = pick(g ? wardrobe.girlShoes : wardrobe.boyShoes);
+    playerState.bag = pick(g ? wardrobe.girlBag : wardrobe.boyBag);
+    playerState.headAcc = pick(wardrobe.headAcc);
     syncButtons();
     updateAvatar();
   }
@@ -558,29 +484,29 @@
   }
   let romance = 50, drama = 20, currentEp = 0, currentScene = 0;
 
-  const episodes = [
-    [
-      { loc: "loc-pool", title: "📍 EP 1 (1/5) // INFLATABLE POOL PARTY", dress: "👙 SWIMWEAR / POOL PARTY", npcs:, spk: "MARCUS & MADISON", txt: "Marcus is doing cannonballs while Madison whispers to {NAME}: 'Did you see Liam already flirting with Amber by the cabanas?!'", msg: "📩 POOL PARTY ALERT! Put on your swimwear & mingle before tonight's first recoupling!", ch: [{ t: "Swim over & flirt with Marcus (Lifeguard)", r: 15, d: 5 }, { t: "Expose Liam to Amber right by the pool", r: 0, d: 25 }] },
-      { loc: "loc-pool", title: "📍 EP 1 (2/5) // CABANA GOSSIP", dress: "👙 SWIMWEAR / BEACH CLUB", npcs:, spk: "MIA & DEVON", txt: "While you dry off, Mia and Devon are having a heated whisper-fight! Devon tells {NAME}: 'Mia thinks I'm playing a game—tell her I'm genuine!'", msg: "📩 DRAMA ALERT! Mia & Devon are on the rocks already! Pick a side!", ch: [{ t: "Back up Devon & calm Mia down", r: 10, d: 10 }, { t: "Tell Mia she deserves better (and flirt with Devon yourself)", r: 15, d: 30 }] },
-      { loc: "loc-pool", title: "📍 EP 1 (3/5) // SKATEBOARD SHOWDOWN", dress: "👟 2004 STREETWEAR", npcs:, spk: "TYLER & JACE", txt: "Tyler and Jace are competing to impress {NAME}! Tyler offers you his trucker cap, while Jace plays an acoustic riff.", msg: "📩 DOUBLE CRUSH! Two boys are vying for {NAME}'s attention before sunset!", ch: [{ t: "Vibe with Tyler (Skater Heartthrob)", r: 20, d: 5 }, { t: "Vibe with Jace (Emo Guitarist)", r: 20, d: 5 }] },
-      { loc: "loc-campfire", title: "📍 EP 1 (4/5) // PRE-RECOUPLING PREP", dress: "✨ GLAM NIGHT OUT", npcs:, spk: "SCARLETT & AMBER", txt: "Scarlett and Amber are arguing over who gets to pick first tonight! Scarlett asks {NAME}: 'Who are we coupling up with?'", msg: "📩 10 MINUTES UNTIL RECOUPLING! Get to the firepit!", ch: [{ t: "Keep the peace between Scarlett & Amber", r: 15, d: -5 }, { t: "Fuel the rivalry for maximum TV drama", r: 5, d: 30 }] },
-      { loc: "loc-campfire", title: "📍 EP 1 (5/5) // FIRST FIREPIT RECOUPLING", dress: "✨ FIREPIT GLAM", npcs:, spk: "FIREPIT CEREMONY", txt: "The neon torches are lit! Amber steals Liam, Mia reluctantly picks Devon, and now it's {NAME}'s turn to make it official!", msg: "📩 EPISODE 1 COMPLETE! Click below to advance to Episode 2: Campfire & Movie Night!", ch: [{ t: "🔥 Continue to Episode 2: Campfire & Movie Night!", r: 15, d: 10, nextEp: 1 }] }
-    ],
-    [
-      { loc: "loc-campfire", title: "📍 EP 2 (1/5) // LATE-NIGHT CAMPFIRE & S'MORES", dress: "🔥 CAMPFIRE COZY (FLANNELS & HOODIES)", npcs:, spk: "CHLOE & JACE", txt: "Everyone is roasting marshmallows! Chloe sings a 2004 acoustic ballad with Jace, making Madison super jealous.", msg: "📩 CAMPFIRE NIGHT! Throw on a flannel or velour hoodie and join the circle!", ch: [{ t: "Comfort Madison & roast s'mores together", r: 15, d: 5 }, { t: "Dare Chloe & Jace to sing a duet", r: 10, d: 25 }] },
-      { loc: "loc-campfire", title: "📍 EP 2 (2/5) // TRUTH OR DARE BY THE FIRE", dress: "🔥 CAMPFIRE COZY", npcs:, spk: "SCARLETT & LIAM", txt: "Scarlett spins the bottle—it lands on Liam! He has to kiss the Islander he secretly fancies most... and he walks toward {NAME}!", msg: "📩 SPICY DARE! Amber is staring daggers across the campfire!", ch: [{ t: "Let Liam kiss your cheek (Full Chaos)", r: 15, d: 35 }, { t: "Dodge him & kiss your actual crush instead", r: 25, d: 15 }] },
-      { loc: "loc-movie", title: "📍 EP 2 (3/5) // OUTDOOR MOVIE NIGHT SNACKS", dress: "🍿 MOVIE NIGHT PJS / HOODIE", npcs:, spk: "ZOE & NOAH", txt: "Zoe passes around giant popcorn buckets while Noah sets up the projector. 'Tonight's movie is leaked villa footage!' Zoe gasps.", msg: "📩 MOVIE NIGHT STARTS NOW! Put on your cozy PJs & grab popcorn!", ch: [{ t: "Share a blanket & popcorn with Noah", r: 20, d: 5 }, { t: "Sit front row with Zoe & Scarlett", r: 5, d: 25 }] },
-      { loc: "loc-movie", title: "📍 EP 2 (4/5) // SECRET CLIP EXPOSED!", dress: "🍿 MOVIE NIGHT PJS", npcs:, spk: "BIG SCREEN LEAK", txt: "The projector plays a clip of Liam telling Devon that Mia is 'too high-maintenance'! Mia stands up furious!", msg: "📩 POPCORN FLYING! Mia just confronted Liam in front of the whole villa!", ch: [{ t: "Defend Mia & call Liam out", r: 10, d: 30 }, { t: "Try to calm everyone down before the screen plays YOUR clip", r: 15, d: 10 }] },
-      { loc: "loc-movie", title: "📍 EP 2 (5/5) // AFTERMATH UNDER THE STARS", dress: "🍿 COZY NIGHTWEAR", npcs:, spk: "ZOE (The Cyber Baddie)", txt: "What a chaotic Movie Night! Mia & Devon are officially split, and tomorrow... Casa Amor begins!", msg: "📩 EPISODE 2 COMPLETE! Ready for Episode 3: Casa Amor & 2004 Prom?", ch: [{ t: "👑 Continue to Episode 3: Casa Amor & 2004 Prom!", r: 15, d: 10, nextEp: 2 }] }
-    ],
-    [
-      { loc: "loc-casa", title: "📍 EP 3 (1/5) // CASA AMOR BOMBSHELLS", dress: "👙 BEACH CLUB CHIC", npcs:, spk: "NOAH & CHLOE", txt: "Surprise! Half the villa sneaks off to Casa Amor! Noah tells {NAME}: 'I only came here for you, forget the other boys.'", msg: "📩 CASA AMOR TWIST! Will you stay loyal or turn your head?", ch: [{ t: "Get to know Noah (Prom King Romantic)", r: 20, d: 15 }, { t: "Stay 100% loyal to your main Villa partner", r: 25, d: 0 }] },
-      { loc: "loc-casa", title: "📍 EP 3 (2/5) // THE RAZR POSTCARD", dress: "👟 CASUAL Y2K", npcs:, spk: "AMBER & SCARLETT", txt: "A Polaroid postcard arrives showing Tyler dancing with a Casa bombshell, while Scarlett's guy is completely loyal!", msg: "📩 POSTCARD SHOCK! {NAME}, don't trust everything you see in one photo!", ch: [{ t: "Trust your partner & rip up the postcard", r: 20, d: 5 }, { t: "Recouple with Noah in revenge!", r: 15, d: 35 }] },
-      { loc: "loc-campfire", title: "📍 EP 3 (3/5) // STICK OR TWIST REUNION", dress: "✨ EVENING GLAM", npcs:, spk: "FIREPIT REUNION", txt: "Mia walks back in solo, only to see Devon walk in holding hands with Chloe! Gasps echo across the villa!", msg: "📩 JAW DROP! Devon & Chloe just coupled up! Now it's {NAME}'s walk-in!", ch: [{ t: "Walk in proud with your chosen partner", r: 25, d: 20 }, { t: "Deliver an iconic speech at the firepit", r: 15, d: 30 }] },
-      { loc: "loc-prom", title: "📍 EP 3 (4/5) // VILLA 2004 PROM NIGHT!", dress: "👑 2004 PROM GOWN / TUXEDO", npcs:, spk: "2004 PROM COMMITTEE", txt: "The villa is decked out in pink balloons and disco balls! Put on your Prom Gown or Tuxedo and Prom Tiara for the royal dance!", msg: "📩 PROM NIGHT! Change into your 2004 Prom outfit in the Closet before the crown vote!", ch: [{ t: "Slow dance in the spotlight with your partner", r: 30, d: 0 }, { t: "Take over the DJ booth with Zoe & Tyler", r: 15, d: 20 }] },
-      { loc: "loc-prom", title: "📍 EP 3 (5/5) // PROM ROYALTY & FINALE", dress: "👑 2004 PROM FINALE", npcs:, spk: "ZOE & NOAH", txt: "The votes are in: {NAME} is crowned 2004 Villa Prom Royalty & Season Winner! Save your iconic Prom fit in the Closet!", msg: "📩 YOU WON VILLA 2004! Replay any episode or customize new looks anytime!", ch: [{ t: "🔄 Replay from Episode 1", r: 0, d: 0, reset: true }] }
-    ]
-  ];
+  const episodes = new Array(
+    new Array(
+      { loc: "loc-pool", title: "📍 EP 1 (1/5) // INFLATABLE POOL PARTY", dress: "👙 SWIMWEAR / POOL PARTY", npcs: new Array(10, 3), spk: "MARCUS & MADISON", txt: "Marcus is doing cannonballs while Madison whispers to {NAME}: 'Did you see Liam already flirting with Amber by the cabanas?!'", msg: "📩 POOL PARTY ALERT! Put on your swimwear & mingle before tonight's first recoupling!", ch: new Array({ t: "Swim over & flirt with Marcus (Lifeguard)", r: 15, d: 5 }, { t: "Expose Liam to Amber right by the pool", r: 0, d: 25 }) },
+      { loc: "loc-pool", title: "📍 EP 1 (2/5) // CABANA GOSSIP", dress: "👙 SWIMWEAR / BEACH CLUB", npcs: new Array(1, 7), spk: "MIA & DEVON", txt: "While you dry off, Mia and Devon are having a heated whisper-fight! Devon tells {NAME}: 'Mia thinks I'm playing a game—tell her I'm genuine!'", msg: "📩 DRAMA ALERT! Mia & Devon are on the rocks already! Pick a side!", ch: new Array({ t: "Back up Devon & calm Mia down", r: 10, d: 10 }, { t: "Tell Mia she deserves better (and flirt with Devon yourself)", r: 15, d: 30 }) },
+      { loc: "loc-pool", title: "📍 EP 1 (3/5) // SKATEBOARD SHOWDOWN", dress: "👟 2004 STREETWEAR", npcs: new Array(6, 9), spk: "TYLER & JACE", txt: "Tyler and Jace are competing to impress {NAME}! Tyler offers you his trucker cap, while Jace plays an acoustic riff.", msg: "📩 DOUBLE CRUSH! Two boys are vying for {NAME}'s attention before sunset!", ch: new Array({ t: "Vibe with Tyler (Skater Heartthrob)", r: 20, d: 5 }, { t: "Vibe with Jace (Emo Guitarist)", r: 20, d: 5 }) },
+      { loc: "loc-campfire", title: "📍 EP 1 (4/5) // PRE-RECOUPLING PREP", dress: "✨ GLAM NIGHT OUT", npcs: new Array(0, 4), spk: "SCARLETT & AMBER", txt: "Scarlett and Amber are arguing over who gets to pick first tonight! Scarlett asks {NAME}: 'Who are we coupling up with?'", msg: "📩 10 MINUTES UNTIL RECOUPLING! Get to the firepit!", ch: new Array({ t: "Keep the peace between Scarlett & Amber", r: 15, d: -5 }, { t: "Fuel the rivalry for maximum TV drama", r: 5, d: 30 }) },
+      { loc: "loc-campfire", title: "📍 EP 1 (5/5) // FIRST FIREPIT RECOUPLING", dress: "✨ FIREPIT GLAM", npcs: new Array(4, 8), spk: "FIREPIT CEREMONY", txt: "The neon torches are lit! Amber steals Liam, Mia reluctantly picks Devon, and now it's {NAME}'s turn to make it official!", msg: "📩 EPISODE 1 COMPLETE! Click below to advance to Episode 2: Campfire & Movie Night!", ch: new Array({ t: "🔥 Continue to Episode 2: Campfire & Movie Night!", r: 15, d: 10, nextEp: 1 }) }
+    ),
+    new Array(
+      { loc: "loc-campfire", title: "📍 EP 2 (1/5) // LATE-NIGHT CAMPFIRE & S'MORES", dress: "🔥 CAMPFIRE COZY", npcs: new Array(5, 9), spk: "CHLOE & JACE", txt: "Everyone is roasting marshmallows! Chloe sings a 2004 acoustic ballad with Jace, making Madison super jealous.", msg: "📩 CAMPFIRE NIGHT! Throw on a flannel or velour hoodie and join the circle!", ch: new Array({ t: "Comfort Madison & roast s'mores together", r: 15, d: 5 }, { t: "Dare Chloe & Jace to sing a duet", r: 10, d: 25 }) },
+      { loc: "loc-campfire", title: "📍 EP 2 (2/5) // TRUTH OR DARE BY THE FIRE", dress: "🔥 CAMPFIRE COZY", npcs: new Array(0, 8), spk: "SCARLETT & LIAM", txt: "Scarlett spins the bottle—it lands on Liam! He has to kiss the Islander he secretly fancies most... and he walks toward {NAME}!", msg: "📩 SPICY DARE! Amber is staring daggers across the campfire!", ch: new Array({ t: "Let Liam kiss your cheek (Full Chaos)", r: 15, d: 35 }, { t: "Dodge him & kiss your actual crush instead", r: 25, d: 15 }) },
+      { loc: "loc-movie", title: "📍 EP 2 (3/5) // OUTDOOR MOVIE NIGHT SNACKS", dress: "🍿 MOVIE NIGHT PJS", npcs: new Array(2, 11), spk: "ZOE & NOAH", txt: "Zoe passes around giant popcorn buckets while Noah sets up the projector. 'Tonight's movie is leaked villa footage!' Zoe gasps.", msg: "📩 MOVIE NIGHT STARTS NOW! Put on your cozy PJs & grab popcorn!", ch: new Array({ t: "Share a blanket & popcorn with Noah", r: 20, d: 5 }, { t: "Sit front row with Zoe & Scarlett", r: 5, d: 25 }) },
+      { loc: "loc-movie", title: "📍 EP 2 (4/5) // SECRET CLIP EXPOSED!", dress: "🍿 MOVIE NIGHT PJS", npcs: new Array(1, 8), spk: "BIG SCREEN LEAK", txt: "The projector plays a clip of Liam telling Devon that Mia is 'too high-maintenance'! Mia stands up furious!", msg: "📩 POPCORN FLYING! Mia just confronted Liam in front of the whole villa!", ch: new Array({ t: "Defend Mia & call Liam out", r: 10, d: 30 }, { t: "Try to calm everyone down before the screen plays YOUR clip", r: 15, d: 10 }) },
+      { loc: "loc-movie", title: "📍 EP 2 (5/5) // AFTERMATH UNDER THE STARS", dress: "🍿 COZY NIGHTWEAR", npcs: new Array(2, 1), spk: "ZOE (The Cyber Baddie)", txt: "What a chaotic Movie Night! Mia & Devon are officially split, and tomorrow... Casa Amor begins!", msg: "📩 EPISODE 2 COMPLETE! Ready for Episode 3: Casa Amor & 2004 Prom?", ch: new Array({ t: "👑 Continue to Episode 3: Casa Amor & 2004 Prom!", r: 15, d: 10, nextEp: 2 }) }
+    ),
+    new Array(
+      { loc: "loc-casa", title: "📍 EP 3 (1/5) // CASA AMOR BOMBSHELLS", dress: "👙 BEACH CLUB CHIC", npcs: new Array(11, 5), spk: "NOAH & CHLOE", txt: "Surprise! Half the villa sneaks off to Casa Amor! Noah tells {NAME}: 'I only came here for you, forget the other boys.'", msg: "📩 CASA AMOR TWIST! Will you stay loyal or turn your head?", ch: new Array({ t: "Get to know Noah (Prom King Romantic)", r: 20, d: 15 }, { t: "Stay 100% loyal to your main Villa partner", r: 25, d: 0 }) },
+      { loc: "loc-casa", title: "📍 EP 3 (2/5) // THE RAZR POSTCARD", dress: "👟 CASUAL Y2K", npcs: new Array(4, 0), spk: "AMBER & SCARLETT", txt: "A Polaroid postcard arrives showing Tyler dancing with a Casa bombshell, while Scarlett's guy is completely loyal!", msg: "📩 POSTCARD SHOCK! {NAME}, don't trust everything you see in one photo!", ch: new Array({ t: "Trust your partner & rip up the postcard", r: 20, d: 5 }, { t: "Recouple with Noah in revenge!", r: 15, d: 35 }) },
+      { loc: "loc-campfire", title: "📍 EP 3 (3/5) // STICK OR TWIST REUNION", dress: "✨ EVENING GLAM", npcs: new Array(7, 5), spk: "FIREPIT REUNION", txt: "Mia walks back in solo, only to see Devon walk in holding hands with Chloe! Gasps echo across the villa!", msg: "📩 JAW DROP! Devon & Chloe just coupled up! Now it's {NAME}'s walk-in!", ch: new Array({ t: "Walk in proud with your chosen partner", r: 25, d: 20 }, { t: "Deliver an iconic speech at the firepit", r: 15, d: 30 }) },
+      { loc: "loc-prom", title: "📍 EP 3 (4/5) // VILLA 2004 PROM NIGHT!", dress: "👑 2004 PROM GOWN / TUX", npcs: new Array(11, 4), spk: "2004 PROM COMMITTEE", txt: "The villa is decked out in pink balloons and disco balls! Put on your Prom Gown or Tuxedo and Prom Tiara for the royal dance!", msg: "📩 PROM NIGHT! Change into your 2004 Prom outfit in the Closet before the crown vote!", ch: new Array({ t: "Slow dance in the spotlight with your partner", r: 30, d: 0 }, { t: "Take over the DJ booth with Zoe & Tyler", r: 15, d: 20 }) },
+      { loc: "loc-prom", title: "📍 EP 3 (5/5) // PROM ROYALTY & FINALE", dress: "👑 2004 PROM FINALE", npcs: new Array(2, 11), spk: "ZOE & NOAH", txt: "The votes are in: {NAME} is crowned 2004 Villa Prom Royalty & Season Winner! Save your iconic Prom fit in the Closet!", msg: "📩 YOU WON VILLA 2004! Replay any episode or customize new looks anytime!", ch: new Array({ t: "🔄 Replay from Episode 1", r: 0, d: 0, reset: true }) }
+    )
+  );
   function loadScene() {
     const s = episodes[currentEp][currentScene];
     document.getElementById('scene-box').className = "scene-box " + s.loc;
@@ -636,6 +562,7 @@
     btn.classList.add('active');
   }
 
+  buildClosetUI();
   initSwatches();
   renderSaveSlots();
   updateAvatar();
